@@ -14,10 +14,8 @@ export default function IPhoneFrame({ children }) {
       <div className="relative z-10 w-full h-full sm:w-auto sm:h-auto flex flex-col items-center">
         {/* Outer Chassis */}
         <div
-          className={`relative w-full h-full sm:w-[458px] sm:h-[974px] sm:max-h-[96vh] border-0 sm:border rounded-none sm:rounded-[56px] p-0 sm:p-[9px] flex flex-col transition-all overflow-hidden sm:shadow-2xl ${
-            isLight
-              ? 'bg-[#f4f6fa] sm:bg-[#d6dde8] sm:border-[#bcc6d4]'
-              : 'bg-[#171c26] sm:bg-[#2b3140] sm:border-[#3b4254]'
+          className={`relative w-full h-full sm:w-[458px] sm:h-[974px] sm:max-h-[96vh] border-0 sm:border sm:border-[#3b4254] sm:bg-[#2b3140] rounded-none sm:rounded-[56px] p-0 sm:p-[9px] flex flex-col transition-all overflow-hidden sm:shadow-2xl ${
+            isLight ? 'bg-[#f4f6fa]' : 'bg-[#171c26]'
           }`}
         >
           
@@ -54,10 +52,8 @@ export default function IPhoneFrame({ children }) {
 
           {/* OLED Screen Bezel & Container - Ultra-thin 1.15mm Micro-Bezel */}
           <div
-            className={`relative w-full h-full rounded-none sm:rounded-[47px] overflow-hidden flex flex-col sm:ring-1 transition-colors duration-300 ${
-              isLight
-                ? 'bg-[#f4f6fa] text-slate-900 sm:ring-slate-900/15'
-                : 'bg-[#171c26] text-white sm:ring-black/90'
+            className={`relative w-full h-full rounded-none sm:rounded-[47px] overflow-hidden flex flex-col sm:ring-1 sm:ring-black/90 transition-colors duration-300 ${
+              isLight ? 'bg-[#f4f6fa] text-slate-900' : 'bg-[#171c26] text-white'
             }`}
           >
             {/* Main App Content Viewport */}
