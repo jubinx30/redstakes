@@ -18,6 +18,7 @@ import {
   Search
 } from 'lucide-react';
 import Badge from '../shared/Badge';
+import PhonePortal from '../shared/PhonePortal';
 import { ARENA_LEADERBOARD, MOCK_USER } from '../../data/mockData';
 
 export default function ArenaView() {
@@ -327,8 +328,9 @@ export default function ArenaView() {
 
       {/* Matchmaking Status Modal */}
       {matchmakingState !== 'idle' && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <PhonePortal>
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+            <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             {matchmakingState === 'searching' ? (
               <div className="flex flex-col items-center py-6 text-center space-y-4">
                 <div className="relative flex items-center justify-center w-16 h-16">
@@ -387,14 +389,16 @@ export default function ArenaView() {
                 </button>
               </div>
             )}
+            </div>
           </div>
-        </div>
+        </PhonePortal>
       )}
 
       {/* Challenge Custom Player Modal */}
       {challengeModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <PhonePortal>
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+            <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setChallengeModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -433,14 +437,16 @@ export default function ArenaView() {
             >
               Send Challenge Invite
             </button>
+            </div>
           </div>
-        </div>
+        </PhonePortal>
       )}
 
       {/* Submit League Round Modal */}
       {submitLeagueModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <PhonePortal>
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+            <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setSubmitLeagueModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -474,14 +480,16 @@ export default function ArenaView() {
             >
               Certify & Transmit Score
             </button>
+            </div>
           </div>
-        </div>
+        </PhonePortal>
       )}
 
       {/* Player Scorecard Modal */}
       {selectedPlayerModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <PhonePortal>
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+            <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setSelectedPlayerModal(null)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -519,8 +527,9 @@ export default function ArenaView() {
             >
               Close Details
             </button>
+            </div>
           </div>
-        </div>
+        </PhonePortal>
       )}
     </div>
   );

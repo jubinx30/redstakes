@@ -420,7 +420,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
       {/* --- TOUR-GRADE RANGE SESSION HUD MODAL --- */}
       {isModalOpen && (
         <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-3.5 bg-black/85 backdrop-blur-md animate-fade-in">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-3.5 bg-black/85 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
             <div className="w-full max-w-[420px] max-h-[94vh] bg-[#1f2634] border border-white/15 rounded-2xl p-4 shadow-2xl relative text-left flex flex-col overflow-y-auto no-scrollbar">
             
             {/* Modal Top Header */}
@@ -655,8 +655,9 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
 
       {/* 100+ Courses Catalog Modal */}
       {selectedCourseModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[400px] max-h-[85vh] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col">
+        <PhonePortal>
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+            <div className="w-full max-w-[400px] max-h-[85vh] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div>
                 <h3 className="font-display font-bold text-lg text-white">LiDAR Course Catalog</h3>
@@ -703,14 +704,16 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
             >
               Close Catalog
             </button>
+            </div>
           </div>
-        </div>
+        </PhonePortal>
       )}
 
       {/* Bag Mapping Modal */}
       {bagMappingModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[400px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <PhonePortal>
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+            <div className="w-full max-w-[400px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setBagMappingModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -741,14 +744,16 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
             >
               View Detailed Telemetry
             </button>
+            </div>
           </div>
-        </div>
+        </PhonePortal>
       )}
 
       {/* Skills Challenge Modal */}
       {skillsModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[400px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <PhonePortal>
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+            <div className="w-full max-w-[400px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setSkillsModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -784,14 +789,16 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
             >
               Launch Drill in Bay 04
             </button>
+            </div>
           </div>
-        </div>
+        </PhonePortal>
       )}
 
       {/* Nick Bradley AI Coach Modal */}
       {aiCoachModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[400px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <PhonePortal>
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+            <div className="w-full max-w-[400px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setAiCoachModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -824,8 +831,9 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
             >
               Back to Bay
             </button>
+            </div>
           </div>
-        </div>
+        </PhonePortal>
       )}
     </div>
   );

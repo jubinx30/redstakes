@@ -116,7 +116,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
   };
 
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center p-3 bg-black/85 backdrop-blur-md animate-fade-in text-left">
+    <div className="absolute inset-0 z-50 flex items-center justify-center p-3 bg-black/85 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in text-left">
       <div className="w-full max-w-[395px] max-h-[92%] bg-[#1f2634] border border-white/15 rounded-3xl p-5 shadow-2xl relative flex flex-col overflow-hidden">
         
         {/* Close Button */}

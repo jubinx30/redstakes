@@ -19,6 +19,7 @@ import {
   Zap
 } from 'lucide-react';
 import Badge from '../shared/Badge';
+import PhonePortal from '../shared/PhonePortal';
 import { PRODUCTS } from '../../data/mockData';
 
 export default function ProShopView({ 
@@ -341,8 +342,9 @@ export default function ProShopView({
 
       {/* Schedule Consultation Modal */}
       {consultationModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <PhonePortal>
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+            <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => {
                 setConsultationModal(false);
@@ -417,14 +419,16 @@ export default function ProShopView({
                 </button>
               </div>
             )}
+            </div>
           </div>
-        </div>
+        </PhonePortal>
       )}
 
       {/* Checkout Drawer / Modal */}
       {checkoutModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-[400px] max-h-[90vh] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col">
+        <PhonePortal>
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+            <div className="w-full max-w-[400px] max-h-[90vh] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col">
             <button
               onClick={() => {
                 setCheckoutModal(false);
@@ -519,8 +523,9 @@ export default function ProShopView({
                 </button>
               </div>
             )}
+            </div>
           </div>
-        </div>
+        </PhonePortal>
       )}
     </div>
   );

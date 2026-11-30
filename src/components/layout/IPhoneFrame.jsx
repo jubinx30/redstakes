@@ -52,7 +52,7 @@ export default function IPhoneFrame({ children }) {
 
           {/* OLED Screen Bezel & Container - Ultra-thin 1.15mm Micro-Bezel */}
           <div
-            className={`relative isolate w-full h-full rounded-none sm:rounded-[47px] overflow-hidden flex flex-col sm:bg-black sm:ring-1 sm:ring-black/90 transition-colors duration-300 ${
+            className={`relative isolate w-full h-full rounded-none sm:rounded-[47px] overflow-hidden flex flex-col sm:bg-black sm:border-[2px] sm:border-black transition-colors duration-300 ${
               isLight ? 'max-sm:bg-[#f4f6fa] text-slate-900' : 'max-sm:bg-[#171c26] text-white'
             }`}
           >

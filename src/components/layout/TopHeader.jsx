@@ -125,7 +125,7 @@ export default function TopHeader({
 
       {/* Sensor Diagnostics Modal (Global Shell) */}
       {showStatusModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
           <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setShowStatusModal(false)}
