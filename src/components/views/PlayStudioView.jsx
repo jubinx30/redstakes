@@ -420,7 +420,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
       {/* --- TOUR-GRADE RANGE SESSION HUD MODAL --- */}
       {isModalOpen && (
         <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-3.5 bg-black/85 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-3.5 bg-black/85 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in">
             <div className="w-full max-w-[420px] max-h-[94vh] bg-[#1f2634] border border-white/15 rounded-2xl p-4 shadow-2xl relative text-left flex flex-col overflow-y-auto no-scrollbar">
             
             {/* Modal Top Header */}
@@ -656,7 +656,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
       {/* 100+ Courses Catalog Modal */}
       {selectedCourseModal && (
         <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in">
             <div className="w-full max-w-[400px] max-h-[85vh] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div>
@@ -712,7 +712,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
       {/* Bag Mapping Modal */}
       {bagMappingModal && (
         <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in">
             <div className="w-full max-w-[400px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setBagMappingModal(false)}
@@ -752,7 +752,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
       {/* Skills Challenge Modal */}
       {skillsModal && (
         <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in">
             <div className="w-full max-w-[400px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setSkillsModal(false)}
@@ -797,7 +797,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
       {/* Nick Bradley AI Coach Modal */}
       {aiCoachModal && (
         <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in">
             <div className="w-full max-w-[400px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setAiCoachModal(false)}

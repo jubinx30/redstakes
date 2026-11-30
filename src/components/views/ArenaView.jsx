@@ -329,7 +329,7 @@ export default function ArenaView() {
       {/* Matchmaking Status Modal */}
       {matchmakingState !== 'idle' && (
         <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in">
             <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             {matchmakingState === 'searching' ? (
               <div className="flex flex-col items-center py-6 text-center space-y-4">
@@ -397,7 +397,7 @@ export default function ArenaView() {
       {/* Challenge Custom Player Modal */}
       {challengeModal && (
         <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in">
             <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setChallengeModal(false)}
@@ -445,7 +445,7 @@ export default function ArenaView() {
       {/* Submit League Round Modal */}
       {submitLeagueModal && (
         <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in">
             <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setSubmitLeagueModal(false)}
@@ -488,7 +488,7 @@ export default function ArenaView() {
       {/* Player Scorecard Modal */}
       {selectedPlayerModal && (
         <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in">
             <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setSelectedPlayerModal(null)}

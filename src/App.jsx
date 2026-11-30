@@ -138,7 +138,7 @@ function AppContent() {
 
           {/* Golfer Founder Profile Modal inside app screen */}
           {showProfileModal && (
-            <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in text-left">
+            <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in text-left">
               <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-3xl p-5 shadow-2xl relative text-left">
                 <button
                   onClick={() => setShowProfileModal(false)}

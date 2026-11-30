@@ -42,7 +42,7 @@ export default function SessionSummaryModal({
 
   return (
     <PhonePortal>
-      <div className="absolute inset-0 z-50 flex items-center justify-center p-3.5 bg-black/85 light:bg-slate-900/40 sm:rounded-[45px] animate-fade-in text-left">
+      <div className="absolute inset-0 z-50 flex items-center justify-center p-3.5 bg-black/85 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in text-left">
         <div className="w-full max-w-[420px] max-h-[92vh] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col overflow-y-auto no-scrollbar">
         {/* Close Button */}
         <button
