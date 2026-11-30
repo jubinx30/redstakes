@@ -161,7 +161,7 @@ export default function CheckoutView({
   if (cart.length === 0 && step !== 'confirmed') {
     return (
       <div className="flex flex-col items-center justify-center p-6 text-center h-full min-h-[500px] animate-fade-in font-sans">
-        <div className="w-16 h-16 rounded-3xl bg-[#141822] border border-white/10 flex items-center justify-center text-gray-400 mb-4 shadow-xl">
+        <div className="w-16 h-16 rounded-3xl bg-[#202736] border border-white/10 flex items-center justify-center text-gray-400 mb-4 shadow-xl">
           <ShoppingBag className="w-8 h-8 text-gray-400" />
         </div>
         <h2 className="text-xl font-black font-display text-white mb-2">Your Bag is Empty</h2>
@@ -179,7 +179,7 @@ export default function CheckoutView({
           </button>
           <button
             onClick={onBackToShop}
-            className="w-full py-2.5 px-4 bg-[#181c24] hover:bg-[#222733] border border-white/10 text-gray-300 font-mono text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer"
+            className="w-full py-2.5 px-4 bg-[#252d3d] hover:bg-[#303747] border border-white/10 text-gray-300 font-mono text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer"
           >
             Return to Pro Shop Catalog
           </button>
@@ -213,7 +213,7 @@ export default function CheckoutView({
             ? 'bg-[#f61919]/20 border-[#f61919] text-white shadow-[0_0_10px_rgba(246,25,25,0.3)]'
             : step === 'gateway' || step === 'confirmed'
             ? 'bg-[#10b981]/15 border-[#10b981]/40 text-emerald-400'
-            : 'bg-[#141822] border-white/5 text-gray-500'
+            : 'bg-[#202736] border-white/5 text-gray-500'
         }`}>
           1. REVIEW & SHIP
         </div>
@@ -222,14 +222,14 @@ export default function CheckoutView({
             ? 'bg-[#f61919]/20 border-[#f61919] text-white shadow-[0_0_10px_rgba(246,25,25,0.3)]'
             : step === 'confirmed'
             ? 'bg-[#10b981]/15 border-[#10b981]/40 text-emerald-400'
-            : 'bg-[#141822] border-white/5 text-gray-500'
+            : 'bg-[#202736] border-white/5 text-gray-500'
         }`}>
           2. PAYMENT GATEWAY
         </div>
         <div className={`py-1.5 px-2 rounded-lg text-center font-mono text-[10px] font-bold border transition-all ${
           step === 'confirmed'
             ? 'bg-[#10b981]/20 border-[#10b981] text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.4)]'
-            : 'bg-[#141822] border-white/5 text-gray-500'
+            : 'bg-[#202736] border-white/5 text-gray-500'
         }`}>
           3. CONFIRMATION
         </div>
@@ -254,7 +254,7 @@ export default function CheckoutView({
           </div>
 
           {/* Cart Items List with Full Info & Quantity Adjustment */}
-          <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl">
+          <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl">
             <div className="flex items-center justify-between pb-2 border-b border-white/5">
               <div className="flex items-center gap-2">
                 <ShoppingBag className="w-4 h-4 text-[#f61919]" />
@@ -278,7 +278,7 @@ export default function CheckoutView({
                 return (
                   <div key={item.id} className="py-3 flex gap-3 items-start">
                     {/* Item Image Thumb */}
-                    <div className="w-18 h-18 rounded-xl bg-[#0c1017] border border-white/10 overflow-hidden shrink-0 relative">
+                    <div className="w-18 h-18 rounded-xl bg-[#181e29] border border-white/10 overflow-hidden shrink-0 relative">
                       <img src={itemImage} alt={item.title} className="w-full h-full object-cover" />
                       <div className="absolute bottom-0 inset-x-0 bg-black/70 text-[8px] font-mono text-center text-gray-300 py-0.5">
                         {sensorBadge}
@@ -307,7 +307,7 @@ export default function CheckoutView({
 
                       {/* Quantity & Unit Price */}
                       <div className="flex items-center justify-between mt-2 pt-1 border-t border-white/5">
-                        <div className="flex items-center gap-1.5 bg-[#0b0d10] border border-white/10 rounded-lg p-0.5">
+                        <div className="flex items-center gap-1.5 bg-[#171c26] border border-white/10 rounded-lg p-0.5">
                           <button
                             onClick={() => {
                               if (qty > 1 && onUpdateQuantity) {
@@ -356,7 +356,7 @@ export default function CheckoutView({
           </div>
 
           {/* Customer & Shipping / Installation Address Form */}
-          <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl">
+          <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl">
             <div className="flex items-center gap-2 pb-2 border-b border-white/5">
               <MapPin className="w-4 h-4 text-emerald-400" />
               <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
@@ -371,7 +371,7 @@ export default function CheckoutView({
                   type="text"
                   value={customerInfo.fullName}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, fullName: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                 />
               </div>
 
@@ -381,7 +381,7 @@ export default function CheckoutView({
                   type="email"
                   value={customerInfo.email}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, email: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                 />
               </div>
 
@@ -391,7 +391,7 @@ export default function CheckoutView({
                   type="tel"
                   value={customerInfo.phone}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, phone: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                 />
               </div>
 
@@ -401,7 +401,7 @@ export default function CheckoutView({
                   type="text"
                   value={customerInfo.address}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, address: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                 />
               </div>
 
@@ -411,7 +411,7 @@ export default function CheckoutView({
                   type="text"
                   value={customerInfo.suite}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, suite: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                 />
               </div>
 
@@ -421,7 +421,7 @@ export default function CheckoutView({
                   type="text"
                   value={customerInfo.city}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, city: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                 />
               </div>
 
@@ -431,7 +431,7 @@ export default function CheckoutView({
                   type="text"
                   value={customerInfo.state}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, state: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                 />
               </div>
 
@@ -441,7 +441,7 @@ export default function CheckoutView({
                   type="text"
                   value={customerInfo.zip}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, zip: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                 />
               </div>
 
@@ -450,7 +450,7 @@ export default function CheckoutView({
                 <select
                   value={customerInfo.roomType}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, roomType: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none"
                 >
                   <option>Basement / Dedicated Simulator Bay</option>
                   <option>Residential Heated Garage Studio</option>
@@ -462,7 +462,7 @@ export default function CheckoutView({
           </div>
 
           {/* White-Glove Shipping Options */}
-          <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl">
+          <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl">
             <div className="flex items-center gap-2 pb-2 border-b border-white/5">
               <Truck className="w-4 h-4 text-amber-400" />
               <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
@@ -475,8 +475,8 @@ export default function CheckoutView({
                 onClick={() => setShippingMethod('white-glove')}
                 className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
                   shippingMethod === 'white-glove'
-                    ? 'bg-[#181c26] border-emerald-500/50 shadow-[0_0_12px_rgba(16,185,129,0.2)]'
-                    : 'bg-[#141822] border-white/5 hover:border-white/20'
+                    ? 'bg-[#252d3e] border-emerald-500/50 shadow-[0_0_12px_rgba(16,185,129,0.2)]'
+                    : 'bg-[#202736] border-white/5 hover:border-white/20'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
@@ -497,8 +497,8 @@ export default function CheckoutView({
                 onClick={() => setShippingMethod('express-calibration')}
                 className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
                   shippingMethod === 'express-calibration'
-                    ? 'bg-[#181c26] border-amber-500/50 shadow-[0_0_12px_rgba(245,158,11,0.2)]'
-                    : 'bg-[#141822] border-white/5 hover:border-white/20'
+                    ? 'bg-[#252d3e] border-amber-500/50 shadow-[0_0_12px_rgba(245,158,11,0.2)]'
+                    : 'bg-[#202736] border-white/5 hover:border-white/20'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
@@ -518,7 +518,7 @@ export default function CheckoutView({
           </div>
 
           {/* Promo Code Box */}
-          <div className="p-3 rounded-xl bg-[#13171f] border border-white/10 flex flex-col gap-2">
+          <div className="p-3 rounded-xl bg-[#1f2634] border border-white/10 flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono text-gray-300 font-semibold flex items-center gap-1.5">
                 <Tag className="w-3.5 h-3.5 text-[#f61919]" />
@@ -537,12 +537,12 @@ export default function CheckoutView({
                 placeholder="Enter BF20 or Voucher"
                 value={promoCode}
                 onChange={(e) => setPromoCode(e.target.value)}
-                className="flex-1 px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-xs font-mono uppercase text-white outline-none focus:border-[#f61919]"
+                className="flex-1 px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs font-mono uppercase text-white outline-none focus:border-[#f61919]"
               />
               {appliedPromo.active ? (
                 <button
                   onClick={handleRemovePromo}
-                  className="px-3 py-2 bg-[#1b222d] hover:bg-[#252f3f] text-gray-300 text-xs font-mono font-bold uppercase rounded-xl transition-all cursor-pointer"
+                  className="px-3 py-2 bg-[#283142] hover:bg-[#334054] text-gray-300 text-xs font-mono font-bold uppercase rounded-xl transition-all cursor-pointer"
                 >
                   Remove
                 </button>
@@ -561,7 +561,7 @@ export default function CheckoutView({
           </div>
 
           {/* Price Breakdown & Next Step Button */}
-          <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl">
+          <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl">
             <div className="space-y-1.5 font-mono text-xs">
               <div className="flex justify-between text-gray-400">
                 <span>Hardware Subtotal:</span>
@@ -612,7 +612,7 @@ export default function CheckoutView({
       {step === 'gateway' && (
         <div className="flex flex-col gap-4 animate-fade-in">
           {/* Header & Order Amount Summary Strip */}
-          <div className="p-3.5 rounded-2xl bg-[#141822] border border-white/10 flex items-center justify-between shadow-lg">
+          <div className="p-3.5 rounded-2xl bg-[#202736] border border-white/10 flex items-center justify-between shadow-lg">
             <div className="flex flex-col">
               <span className="text-[10px] font-mono text-gray-400 uppercase">AMOUNT TO AUTHORIZE</span>
               <span className="text-2xl font-bold font-mono text-emerald-400">
@@ -633,7 +633,7 @@ export default function CheckoutView({
           </div>
 
           {/* Payment Method Selector Tabs */}
-          <div className="grid grid-cols-4 gap-1.5 p-1 bg-[#0e121a] rounded-xl border border-white/5">
+          <div className="grid grid-cols-4 gap-1.5 p-1 bg-[#1a202c] rounded-xl border border-white/5">
             <button
               onClick={() => setPaymentMethod('card')}
               className={`py-2 px-1 rounded-lg text-center font-mono text-[10px] font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
@@ -674,7 +674,7 @@ export default function CheckoutView({
               onClick={() => setPaymentMethod('wire')}
               className={`py-2 px-1 rounded-lg text-center font-mono text-[10px] font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
                 paymentMethod === 'wire'
-                  ? 'bg-[#1e293b] text-white border border-white/20 shadow-md'
+                  ? 'bg-[#2b384d] text-white border border-white/20 shadow-md'
                   : 'text-gray-400 hover:text-white'
               }`}
             >
@@ -687,7 +687,7 @@ export default function CheckoutView({
           {paymentMethod === 'card' && (
             <div className="flex flex-col gap-3">
               {/* Interactive Virtual Card Hologram */}
-              <div className="relative w-full aspect-[1.8/1] rounded-2xl p-4 overflow-hidden shadow-2xl border border-white/20 bg-gradient-to-br from-[#1c2230] via-[#10141d] to-[#080a0e] flex flex-col justify-between">
+              <div className="relative w-full aspect-[1.8/1] rounded-2xl p-4 overflow-hidden shadow-2xl border border-white/20 bg-gradient-to-br from-[#2a3345] via-[#1c2330] to-[#141923] flex flex-col justify-between theme-preserve-dark">
                 {/* Background circuit lines glow */}
                 <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#f61919_1px,transparent_1px)] [background-size:16px_16px]" />
                 
@@ -726,7 +726,7 @@ export default function CheckoutView({
               </div>
 
               {/* Card Inputs Form */}
-              <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl font-mono text-xs">
+              <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl font-mono text-xs">
                 <div>
                   <div className="flex justify-between items-center mb-1">
                     <label className="text-[10px] text-gray-400">Card Number</label>
@@ -738,7 +738,7 @@ export default function CheckoutView({
                       value={cardDetails.cardNumber}
                       onChange={handleCardNumberChange}
                       placeholder="4242 4242 4242 4242"
-                      className="w-full px-3 py-2.5 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919] font-mono tracking-wider"
+                      className="w-full px-3 py-2.5 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919] font-mono tracking-wider"
                     />
                     <CreditCard className="w-4 h-4 text-gray-500 absolute right-3 top-3" />
                   </div>
@@ -752,7 +752,7 @@ export default function CheckoutView({
                       value={cardDetails.expDate}
                       onChange={(e) => setCardDetails({ ...cardDetails, expDate: e.target.value })}
                       placeholder="MM/YY"
-                      className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                      className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                     />
                   </div>
                   <div>
@@ -763,7 +763,7 @@ export default function CheckoutView({
                       onChange={(e) => setCardDetails({ ...cardDetails, cvv: e.target.value })}
                       maxLength={4}
                       placeholder="•••"
-                      className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                      className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                     />
                   </div>
                 </div>
@@ -775,7 +775,7 @@ export default function CheckoutView({
                     value={cardDetails.cardHolder}
                     onChange={(e) => setCardDetails({ ...cardDetails, cardHolder: e.target.value.toUpperCase() })}
                     placeholder="ALEX REED"
-                    className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                    className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                   />
                 </div>
 
@@ -794,7 +794,7 @@ export default function CheckoutView({
 
           {/* METHOD 2: APPLE PAY / GOOGLE PAY */}
           {paymentMethod === 'apple-pay' && (
-            <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl animate-fade-in font-sans">
+            <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl animate-fade-in font-sans">
               <div className="flex items-center gap-2 pb-2 border-b border-white/5">
                 <Smartphone className="w-4 h-4 text-white" />
                 <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
@@ -802,7 +802,7 @@ export default function CheckoutView({
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-black border border-white/10 flex items-center justify-between">
+              <div className="p-3.5 rounded-xl bg-[#171c26] border border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-7 rounded bg-gradient-to-r from-gray-700 to-gray-900 border border-white/20 flex items-center justify-center font-mono text-[9px] text-white font-bold">
                     CARD
@@ -815,7 +815,7 @@ export default function CheckoutView({
                 <Badge variant="emerald" size="xs">READY</Badge>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#181c24] border border-white/5 space-y-1 font-mono text-[11px]">
+              <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 space-y-1 font-mono text-[11px]">
                 <div className="flex justify-between text-gray-400">
                   <span>Shipping Contact:</span>
                   <span className="text-white">{customerInfo.phone}</span>
@@ -834,7 +834,7 @@ export default function CheckoutView({
 
           {/* METHOD 3: AFFIRM / KLARNA 0% APR FINANCING */}
           {paymentMethod === 'affirm' && (
-            <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl animate-fade-in font-sans">
+            <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl animate-fade-in font-sans">
               <div className="flex items-center justify-between pb-2 border-b border-white/5">
                 <div className="flex items-center gap-2">
                   <Zap className="w-4 h-4 text-[#00d68f]" />
@@ -849,7 +849,7 @@ export default function CheckoutView({
 
               <div className="space-y-2 font-mono text-xs">
                 {/* 36 Months */}
-                <div className="p-3 rounded-xl bg-[#181c26] border border-emerald-500/40 flex items-center justify-between shadow-sm">
+                <div className="p-3 rounded-xl bg-[#252d3e] border border-emerald-500/40 flex items-center justify-between shadow-sm">
                   <div>
                     <div className="font-bold text-white text-sm">
                       ${Math.round(totalAmount / 36).toLocaleString()}/mo
@@ -860,7 +860,7 @@ export default function CheckoutView({
                 </div>
 
                 {/* 24 Months */}
-                <div className="p-3 rounded-xl bg-[#141822] border border-white/5 flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-[#202736] border border-white/5 flex items-center justify-between">
                   <div>
                     <div className="font-bold text-white text-sm">
                       ${Math.round(totalAmount / 24).toLocaleString()}/mo
@@ -871,7 +871,7 @@ export default function CheckoutView({
                 </div>
 
                 {/* 12 Months */}
-                <div className="p-3 rounded-xl bg-[#141822] border border-white/5 flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-[#202736] border border-white/5 flex items-center justify-between">
                   <div>
                     <div className="font-bold text-white text-sm">
                       ${Math.round(totalAmount / 12).toLocaleString()}/mo
@@ -882,7 +882,7 @@ export default function CheckoutView({
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-[#181c24] border border-white/5 flex items-center gap-2 text-xs text-gray-300 font-sans">
+              <div className="p-2.5 rounded-xl bg-[#252d3d] border border-white/5 flex items-center gap-2 text-xs text-gray-300 font-sans">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Instant decision with zero impact to your personal credit score.</span>
               </div>
@@ -891,7 +891,7 @@ export default function CheckoutView({
 
           {/* METHOD 4: WIRE / ESCROW */}
           {paymentMethod === 'wire' && (
-            <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl animate-fade-in font-mono text-xs">
+            <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl animate-fade-in font-mono text-xs">
               <div className="flex items-center gap-2 pb-2 border-b border-white/5 font-sans">
                 <Building2 className="w-4 h-4 text-amber-400" />
                 <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
@@ -903,7 +903,7 @@ export default function CheckoutView({
                 Preferred for country clubs and multi-bay commercial commercial studio builds ($10k+). Funds held in insured escrow until installation is signed off.
               </p>
 
-              <div className="p-3 rounded-xl bg-[#0b0d10] border border-white/10 space-y-1.5 text-[11px]">
+              <div className="p-3 rounded-xl bg-[#171c26] border border-white/10 space-y-1.5 text-[11px]">
                 <div className="flex justify-between">
                   <span className="text-gray-400">Escrow Beneficiary:</span>
                   <span className="text-white font-bold">Red Stakes Golf Technologies LLC</span>
@@ -930,15 +930,15 @@ export default function CheckoutView({
 
           {/* Security & Guarantee Trust Seals */}
           <div className="grid grid-cols-3 gap-2 text-center font-mono text-[9px] text-gray-400">
-            <div className="p-2 rounded-xl bg-[#13171f] border border-white/5 flex flex-col items-center gap-1">
+            <div className="p-2 rounded-xl bg-[#1f2634] border border-white/5 flex flex-col items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span>365-Day Guarantee</span>
             </div>
-            <div className="p-2 rounded-xl bg-[#13171f] border border-white/5 flex flex-col items-center gap-1">
+            <div className="p-2 rounded-xl bg-[#1f2634] border border-white/5 flex flex-col items-center gap-1">
               <Lock className="w-3.5 h-3.5 text-amber-400" />
               <span>PCI-DSS Level 1</span>
             </div>
-            <div className="p-2 rounded-xl bg-[#13171f] border border-white/5 flex flex-col items-center gap-1">
+            <div className="p-2 rounded-xl bg-[#1f2634] border border-white/5 flex flex-col items-center gap-1">
               <Layers className="w-3.5 h-3.5 text-cyan-400" />
               <span>3-Yr Hardware War.</span>
             </div>
@@ -947,7 +947,7 @@ export default function CheckoutView({
           {/* Payment Button & Processing Overlay */}
           <div className="relative pt-1">
             {isProcessingPayment ? (
-              <div className="w-full py-5 rounded-2xl bg-[#141822] border border-emerald-500/40 flex flex-col items-center justify-center gap-2 shadow-[0_0_30px_rgba(16,185,129,0.3)] animate-pulse">
+              <div className="w-full py-5 rounded-2xl bg-[#202736] border border-emerald-500/40 flex flex-col items-center justify-center gap-2 shadow-[0_0_30px_rgba(16,185,129,0.3)] animate-pulse">
                 <div className="w-6 h-6 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin" />
                 <span className="text-xs font-mono font-bold text-emerald-400">
                   {gatewayStatusText}
@@ -982,7 +982,7 @@ export default function CheckoutView({
       {step === 'confirmed' && (
         <div className="flex flex-col gap-4 animate-fade-in">
           {/* Success Banner */}
-          <div className="p-5 rounded-3xl bg-gradient-to-b from-[#10b981]/20 via-[#13171f] to-[#13171f] border border-emerald-500/40 shadow-[0_0_35px_rgba(16,185,129,0.25)] text-center flex flex-col items-center gap-2">
+          <div className="p-5 rounded-3xl bg-gradient-to-b from-[#10b981]/20 via-[#1f2634] to-[#1f2634] border border-emerald-500/40 shadow-[0_0_35px_rgba(16,185,129,0.25)] text-center flex flex-col items-center gap-2">
             <div className="w-14 h-14 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-emerald-400 mb-1 shadow-[0_0_20px_rgba(16,185,129,0.5)]">
               <Check className="w-8 h-8 stroke-[3]" />
             </div>
@@ -1004,7 +1004,7 @@ export default function CheckoutView({
           </div>
 
           {/* Live Logistics Timeline */}
-          <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl font-mono text-xs">
+          <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl font-mono text-xs">
             <div className="flex items-center gap-2 pb-2 border-b border-white/5 font-sans">
               <Clock className="w-4 h-4 text-emerald-400" />
               <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
@@ -1014,14 +1014,14 @@ export default function CheckoutView({
 
             <div className="space-y-3 relative pl-4 border-l-2 border-emerald-500/40 ml-2">
               <div className="relative">
-                <span className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-[#13171f]" />
+                <span className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-[#1f2634]" />
                 <div className="font-bold text-white text-[11px]">Step 1: Escrow Authorized & Bay Reserved</div>
                 <div className="text-[10px] text-emerald-400">Completed today • {orderDate}</div>
               </div>
 
               <div className="relative">
-                <span className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-amber-400 animate-ping ring-4 ring-[#13171f]" />
-                <span className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-amber-400 ring-4 ring-[#13171f]" />
+                <span className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-amber-400 animate-ping ring-4 ring-[#1f2634]" />
+                <span className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-amber-400 ring-4 ring-[#1f2634]" />
                 <div className="font-bold text-white text-[11px]">Step 2: Optical Dual-Vision Calibration</div>
                 <div className="text-[10px] text-gray-300 font-sans">
                   Brighton, MI robotics lab verifies 3,200 FPS high-speed sub-millimeter sensors
@@ -1029,13 +1029,13 @@ export default function CheckoutView({
               </div>
 
               <div className="relative opacity-60">
-                <span className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-gray-600 ring-4 ring-[#13171f]" />
+                <span className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-gray-600 ring-4 ring-[#1f2634]" />
                 <div className="font-bold text-white text-[11px]">Step 3: White-Glove Dedicated Freight</div>
                 <div className="text-[10px] text-gray-400">Estimated transit: 3 business days to {customerInfo.city}, {customerInfo.state}</div>
               </div>
 
               <div className="relative opacity-60">
-                <span className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-gray-600 ring-4 ring-[#13171f]" />
+                <span className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-gray-600 ring-4 ring-[#1f2634]" />
                 <div className="font-bold text-white text-[11px]">Step 4: On-Site Setup & Software Bay Lock</div>
                 <div className="text-[10px] text-gray-400">White-glove team unboxes and pairs your club telemetry</div>
               </div>
@@ -1043,7 +1043,7 @@ export default function CheckoutView({
           </div>
 
           {/* Itemized Order Receipt Breakdown */}
-          <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-2.5 shadow-xl font-mono text-xs">
+          <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-2.5 shadow-xl font-mono text-xs">
             <span className="text-xs font-mono font-bold text-white uppercase tracking-wider pb-1 border-b border-white/5">
               ITEMIZED INVOICE SUMMARY
             </span>
@@ -1086,7 +1086,7 @@ export default function CheckoutView({
               onClick={() => {
                 alert(`Receipt #${orderId} for $${finalPaidTotal.toLocaleString()} generated and sent to ${customerInfo.email}`);
               }}
-              className="w-full py-3 px-4 rounded-xl bg-[#1b222d] hover:bg-[#252f3f] border border-white/10 text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
+              className="w-full py-3 px-4 rounded-xl bg-[#283142] hover:bg-[#334054] border border-white/10 text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
             >
               <Download className="w-3.5 h-3.5 text-amber-400" />
               <span>Download Official Tax Invoice (PDF)</span>

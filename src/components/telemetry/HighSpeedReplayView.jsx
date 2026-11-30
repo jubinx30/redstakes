@@ -112,9 +112,9 @@ export default function HighSpeedReplayView({ shot, onClose }) {
   const impactPoint = shot?.impactRadar?.point || '+2mm Toe • High Flush';
 
   return (
-    <div className="absolute inset-0 z-50 flex flex-col bg-[#0b0d10] text-white animate-fade-in overflow-hidden">
+    <div className="absolute inset-0 z-50 flex flex-col bg-[#171c26] text-white animate-fade-in overflow-hidden">
       {/* 1. Dedicated Top Navigation Bar */}
-      <div className="flex items-center justify-between px-4 py-3 bg-[#11141c] border-b border-white/10 shrink-0">
+      <div className="flex items-center justify-between px-4 py-3 bg-[#1d2431] border-b border-white/10 shrink-0">
         <button
           onClick={onClose}
           className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-gray-300 hover:text-white transition-all cursor-pointer active:scale-95 group"
@@ -147,9 +147,9 @@ export default function HighSpeedReplayView({ shot, onClose }) {
       {/* 2. Scrollable Body Content */}
       <div className="flex-1 overflow-y-auto no-scrollbar p-4 flex flex-col gap-4 text-left">
         {/* High-Speed Optical Player Container */}
-        <div className="relative w-full rounded-2xl bg-[#090b10] border border-white/15 overflow-hidden shadow-2xl flex flex-col">
+        <div className="relative w-full rounded-2xl bg-[#151a24] border border-white/15 overflow-hidden shadow-2xl flex flex-col">
           {/* Viewport Canvas (SVG Impact Simulation + Overlays) */}
-          <div className="relative w-full h-56 bg-gradient-to-b from-[#0e121a] via-[#090b10] to-[#07080c] overflow-hidden select-none">
+          <div className="relative w-full h-56 bg-gradient-to-b from-[#1a202c] via-[#151a24] to-[#131822] overflow-hidden select-none theme-preserve-dark">
             {/* Subtle background studio image */}
             <img 
               src="/images/lifestyle_wide.png" 
@@ -183,8 +183,8 @@ export default function HighSpeedReplayView({ shot, onClose }) {
               <defs>
                 <linearGradient id="clubFaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#4a5568" />
-                  <stop offset="50%" stopColor="#2d3748" />
-                  <stop offset="100%" stopColor="#1a202c" />
+                  <stop offset="50%" stopColor="#3b475c" />
+                  <stop offset="100%" stopColor="#273041" />
                 </linearGradient>
                 <linearGradient id="tracerBeam" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#f61919" stopOpacity="0" />
@@ -247,26 +247,26 @@ export default function HighSpeedReplayView({ shot, onClose }) {
 
             {/* Top Live Video HUD Overlay */}
             <div className="absolute top-2 left-2 right-2 flex items-center justify-between z-10 font-mono pointer-events-none">
-              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/80 border border-white/10 backdrop-blur-md text-[9px]">
+              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/65 border border-white/10 backdrop-blur-md text-[9px]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#a3e635] animate-ping" />
                 <span className="text-[#a3e635] font-bold">OPTICAL 480 FPS</span>
                 <span className="text-gray-400">|</span>
                 <span className="text-gray-300">CAM #01 FACE-ON</span>
               </div>
 
-              <div className="px-2 py-0.5 rounded bg-black/80 border border-white/10 backdrop-blur-md text-[10px] font-bold text-white">
+              <div className="px-2 py-0.5 rounded bg-black/65 border border-white/10 backdrop-blur-md text-[10px] font-bold text-white">
                 {currentMs > 0 ? `+${currentMs.toFixed(2)}` : currentMs.toFixed(2)} ms
               </div>
             </div>
 
             {/* Bottom Live Video HUD Overlay */}
             <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between z-10 font-mono pointer-events-none text-[10px]">
-              <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-black/80 border border-white/10 text-gray-300 backdrop-blur-md">
+              <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-black/65 border border-white/10 text-gray-300 backdrop-blur-md">
                 <Crosshair className="w-3 h-3 text-[#f61919]" />
                 <span className="text-emerald-400 font-bold">Groove #3 Flush</span>
               </div>
 
-              <div className="px-2 py-0.5 rounded bg-black/80 border border-white/10 text-gray-300 backdrop-blur-md">
+              <div className="px-2 py-0.5 rounded bg-black/65 border border-white/10 text-gray-300 backdrop-blur-md">
                 <span>Dwell: </span>
                 <span className="text-[#a3e635] font-bold">0.45 ms</span>
               </div>
@@ -274,7 +274,7 @@ export default function HighSpeedReplayView({ shot, onClose }) {
           </div>
 
           {/* Interactive Player Controls & Timeline Scrubber */}
-          <div className="p-3 bg-[#13171f] flex flex-col gap-2.5">
+          <div className="p-3 bg-[#1f2634] flex flex-col gap-2.5">
             {/* Timeline Progress Bar */}
             <div className="flex flex-col gap-1">
               <div className="flex justify-between items-center text-[9px] font-mono text-gray-400 px-0.5">
@@ -291,7 +291,7 @@ export default function HighSpeedReplayView({ shot, onClose }) {
                   step="0.5"
                   value={timelinePos}
                   onChange={handleSeek}
-                  className="w-full h-2 bg-[#1b222d] rounded-lg appearance-none cursor-pointer accent-[#f61919] z-10"
+                  className="w-full h-2 bg-[#283142] rounded-lg appearance-none cursor-pointer accent-[#f61919] z-10"
                 />
                 {/* Center impact marker notch */}
                 <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-red-500/80 -translate-x-1/2 pointer-events-none" />
@@ -304,14 +304,14 @@ export default function HighSpeedReplayView({ shot, onClose }) {
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={handleReset}
-                  className="p-1.5 rounded-lg bg-[#181c24] hover:bg-[#202632] border border-white/5 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg bg-[#252d3d] hover:bg-[#2d3647] border border-white/5 text-gray-400 hover:text-white transition-colors cursor-pointer"
                   title="Rewind to start"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => handleStep(-1)}
-                  className="p-1.5 rounded-lg bg-[#181c24] hover:bg-[#202632] border border-white/5 text-gray-300 hover:text-white transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg bg-[#252d3d] hover:bg-[#2d3647] border border-white/5 text-gray-300 hover:text-white transition-colors cursor-pointer"
                   title="Step 1 frame backward"
                 >
                   <SkipBack className="w-3.5 h-3.5" />
@@ -334,7 +334,7 @@ export default function HighSpeedReplayView({ shot, onClose }) {
                 </button>
                 <button
                   onClick={() => handleStep(1)}
-                  className="p-1.5 rounded-lg bg-[#181c24] hover:bg-[#202632] border border-white/5 text-gray-300 hover:text-white transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg bg-[#252d3d] hover:bg-[#2d3647] border border-white/5 text-gray-300 hover:text-white transition-colors cursor-pointer"
                   title="Step 1 frame forward"
                 >
                   <SkipForward className="w-3.5 h-3.5" />
@@ -350,7 +350,7 @@ export default function HighSpeedReplayView({ shot, onClose }) {
                     className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
                       playbackSpeed === speed
                         ? 'bg-[#a3e635] text-black font-bold'
-                        : 'bg-[#181c24] text-gray-400 hover:text-white'
+                        : 'bg-[#252d3d] text-gray-400 hover:text-white'
                     }`}
                   >
                     {speed === 0.1 ? '480 FPS' : `${speed}x`}
@@ -363,7 +363,7 @@ export default function HighSpeedReplayView({ shot, onClose }) {
 
         {/* 3. Optical Impact Kinematics Grid */}
         <div className="grid grid-cols-2 gap-2 font-mono">
-          <div className="p-3 rounded-xl bg-[#13171f] border border-white/10 flex flex-col gap-1">
+          <div className="p-3 rounded-xl bg-[#1f2634] border border-white/10 flex flex-col gap-1">
             <span className="text-[10px] text-gray-400 uppercase">Sustained Club Speed</span>
             <div className="text-base font-bold text-white flex items-center gap-1.5">
               <span>{clubSpeedMetric} MPH</span>
@@ -372,7 +372,7 @@ export default function HighSpeedReplayView({ shot, onClose }) {
             <span className="text-[9px] text-gray-500">Peak bottom quadrant velocity</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#13171f] border border-white/10 flex flex-col gap-1">
+          <div className="p-3 rounded-xl bg-[#1f2634] border border-white/10 flex flex-col gap-1">
             <span className="text-[10px] text-gray-400 uppercase">Face Deflection</span>
             <div className="text-base font-bold text-emerald-400 flex items-center gap-1.5">
               <span>0.0°</span>
@@ -381,7 +381,7 @@ export default function HighSpeedReplayView({ shot, onClose }) {
             <span className="text-[9px] text-gray-500">Zero twisting on impact</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#13171f] border border-white/10 flex flex-col gap-1">
+          <div className="p-3 rounded-xl bg-[#1f2634] border border-white/10 flex flex-col gap-1">
             <span className="text-[10px] text-gray-400 uppercase">Impact Compression</span>
             <div className="text-base font-bold text-white flex items-center gap-1.5">
               <span>0.45 ms</span>
@@ -390,7 +390,7 @@ export default function HighSpeedReplayView({ shot, onClose }) {
             <span className="text-[9px] text-gray-500">Max energy transfer window</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#13171f] border border-white/10 flex flex-col gap-1">
+          <div className="p-3 rounded-xl bg-[#1f2634] border border-white/10 flex flex-col gap-1">
             <span className="text-[10px] text-gray-400 uppercase">Contact Point</span>
             <div className="text-base font-bold text-amber-400 truncate">
               {impactPoint}
@@ -400,7 +400,7 @@ export default function HighSpeedReplayView({ shot, onClose }) {
         </div>
 
         {/* 4. Machine Vision Optical Diagnostics Card */}
-        <div className="p-4 rounded-2xl bg-[#13171f] border border-white/10 flex flex-col gap-2.5 shadow-xl">
+        <div className="p-4 rounded-2xl bg-[#1f2634] border border-white/10 flex flex-col gap-2.5 shadow-xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#f61919]" />
@@ -417,7 +417,7 @@ export default function HighSpeedReplayView({ shot, onClose }) {
             Ultra high-speed optical capture confirms clean ball decompression without face deflection. Clubhead speed was sustained at {clubSpeedMetric} MPH through bottom quadrant.
           </p>
 
-          <div className="p-2.5 rounded-xl bg-[#181c24] border border-white/5 font-mono text-[11px] text-gray-300 flex items-center justify-between">
+          <div className="p-2.5 rounded-xl bg-[#252d3d] border border-white/5 font-mono text-[11px] text-gray-300 flex items-center justify-between">
             <span className="text-gray-400">CMOS Sensor Resolution:</span>
             <span className="text-white font-bold">480 FPS @ 0.05mm Spatial</span>
           </div>
@@ -428,7 +428,7 @@ export default function HighSpeedReplayView({ shot, onClose }) {
           <button
             onClick={handleExport}
             disabled={isExporting}
-            className="w-full py-3 px-4 rounded-xl bg-[#181c24] hover:bg-[#202632] border border-white/10 hover:border-white/20 text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-98"
+            className="w-full py-3 px-4 rounded-xl bg-[#252d3d] hover:bg-[#2d3647] border border-white/10 hover:border-white/20 text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-98"
           >
             {isExporting ? (
               <>

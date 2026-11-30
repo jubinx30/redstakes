@@ -117,7 +117,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
 
   return (
     <div className="absolute inset-0 z-50 flex items-center justify-center p-3 bg-black/85 backdrop-blur-md animate-fade-in text-left">
-      <div className="w-full max-w-[395px] max-h-[92%] bg-[#13171f] border border-white/15 rounded-3xl p-5 shadow-2xl relative flex flex-col overflow-hidden">
+      <div className="w-full max-w-[395px] max-h-[92%] bg-[#1f2634] border border-white/15 rounded-3xl p-5 shadow-2xl relative flex flex-col overflow-hidden">
         
         {/* Close Button */}
         <button
@@ -143,7 +143,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
         </div>
 
         {/* Tab Toggle: Sign In vs Create Account */}
-        <div className="grid grid-cols-2 p-1 bg-[#181c24] rounded-xl border border-white/5 my-3 shrink-0">
+        <div className="grid grid-cols-2 p-1 bg-[#252d3d] rounded-xl border border-white/5 my-3 shrink-0">
           <button
             onClick={() => setAuthMode('login')}
             className={`py-1.5 text-xs font-mono font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer ${
@@ -182,7 +182,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Alex Reed"
-                    className="w-full pl-9 pr-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#f61919]"
+                    className="w-full pl-9 pr-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#f61919]"
                   />
                 </div>
               </div>
@@ -196,7 +196,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                     value={handicap}
                     onChange={(e) => setHandicap(e.target.value)}
                     placeholder="+1.4"
-                    className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-xs text-emerald-400 font-mono font-bold outline-none focus:border-[#f61919]"
+                    className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-emerald-400 font-mono font-bold outline-none focus:border-[#f61919]"
                   />
                 </div>
                 <div>
@@ -206,7 +206,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                     value={homeStudio}
                     onChange={(e) => setHomeStudio(e.target.value)}
                     placeholder="Bay 04"
-                    className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#f61919]"
+                    className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#f61919]"
                   />
                 </div>
               </div>
@@ -224,7 +224,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="alex.reed@redstakesgolf.com"
-                className="w-full pl-9 pr-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#f61919]"
+                className="w-full pl-9 pr-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#f61919]"
               />
             </div>
           </div>
@@ -247,7 +247,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full pl-9 pr-9 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#f61919]"
+                className="w-full pl-9 pr-9 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#f61919]"
               />
               <button
                 type="button"
@@ -266,7 +266,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
               id="rememberBay"
               checked={rememberBay}
               onChange={(e) => setRememberBay(e.target.checked)}
-              className="w-3.5 h-3.5 rounded bg-[#0b0d10] border-white/20 text-[#f61919] focus:ring-0 cursor-pointer"
+              className="w-3.5 h-3.5 rounded bg-[#171c26] border-white/20 text-[#f61919] focus:ring-0 cursor-pointer"
             />
             <label htmlFor="rememberBay" className="text-[11px] text-gray-300 font-sans cursor-pointer">
               Remember credentials for this Simulator Bay

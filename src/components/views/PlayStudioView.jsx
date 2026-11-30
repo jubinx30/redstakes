@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import Badge from '../shared/Badge';
 import SessionSummaryModal from '../shared/SessionSummaryModal';
+import PhonePortal from '../shared/PhonePortal';
 import { COURSES_CATALOG, MOCK_USER } from '../../data/mockData';
 import { useRangeSession } from '../../context/RangeSessionContext';
 
@@ -93,7 +94,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
   return (
     <div className="flex flex-col gap-4 px-4 pt-3 pb-8 text-left animate-fade-in">
       {/* 1. Top Sensor Status Banner */}
-      <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#141822] border border-white/10 shadow-sm">
+      <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#202736] border border-white/10 shadow-sm">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
             <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isSessionActive ? 'bg-red-400' : 'bg-emerald-400'}`} />
@@ -132,19 +133,19 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
       </div>
 
       {/* 2. Hero Session Card */}
-      <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#13171f] shadow-2xl group">
+      <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#1f2634] shadow-2xl group">
         {/* Course Background Graphic */}
-        <div className="relative h-48 w-full overflow-hidden bg-[#0d1117]">
+        <div className="relative h-44 w-full overflow-hidden bg-[#191f2a] light:border-b light:border-slate-900/10">
           <img 
             src="/images/simulator_bay.png" 
             alt="RSG Studio Simulator Bay" 
-            className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" 
+            className="w-full h-full object-cover opacity-65 light:opacity-100 group-hover:scale-105 transition-transform duration-700" 
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#13171f] via-[#13171f]/60 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1f2634] via-[#1f2634]/80 to-transparent light:hidden" />
           
           {/* Top Overlays */}
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-            <Badge variant="glass" size="xs">
+            <Badge variant="glass" size="xs" className="theme-preserve-dark">
               BAY 04 • ULTRA-HDR
             </Badge>
             <Badge variant="limeSolid" size="xs" className="font-mono">
@@ -154,7 +155,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
         </div>
 
         {/* Content & Action Buttons */}
-        <div className="relative p-4 -mt-12 flex flex-col gap-3">
+        <div className="relative p-4 -mt-5 light:mt-0 flex flex-col gap-3">
           <div>
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-widest text-[#ff3b30] font-bold flex items-center gap-1">
@@ -197,16 +198,16 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => setSelectedCourseModal(true)}
-              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#1b222d]/90 hover:bg-[#242c3a] border border-white/10 text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#283142]/90 light:bg-slate-100 hover:bg-[#323d50] light:hover:bg-slate-200 border border-white/10 light:border-slate-900/12 text-white light:text-slate-800 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
             >
-              <Compass className="w-3.5 h-3.5 text-emerald-400" />
+              <Compass className="w-3.5 h-3.5 text-emerald-400 light:text-emerald-600" />
               100+ COURSES
             </button>
             <button
               onClick={() => setSkillsModal(true)}
-              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#1b222d]/90 hover:bg-[#242c3a] border border-white/10 text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#283142]/90 light:bg-slate-100 hover:bg-[#323d50] light:hover:bg-slate-200 border border-white/10 light:border-slate-900/12 text-white light:text-slate-800 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
             >
-              <Target className="w-3.5 h-3.5 text-[#a3e635]" />
+              <Target className="w-3.5 h-3.5 text-[#a3e635] light:text-lime-600" />
               SKILLS CHALLENGE
             </button>
           </div>
@@ -227,7 +228,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
           </span>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-[#13171f] border border-white/10 shadow-md flex flex-col gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#1f2634] border border-white/10 shadow-md flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <div className="flex flex-col">
               <span className="text-sm font-bold text-white font-display">
@@ -237,7 +238,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
                 {sessionShots.length} total shots tracked in session
               </span>
             </div>
-            <div className="flex items-center gap-1.5 bg-[#1b222d] px-2.5 py-1 rounded-lg border border-white/5">
+            <div className="flex items-center gap-1.5 bg-[#283142] px-2.5 py-1 rounded-lg border border-white/5">
               <span className="font-mono text-base font-bold text-[#10b981]">
                 {sessionStats.avgSmash}
               </span>
@@ -247,7 +248,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
 
           {/* Metric Trio */}
           <div className="grid grid-cols-3 gap-2">
-            <div className="p-2.5 rounded-xl bg-[#181c24] border border-white/5 flex flex-col">
+            <div className="p-2.5 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col">
               <span className="text-[9px] font-mono text-gray-400 uppercase font-semibold">
                 Avg Carry
               </span>
@@ -260,7 +261,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
               </span>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-[#181c24] border border-white/5 flex flex-col">
+            <div className="p-2.5 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col">
               <span className="text-[9px] font-mono text-gray-400 uppercase font-semibold">
                 Avg Ball Speed
               </span>
@@ -273,7 +274,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
               </span>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-[#181c24] border border-white/5 flex flex-col">
+            <div className="p-2.5 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col">
               <span className="text-[9px] font-mono text-gray-400 uppercase font-semibold">
                 Corridor Tight
               </span>
@@ -304,10 +305,10 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
           {/* Mode 1: Driving Range & Bag Mapping */}
           <div 
             onClick={() => setBagMappingModal(true)}
-            className="p-3.5 rounded-xl bg-[#13171f] hover:bg-[#181c26] border border-white/8 flex items-center justify-between transition-all cursor-pointer group"
+            className="p-3.5 rounded-xl bg-[#1f2634] hover:bg-[#252d3e] border border-white/8 flex items-center justify-between transition-all cursor-pointer group"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1b222d] border border-white/10 flex items-center justify-center text-white group-hover:border-[#f61919]/50 transition-colors">
+              <div className="w-10 h-10 rounded-xl bg-[#283142] border border-white/10 flex items-center justify-center text-white group-hover:border-[#f61919]/50 transition-colors">
                 <Layers className="w-5 h-5 text-gray-300 group-hover:text-[#ff3b30]" />
               </div>
               <div className="flex flex-col">
@@ -328,10 +329,10 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
           {/* Mode 2: Virtual Tour Courses */}
           <div 
             onClick={() => setSelectedCourseModal(true)}
-            className="p-3.5 rounded-xl bg-[#13171f] hover:bg-[#181c26] border border-white/8 flex items-center justify-between transition-all cursor-pointer group"
+            className="p-3.5 rounded-xl bg-[#1f2634] hover:bg-[#252d3e] border border-white/8 flex items-center justify-between transition-all cursor-pointer group"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1b222d] border border-white/10 flex items-center justify-center text-white group-hover:border-[#10b981]/50 transition-colors">
+              <div className="w-10 h-10 rounded-xl bg-[#283142] border border-white/10 flex items-center justify-center text-white group-hover:border-[#10b981]/50 transition-colors">
                 <Compass className="w-5 h-5 text-[#10b981]" />
               </div>
               <div className="flex flex-col">
@@ -352,10 +353,10 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
           {/* Mode 3: Wager Matches & Online Skins */}
           <div 
             onClick={onNavigateToArena}
-            className="p-3.5 rounded-xl bg-[#13171f] hover:bg-[#181c26] border border-white/8 flex items-center justify-between transition-all cursor-pointer group"
+            className="p-3.5 rounded-xl bg-[#1f2634] hover:bg-[#252d3e] border border-white/8 flex items-center justify-between transition-all cursor-pointer group"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1b222d] border border-white/10 flex items-center justify-center text-white group-hover:border-[#f61919]/50 transition-colors">
+              <div className="w-10 h-10 rounded-xl bg-[#283142] border border-white/10 flex items-center justify-center text-white group-hover:border-[#f61919]/50 transition-colors">
                 <Flame className="w-5 h-5 text-[#ff3b30]" />
               </div>
               <div className="flex flex-col">
@@ -376,10 +377,10 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
           {/* Mode 4: Nick Bradley AI Swing Coach */}
           <div 
             onClick={() => setAiCoachModal(true)}
-            className="p-3.5 rounded-xl bg-[#13171f] hover:bg-[#181c26] border border-white/8 flex items-center justify-between transition-all cursor-pointer group"
+            className="p-3.5 rounded-xl bg-[#1f2634] hover:bg-[#252d3e] border border-white/8 flex items-center justify-between transition-all cursor-pointer group"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1b222d] border border-white/10 flex items-center justify-center text-white group-hover:border-amber-400/50 transition-colors">
+              <div className="w-10 h-10 rounded-xl bg-[#283142] border border-white/10 flex items-center justify-center text-white group-hover:border-amber-400/50 transition-colors">
                 <Sparkles className="w-5 h-5 text-amber-400" />
               </div>
               <div className="flex flex-col">
@@ -399,7 +400,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
         </div>
 
         {/* 5. Studio Lighting Preset Toggle */}
-        <div className="mt-1 p-3 rounded-xl bg-[#181c24] border border-white/8 flex items-center justify-between">
+        <div className="mt-1 p-3 rounded-xl bg-[#252d3d] border border-white/8 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Sun className="w-4 h-4 text-amber-400" />
             <div className="flex flex-col">
@@ -409,7 +410,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
           </div>
           <button
             onClick={toggleLighting}
-            className="px-3 py-1.5 rounded-lg bg-[#13171f] hover:bg-[#202735] border border-white/10 text-amber-300 font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#1f2634] hover:bg-[#2e3749] border border-white/10 text-amber-300 font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
           >
             <Sliders className="w-3.5 h-3.5" />
             {lightingPreset}
@@ -419,8 +420,9 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
 
       {/* --- TOUR-GRADE RANGE SESSION HUD MODAL --- */}
       {isModalOpen && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-3.5 bg-black/85 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-[420px] max-h-[94vh] bg-[#13171f] border border-white/15 rounded-2xl p-4 shadow-2xl relative text-left flex flex-col overflow-y-auto no-scrollbar">
+        <PhonePortal>
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-3.5 bg-black/85 backdrop-blur-md animate-fade-in">
+            <div className="w-full max-w-[420px] max-h-[94vh] bg-[#1f2634] border border-white/15 rounded-2xl p-4 shadow-2xl relative text-left flex flex-col overflow-y-auto no-scrollbar">
             
             {/* Modal Top Header */}
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
@@ -477,7 +479,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
                       className={`shrink-0 px-2.5 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer flex flex-col items-center ${
                         isActive
                           ? 'bg-[#f61919] text-white shadow-[0_0_12px_rgba(246,25,25,0.6)] scale-[1.03]'
-                          : 'bg-[#181c24] hover:bg-[#202735] text-gray-300 border border-white/5'
+                          : 'bg-[#252d3d] hover:bg-[#2e3749] text-gray-300 border border-white/5'
                       }`}
                     >
                       <span>{c.label}</span>
@@ -491,7 +493,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
             {/* Target Distance & Sensor Mode Selector Row */}
             <div className="grid grid-cols-2 gap-2 mb-3 font-mono text-xs">
               {/* Target Yardage Picker */}
-              <div className="p-2 rounded-xl bg-[#181c24] border border-white/5 flex flex-col justify-between">
+              <div className="p-2 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col justify-between">
                 <span className="text-[9px] text-gray-400 uppercase font-bold">Target Pin</span>
                 <div className="flex items-center justify-between mt-1">
                   <span className="text-sm font-bold text-white">{targetDistance} YD</span>
@@ -512,7 +514,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
               </div>
 
               {/* Sensor Trigger Mode Toggle */}
-              <div className="p-2 rounded-xl bg-[#181c24] border border-white/5 flex flex-col justify-between">
+              <div className="p-2 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col justify-between">
                 <span className="text-[9px] text-gray-400 uppercase font-bold">Sensor Mode</span>
                 <div className="flex items-center justify-between mt-1">
                   <button
@@ -520,7 +522,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
                     className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition-all cursor-pointer flex items-center gap-1 ${
                       sensorMode === 'auto'
                         ? 'bg-emerald-500 text-black font-extrabold shadow-[0_0_10px_rgba(16,185,129,0.5)]'
-                        : 'bg-[#141822] text-gray-300 border border-white/10'
+                        : 'bg-[#202736] text-gray-300 border border-white/10'
                     }`}
                   >
                     <Zap className="w-3 h-3" />
@@ -535,7 +537,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
 
             {/* Live Shot Feedback Screen */}
             {lastShotFeedback ? (
-              <div className="p-3.5 bg-gradient-to-br from-[#1b222d] to-[#121620] rounded-2xl border border-emerald-500/40 mb-3 animate-fade-in shadow-xl relative overflow-hidden">
+              <div className="p-3.5 bg-gradient-to-br from-[#283142] to-[#1e2533] rounded-2xl border border-emerald-500/40 mb-3 animate-fade-in shadow-xl relative overflow-hidden">
                 {/* Header of feedback */}
                 <div className="flex justify-between items-center mb-2">
                   <div className="flex items-center gap-1.5">
@@ -586,8 +588,8 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
                 </div>
               </div>
             ) : (
-              <div className="p-5 text-center border border-dashed border-white/15 rounded-2xl mb-3 bg-[#181c24]/60 flex flex-col items-center justify-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-[#1b222d] border border-white/10 flex items-center justify-center text-[#f61919] animate-pulse">
+              <div className="p-5 text-center border border-dashed border-white/15 rounded-2xl mb-3 bg-[#252d3d]/60 flex flex-col items-center justify-center gap-2">
+                <div className="w-10 h-10 rounded-full bg-[#283142] border border-white/10 flex items-center justify-center text-[#f61919] animate-pulse">
                   <Radio className="w-5 h-5" />
                 </div>
                 <div className="text-xs font-mono font-bold text-white uppercase">
@@ -620,7 +622,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
                     setIsModalOpen(false);
                     onNavigateToTelemetry();
                   }}
-                  className="py-2.5 px-3 rounded-xl bg-[#1b222d] hover:bg-[#242c3a] text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/10 flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                  className="py-2.5 px-3 rounded-xl bg-[#283142] hover:bg-[#323d50] text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/10 flex items-center justify-center gap-1.5 cursor-pointer transition-all"
                 >
                   Telemetry Radar →
                 </button>
@@ -630,15 +632,16 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
                     setIsModalOpen(false);
                     endSession();
                   }}
-                  className="py-2.5 px-3 rounded-xl bg-[#1b222d] hover:bg-[#242c3a] text-amber-300 font-mono font-bold text-xs uppercase tracking-wider border border-amber-400/20 flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                  className="py-2.5 px-3 rounded-xl bg-[#283142] hover:bg-[#323d50] text-amber-300 font-mono font-bold text-xs uppercase tracking-wider border border-amber-400/20 flex items-center justify-center gap-1.5 cursor-pointer transition-all"
                 >
                   <Award className="w-3.5 h-3.5 text-amber-400" />
                   Audit Report
                 </button>
               </div>
             </div>
+            </div>
           </div>
-        </div>
+        </PhonePortal>
       )}
 
       {/* --- EXECUTIVE SESSION SUMMARY REPORT MODAL --- */}
@@ -653,8 +656,8 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
 
       {/* 100+ Courses Catalog Modal */}
       {selectedCourseModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[400px] max-h-[85vh] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col">
+        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-[400px] max-h-[85vh] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div>
                 <h3 className="font-display font-bold text-lg text-white">LiDAR Course Catalog</h3>
@@ -672,7 +675,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
               {COURSES_CATALOG.map((course) => (
                 <div 
                   key={course.id}
-                  className="p-3 rounded-xl bg-[#181c24] border border-white/5 hover:border-white/20 transition-all flex items-center justify-between"
+                  className="p-3 rounded-xl bg-[#252d3d] border border-white/5 hover:border-white/20 transition-all flex items-center justify-between"
                 >
                   <div className="flex flex-col">
                     <span className="text-xs font-bold text-white font-display">{course.name}</span>
@@ -697,7 +700,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
 
             <button
               onClick={() => setSelectedCourseModal(false)}
-              className="w-full py-2 bg-[#1b222d] text-gray-300 text-xs font-bold rounded-xl uppercase cursor-pointer"
+              className="w-full py-2 bg-[#283142] text-gray-300 text-xs font-bold rounded-xl uppercase cursor-pointer"
             >
               Close Catalog
             </button>
@@ -707,8 +710,8 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
 
       {/* Bag Mapping Modal */}
       {bagMappingModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[400px] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-[400px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setBagMappingModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -720,7 +723,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
             
             <div className="space-y-2 mb-4 font-mono text-xs max-h-56 overflow-y-auto pr-1">
               {MOCK_USER.currentBag.map((club) => (
-                <div key={club.id} className="p-2.5 rounded-lg bg-[#181c24] flex items-center justify-between border border-white/5">
+                <div key={club.id} className="p-2.5 rounded-lg bg-[#252d3d] flex items-center justify-between border border-white/5">
                   <div>
                     <span className="font-bold text-white">{club.name}</span>
                     <div className="text-[10px] text-gray-400">{club.spec}</div>
@@ -745,8 +748,8 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
 
       {/* Skills Challenge Modal */}
       {skillsModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[400px] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-[400px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setSkillsModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -757,14 +760,14 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
             <p className="text-xs text-gray-400 mb-3">Test precision against tour-standard target rings.</p>
             
             <div className="space-y-2 mb-4">
-              <div className="p-3 bg-[#181c24] rounded-xl border border-white/5 flex justify-between items-center">
+              <div className="p-3 bg-[#252d3d] rounded-xl border border-white/5 flex justify-between items-center">
                 <div>
                   <div className="text-xs font-bold text-white">Wedge Matrix (50 - 120 YD)</div>
                   <div className="text-[10px] text-gray-400">10 Shots with dynamic target pins</div>
                 </div>
                 <Badge variant="lime" size="xs">ACTIVE</Badge>
               </div>
-              <div className="p-3 bg-[#181c24] rounded-xl border border-white/5 flex justify-between items-center">
+              <div className="p-3 bg-[#252d3d] rounded-xl border border-white/5 flex justify-between items-center">
                 <div>
                   <div className="text-xs font-bold text-white">Driver Dispersion Corridor</div>
                   <div className="text-[10px] text-gray-400">30-yard fairway window penalty test</div>
@@ -788,8 +791,8 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
 
       {/* Nick Bradley AI Coach Modal */}
       {aiCoachModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[400px] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-[400px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setAiCoachModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -807,18 +810,18 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
               </div>
             </div>
 
-            <div className="p-3 bg-[#181c24] rounded-xl border border-white/5 space-y-2 mb-4 text-xs font-sans text-gray-300">
+            <div className="p-3 bg-[#252d3d] rounded-xl border border-white/5 space-y-2 mb-4 text-xs font-sans text-gray-300">
               <p>
                 <strong>Kinematic Sequence:</strong> Your pelvis rotation initiates 0.04s prior to chest deceleration. Peak clubhead delivery is operating at PGA Tour standard.
               </p>
-              <div className="p-2 rounded bg-[#1b222d] border border-white/5 font-mono text-[11px] text-[#a3e635]">
+              <div className="p-2 rounded bg-[#283142] border border-white/5 font-mono text-[11px] text-[#a3e635]">
                 Drill: Gate Tee Face Centering (2 min 14 sec)
               </div>
             </div>
 
             <button
               onClick={() => setAiCoachModal(false)}
-              className="w-full py-2.5 bg-[#1b222d] text-white font-bold text-xs uppercase rounded-xl cursor-pointer"
+              className="w-full py-2.5 bg-[#283142] text-white font-bold text-xs uppercase rounded-xl cursor-pointer"
             >
               Back to Bay
             </button>

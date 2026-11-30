@@ -9,11 +9,13 @@ import ProShopView from './components/views/ProShopView';
 import CheckoutView from './components/views/CheckoutView';
 import AuthModal from './components/auth/AuthModal';
 import { MOCK_USER, PRODUCTS } from './data/mockData';
-import { Crown, X, LogOut, UserCheck } from 'lucide-react';
+import { Crown, X, LogOut, UserCheck, Sun, Moon } from 'lucide-react';
 import Badge from './components/shared/Badge';
 import { RangeSessionProvider } from './context/RangeSessionContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 
-export default function App() {
+function AppContent() {
+  const { theme, toggleTheme } = useTheme();
   const [activeTab, setActiveTab] = useState('play'); // 'play' | 'telemetry' | 'arena' | 'shop' | 'checkout'
   const [user, setUser] = useState(MOCK_USER);
   const [showProfileModal, setShowProfileModal] = useState(false);
@@ -71,7 +73,7 @@ export default function App() {
   return (
     <RangeSessionProvider>
       <IPhoneFrame>
-        <div id="phone-screen-root" className="relative w-full h-full flex flex-col overflow-hidden bg-[#0b0d10] text-white">
+        <div id="phone-screen-root" className="relative w-full h-full flex flex-col overflow-hidden bg-[#171c26] text-white">
           {/* Top Header inside app screen */}
           <TopHeader 
             user={user} 
@@ -82,7 +84,7 @@ export default function App() {
           />
 
           {/* Dynamic Main Views (Scrollable) */}
-          <main className="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden no-scrollbar pb-24 sm:pb-28 overscroll-contain">
+          <main className="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden no-scrollbar pb-4 sm:pb-6 overscroll-contain">
             {activeTab === 'play' && (
               <PlayStudioView 
                 onNavigateToTelemetry={() => setActiveTab('telemetry')}
@@ -135,7 +137,7 @@ export default function App() {
           {/* Golfer Founder Profile Modal inside app screen */}
           {showProfileModal && (
             <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in text-left">
-              <div className="w-full max-w-[390px] bg-[#13171f] border border-white/15 rounded-3xl p-5 shadow-2xl relative text-left">
+              <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-3xl p-5 shadow-2xl relative text-left">
                 <button
                   onClick={() => setShowProfileModal(false)}
                   className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -144,11 +146,11 @@ export default function App() {
                 </button>
 
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="relative p-0.5 rounded-full border-2 border-amber-400 bg-[#181c26] shadow-[0_0_12px_rgba(251,191,36,0.4)]">
+                  <div className="relative p-0.5 rounded-full border-2 border-amber-400 bg-[#252d3e] shadow-[0_0_12px_rgba(251,191,36,0.4)]">
                     <div className="w-14 h-14 rounded-full overflow-hidden">
                       <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
                     </div>
-                    <div className="absolute -bottom-1 -right-1 bg-amber-500 rounded-full p-1 border border-[#0b0d10]">
+                    <div className="absolute -bottom-1 -right-1 bg-amber-500 rounded-full p-1 border border-[#171c26]">
                       <Crown className="w-3 h-3 text-black stroke-[3]" />
                     </div>
                   </div>
@@ -165,11 +167,11 @@ export default function App() {
 
                 {/* Founder Stats Grid */}
                 <div className="grid grid-cols-2 gap-2 mb-4 font-mono text-xs">
-                  <div className="p-3 rounded-xl bg-[#181c24] border border-white/5">
+                  <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5">
                     <span className="text-[10px] text-gray-400 uppercase">Total Bay Shots</span>
                     <div className="text-base font-bold text-white mt-0.5">{user.totalShots}</div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#181c24] border border-white/5">
+                  <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5">
                     <span className="text-[10px] text-gray-400 uppercase">Software Plan</span>
                     <div className="text-base font-bold text-emerald-400 mt-0.5">Lifetime Pro</div>
                   </div>
@@ -181,11 +183,32 @@ export default function App() {
                     <span className="text-gray-400">ACTIVE BAG CALIBRATION:</span>
                     <span className="text-white font-bold">14 Clubs Synced</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#181c24] border border-white/5 font-mono text-[11px] text-gray-300 space-y-1">
+                  <div className="p-2.5 rounded-xl bg-[#252d3d] border border-white/5 font-mono text-[11px] text-gray-300 space-y-1">
                     <div>Driver: Stealth 2 Plus (9.0° Ventus Black 6X)</div>
                     <div>Putter: Scotty Cameron Phantom X 5.5</div>
                     <div>Sensors: Dual Machine Vision Auto-Recognize</div>
                   </div>
+                </div>
+
+                {/* Display Theme Switcher */}
+                <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-1.5 rounded-lg bg-[#1f2634] border border-white/10 text-amber-400 light:text-slate-700">
+                      {theme === 'dark' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-white font-display">Appearance</div>
+                      <div className="text-[10px] font-mono text-gray-400">
+                        {theme === 'dark' ? 'Studio Dark' : 'Daylight Pro'}
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    onClick={toggleTheme}
+                    className="px-3 py-1.5 rounded-lg bg-[#1f2634] hover:bg-[#303747] border border-white/10 text-[11px] font-mono font-bold uppercase text-white transition-all cursor-pointer"
+                  >
+                    {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                  </button>
                 </div>
 
                 {/* Account Switcher & Sign Out Actions */}
@@ -195,7 +218,7 @@ export default function App() {
                       setShowProfileModal(false);
                       setShowAuthModal(true);
                     }}
-                    className="py-2.5 px-3 bg-[#181c24] hover:bg-[#222733] border border-white/10 text-white font-mono text-[11px] font-bold uppercase rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    className="py-2.5 px-3 bg-[#252d3d] hover:bg-[#303747] border border-white/10 text-white font-mono text-[11px] font-bold uppercase rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   >
                     <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Switch / Login</span>
@@ -205,7 +228,7 @@ export default function App() {
                       setUser(null);
                       setShowProfileModal(false);
                     }}
-                    className="py-2.5 px-3 bg-[#181c24] hover:bg-red-950/40 border border-white/10 hover:border-red-500/30 text-red-400 font-mono text-[11px] font-bold uppercase rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    className="py-2.5 px-3 bg-[#252d3d] hover:bg-red-950/40 border border-white/10 hover:border-red-500/30 text-red-400 font-mono text-[11px] font-bold uppercase rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>Sign Out</span>
@@ -224,5 +247,13 @@ export default function App() {
         </div>
       </IPhoneFrame>
     </RangeSessionProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }

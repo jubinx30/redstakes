@@ -10,16 +10,16 @@ export default function Badge({
   onClick
 }) {
   const variants = {
-    default: 'bg-[#1b222d] text-gray-300 border-white/10',
-    red: 'bg-[#f61919]/15 text-[#ff3b30] border-[#f61919]/30',
-    redSolid: 'bg-[#f61919] text-white border-transparent shadow-[0_0_12px_rgba(246,25,25,0.4)]',
-    emerald: 'bg-[#10b981]/15 text-[#10b981] border-[#10b981]/30',
-    emeraldSolid: 'bg-[#10b981] text-[#0a0e16] border-transparent shadow-[0_0_12px_rgba(16,185,129,0.3)]',
-    lime: 'bg-[#a3e635]/15 text-[#a3e635] border-[#a3e635]/30',
-    limeSolid: 'bg-[#a3e635] text-[#0a0e16] border-transparent shadow-[0_0_12px_rgba(163,230,53,0.3)]',
-    cyan: 'bg-[#06b6d4]/15 text-[#06b6d4] border-[#06b6d4]/30',
-    glass: 'bg-[#0b0d10]/80 backdrop-blur-md text-gray-200 border-white/10',
-    dark: 'bg-[#0a0e16] text-gray-400 border-white/5'
+    default: 'bg-[#283142] text-gray-300 border-white/10',
+    red: 'bg-[#f61919]/15 text-[#ff3b30] light:text-[#dc2626] border-[#f61919]/30',
+    redSolid: 'bg-[#f61919] text-white border-transparent shadow-[0_0_12px_rgba(246,25,25,0.4)] theme-preserve-dark',
+    emerald: 'bg-[#10b981]/15 text-[#10b981] light:text-[#059669] border-[#10b981]/30',
+    emeraldSolid: 'bg-[#10b981] text-[#161b26] border-transparent shadow-[0_0_12px_rgba(16,185,129,0.3)] theme-preserve-dark',
+    lime: 'bg-[#a3e635]/15 text-[#a3e635] light:text-[#4d7c0f] border-[#a3e635]/30 light:border-[#65a30d]/35',
+    limeSolid: 'bg-[#a3e635] text-[#161b26] border-transparent shadow-[0_0_12px_rgba(163,230,53,0.3)] theme-preserve-dark',
+    cyan: 'bg-[#06b6d4]/15 text-[#06b6d4] light:text-[#0891b2] border-[#06b6d4]/30',
+    glass: 'bg-[#171c26]/80 backdrop-blur-md text-gray-200 border-white/10',
+    dark: 'bg-[#161b26] text-gray-400 border-white/5'
   };
 
   const sizes = {

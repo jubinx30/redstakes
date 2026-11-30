@@ -115,7 +115,7 @@ export default function TelemetryView() {
         <div className="relative">
           <button
             onClick={() => setShowClubDropdown(!showClubDropdown)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#141822] border border-white/10 hover:border-white/20 transition-all cursor-pointer active:scale-95"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#202736] border border-white/10 hover:border-white/20 transition-all cursor-pointer active:scale-95"
           >
             <div className="w-2 h-2 rounded-full bg-[#f61919] animate-pulse" />
             <div className="flex flex-col text-left">
@@ -131,7 +131,7 @@ export default function TelemetryView() {
 
           {/* Club Picker Dropdown */}
           {showClubDropdown && (
-            <div className="absolute top-full left-0 mt-1.5 w-64 bg-[#181c24] border border-white/15 rounded-xl shadow-2xl p-1.5 z-30 font-mono text-xs animate-fade-in">
+            <div className="absolute top-full left-0 mt-1.5 w-64 bg-[#252d3d] border border-white/15 rounded-xl shadow-2xl p-1.5 z-30 font-mono text-xs animate-fade-in">
               <div className="px-2 py-1 text-[10px] text-gray-400 uppercase font-bold">Select Active Bag Club</div>
               {Object.keys(telemetryCatalog).map((clubKey) => (
                 <button
@@ -154,7 +154,7 @@ export default function TelemetryView() {
         </div>
 
         {/* Machine Vision Status Tag */}
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1b222d] border border-white/10 shadow-[0_0_12px_rgba(16,185,129,0.15)]">
+        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#283142] border border-white/10 shadow-[0_0_12px_rgba(16,185,129,0.15)]">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]" />
@@ -176,7 +176,7 @@ export default function TelemetryView() {
               className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer active:scale-95 ${
                 isActive
                   ? 'bg-[#f61919] text-white shadow-[0_0_14px_rgba(246,25,25,0.5)] scale-[1.02]'
-                  : 'bg-[#141822] text-gray-400 hover:text-white hover:bg-[#1a202c] border border-white/5'
+                  : 'bg-[#202736] text-gray-400 hover:text-white hover:bg-[#273041] border border-white/5'
               }`}
             >
               {tab}
@@ -189,7 +189,7 @@ export default function TelemetryView() {
       {activeFilter === 'LAST SHOT' && (
         <div className="flex flex-col gap-4 animate-fade-in">
           {/* 3. Shot Flight Visualization Card */}
-          <div className="relative rounded-2xl overflow-hidden border border-white/10 hover:border-white/20 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl transition-all duration-300">
+          <div className="relative rounded-2xl overflow-hidden border border-white/10 hover:border-white/20 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl transition-all duration-300">
             {/* Header within card */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -207,7 +207,7 @@ export default function TelemetryView() {
             </div>
 
             {/* Range SVG Flight Arc Canvas */}
-            <div className="relative w-full h-44 rounded-xl bg-gradient-to-b from-[#0b0f17] via-[#0f1420] to-[#0a0d14] overflow-hidden border border-white/5 p-2 flex flex-col justify-between">
+            <div className="relative w-full h-44 rounded-xl bg-gradient-to-b from-[#171c26] via-[#1b222f] to-[#161b26] overflow-hidden border border-white/5 p-2 flex flex-col justify-between theme-preserve-dark">
               {/* Subtle radar scanline sweep effect */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
                 <div className="w-full h-10 bg-gradient-to-b from-transparent via-emerald-400/25 to-transparent animate-scanline" />
@@ -285,7 +285,7 @@ export default function TelemetryView() {
 
               {/* Top Controls Overlay */}
               <div className="relative z-10 flex justify-between items-start">
-                <span className="text-[10px] font-mono text-gray-400 bg-[#0b0d10]/70 px-2 py-0.5 rounded backdrop-blur-xs">
+                <span className="text-[10px] font-mono text-gray-400 bg-[#171c26]/70 px-2 py-0.5 rounded backdrop-blur-xs">
                   SIDE PROFILE (ELEVATION)
                 </span>
                 <button
@@ -303,7 +303,7 @@ export default function TelemetryView() {
               {/* Bottom Landing Target Indicator */}
               <div className="relative z-10 flex justify-between items-end">
                 <span className="text-[10px] font-mono text-gray-400">TEE #04</span>
-                <div className="flex items-center gap-1 font-mono text-[10px] text-emerald-400 bg-[#0b0d10]/70 px-2 py-0.5 rounded backdrop-blur-xs border border-emerald-500/20">
+                <div className="flex items-center gap-1 font-mono text-[10px] text-emerald-400 bg-[#171c26]/70 px-2 py-0.5 rounded backdrop-blur-xs border border-emerald-500/20">
                   <CheckCircle2 className="w-3 h-3 animate-pulse" />
                   CARRY: {currentShot.distance}
                 </div>
@@ -312,15 +312,15 @@ export default function TelemetryView() {
 
             {/* Flight Micro-Stats Trio */}
             <div className="grid grid-cols-3 gap-2 pt-1 font-mono">
-              <div className="p-2 rounded-xl bg-[#181c24] border border-white/5 text-center hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200">
+              <div className="p-2 rounded-xl bg-[#252d3d] border border-white/5 text-center hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200">
                 <span className="text-[9px] text-gray-400 uppercase font-semibold">Apex</span>
                 <div className="text-sm font-bold text-white mt-0.5">{currentShot.flightMicroStats.apex}</div>
               </div>
-              <div className="p-2 rounded-xl bg-[#181c24] border border-white/5 text-center hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200">
+              <div className="p-2 rounded-xl bg-[#252d3d] border border-white/5 text-center hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200">
                 <span className="text-[9px] text-gray-400 uppercase font-semibold">Curvature</span>
                 <div className="text-sm font-bold text-[#10b981] mt-0.5">{currentShot.flightMicroStats.curvature}</div>
               </div>
-              <div className="p-2 rounded-xl bg-[#181c24] border border-white/5 text-center hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200">
+              <div className="p-2 rounded-xl bg-[#252d3d] border border-white/5 text-center hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200">
                 <span className="text-[9px] text-gray-400 uppercase font-semibold">Offline</span>
                 <div className="text-sm font-bold text-white mt-0.5">{currentShot.flightMicroStats.offline}</div>
               </div>
@@ -357,7 +357,7 @@ export default function TelemetryView() {
           </div>
 
           {/* 5. Clubface Sweet Spot Radar */}
-          <div className="rounded-2xl border border-white/10 hover:border-white/20 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl transition-all duration-300">
+          <div className="rounded-2xl border border-white/10 hover:border-white/20 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl transition-all duration-300">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Crosshair className="w-4 h-4 text-[#ff3b30]" />
@@ -373,7 +373,7 @@ export default function TelemetryView() {
             {/* Dark stylized clubface SVG */}
             <div 
               onClick={handleImpactClick}
-              className="relative w-full h-36 rounded-xl bg-gradient-to-b from-[#181c24] to-[#0f121a] border border-white/10 flex items-center justify-center cursor-crosshair overflow-hidden group hover:border-white/20 transition-all duration-300"
+              className="relative w-full h-36 rounded-xl bg-gradient-to-b from-[#252d3d] to-[#1b212d] border border-white/10 flex items-center justify-center cursor-crosshair overflow-hidden group hover:border-white/20 transition-all duration-300 theme-preserve-dark"
               title="Click anywhere on clubface to simulate off-center impact"
             >
               {/* Clubface Groove Lines */}
@@ -412,15 +412,15 @@ export default function TelemetryView() {
 
             {/* Dynamic Loft, Face Angle, Club Path Matrix */}
             <div className="grid grid-cols-3 gap-2 font-mono text-center">
-              <div className="p-2 rounded-xl bg-[#181c24] border border-white/5 hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200">
+              <div className="p-2 rounded-xl bg-[#252d3d] border border-white/5 hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200">
                 <span className="text-[9px] text-gray-400 uppercase font-semibold">Dynamic Loft</span>
                 <div className="text-sm font-bold text-white mt-0.5">{currentShot.impactRadar.dynamicLoft}</div>
               </div>
-              <div className="p-2 rounded-xl bg-[#181c24] border border-white/5 hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200">
+              <div className="p-2 rounded-xl bg-[#252d3d] border border-white/5 hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200">
                 <span className="text-[9px] text-gray-400 uppercase font-semibold">Face Angle</span>
                 <div className="text-sm font-bold text-white mt-0.5">{currentShot.impactRadar.faceAngle}</div>
               </div>
-              <div className="p-2 rounded-xl bg-[#181c24] border border-white/5 hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200">
+              <div className="p-2 rounded-xl bg-[#252d3d] border border-white/5 hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200">
                 <span className="text-[9px] text-gray-400 uppercase font-semibold">Club Path</span>
                 <div className="text-sm font-bold text-[#10b981] mt-0.5">{currentShot.impactRadar.clubPath}</div>
               </div>
@@ -428,7 +428,7 @@ export default function TelemetryView() {
           </div>
 
           {/* 6. AI Coaching Card */}
-          <div className="rounded-2xl border border-white/10 hover:border-white/20 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl transition-all duration-300">
+          <div className="rounded-2xl border border-white/10 hover:border-white/20 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl transition-all duration-300">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-full overflow-hidden bg-amber-400/20 border-2 border-amber-400/70 shadow-[0_0_12px_rgba(251,191,36,0.25)] ring-2 ring-amber-400/30">
@@ -448,7 +448,7 @@ export default function TelemetryView() {
               "{currentShot.aiCoach.analysis}"
             </p>
 
-            <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#181c24] border border-white/5 hover:border-white/15 transition-all duration-200">
+            <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#252d3d] border border-white/5 hover:border-white/15 transition-all duration-200">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />
                 <div className="flex flex-col">
@@ -469,12 +469,12 @@ export default function TelemetryView() {
 
       {/* FILTER VIEW: 2. DISPERSION */}
       {activeFilter === 'DISPERSION' && (
-        <div className="p-4 rounded-2xl bg-[#13171f] border border-white/10 flex flex-col gap-3 animate-fade-in">
+        <div className="p-4 rounded-2xl bg-[#1f2634] border border-white/10 flex flex-col gap-3 animate-fade-in">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-mono font-bold text-white uppercase">Fairway Dispersion Ellipse</h3>
             <Badge variant="emerald" size="xs">92% FAIRWAY HIT</Badge>
           </div>
-          <div className="relative w-full h-64 rounded-xl bg-[#0e121a] border border-white/5 flex items-center justify-center overflow-hidden">
+          <div className="relative w-full h-64 rounded-xl bg-[#1a202c] border border-white/5 flex items-center justify-center overflow-hidden">
             {/* Subtle fairway scanline */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
               <div className="w-full h-14 bg-gradient-to-b from-transparent via-emerald-400/25 to-transparent animate-scanline" />
@@ -526,7 +526,7 @@ export default function TelemetryView() {
 
       {/* FILTER VIEW: 3. CLUB AVERAGES */}
       {activeFilter === 'CLUB AVERAGES' && (
-        <div className="p-4 rounded-2xl bg-[#13171f] border border-white/10 flex flex-col gap-3 animate-fade-in">
+        <div className="p-4 rounded-2xl bg-[#1f2634] border border-white/10 flex flex-col gap-3 animate-fade-in">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-mono font-bold text-white uppercase">Bag Carry & Gapping Matrix</h3>
             <span className="text-[10px] font-mono text-emerald-400">14-CLUB CALIBRATION</span>
@@ -549,7 +549,7 @@ export default function TelemetryView() {
                     setActiveClubKey(k);
                     setActiveFilter('LAST SHOT'); 
                   }}
-                  className="p-3 rounded-xl bg-[#181c24] hover:bg-[#1c222e] border border-white/5 hover:border-emerald-500/30 flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:translate-x-1 group"
+                  className="p-3 rounded-xl bg-[#252d3d] hover:bg-[#293244] border border-white/5 hover:border-emerald-500/30 flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:translate-x-1 group"
                 >
                   <div className="flex items-center justify-between">
                     <div>
@@ -584,7 +584,7 @@ export default function TelemetryView() {
 
       {/* FILTER VIEW: 4. HISTORY */}
       {activeFilter === 'HISTORY' && (
-        <div className="p-4 rounded-2xl bg-[#13171f] border border-white/10 flex flex-col gap-3 animate-fade-in">
+        <div className="p-4 rounded-2xl bg-[#1f2634] border border-white/10 flex flex-col gap-3 animate-fade-in">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-mono font-bold text-white uppercase">Session Shot Log (Bay 04)</h3>
             <span className="text-[10px] font-mono text-gray-400">{sessionShots.length} HITS RECORDED</span>
@@ -598,11 +598,11 @@ export default function TelemetryView() {
                   setActiveClubKey(shot.clubKey);
                   setActiveFilter('LAST SHOT');
                 }}
-                className="p-3 rounded-xl bg-[#181c24] hover:bg-[#1c222e] border border-white/5 hover:border-white/15 flex items-center justify-between transition-all duration-200 hover:translate-x-1 cursor-pointer group"
+                className="p-3 rounded-xl bg-[#252d3d] hover:bg-[#293244] border border-white/5 hover:border-white/15 flex items-center justify-between transition-all duration-200 hover:translate-x-1 cursor-pointer group"
               >
                 <div className="flex items-center gap-2">
                   <span className={`w-5 h-5 rounded-full flex items-center justify-center font-bold text-[10px] transition-colors ${
-                    idx === 0 ? 'bg-[#f61919] text-white shadow-[0_0_8px_rgba(246,25,25,0.6)]' : 'bg-[#1b222d] text-white group-hover:bg-white/20'
+                    idx === 0 ? 'bg-[#f61919] text-white shadow-[0_0_8px_rgba(246,25,25,0.6)]' : 'bg-[#283142] text-white group-hover:bg-white/20'
                   }`}>
                     #{shot.shotNumber}
                   </span>
@@ -641,14 +641,14 @@ export default function TelemetryView() {
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={() => setShowBaselineModal(true)}
-            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#1b222d] hover:bg-[#242c3a] border border-white/10 hover:border-white/20 text-white text-xs font-bold font-mono uppercase tracking-wider transition-all duration-200 active:scale-95 cursor-pointer hover:shadow-lg"
+            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#283142] hover:bg-[#323d50] border border-white/10 hover:border-white/20 text-white text-xs font-bold font-mono uppercase tracking-wider transition-all duration-200 active:scale-95 cursor-pointer hover:shadow-lg"
           >
             <BarChart3 className="w-3.5 h-3.5 text-emerald-400" />
             PGA Baseline
           </button>
           <button
             onClick={handleExportCSV}
-            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#1b222d] hover:bg-[#242c3a] border border-white/10 hover:border-white/20 text-white text-xs font-bold font-mono uppercase tracking-wider transition-all duration-200 active:scale-95 cursor-pointer hover:shadow-lg"
+            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#283142] hover:bg-[#323d50] border border-white/10 hover:border-white/20 text-white text-xs font-bold font-mono uppercase tracking-wider transition-all duration-200 active:scale-95 cursor-pointer hover:shadow-lg"
           >
             <Download className="w-3.5 h-3.5 text-[#a3e635]" />
             Export CSV
@@ -671,8 +671,8 @@ export default function TelemetryView() {
       {/* PGA Baseline Comparison Modal */}
       {showBaselineModal && (
         <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in text-left">
-            <div className="w-full max-w-[390px] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in text-left">
+            <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
               <button
                 onClick={() => setShowBaselineModal(false)}
                 className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10 cursor-pointer transition-colors"
@@ -683,19 +683,19 @@ export default function TelemetryView() {
               <p className="text-xs text-gray-400 mb-3 font-sans">Benchmarked against TrackMan 2024 PGA Tour player average statistics.</p>
               
               <div className="space-y-2 font-mono text-xs mb-4">
-                <div className="p-2.5 rounded-lg bg-[#181c24] flex justify-between items-center">
+                <div className="p-2.5 rounded-lg bg-[#252d3d] flex justify-between items-center">
                   <span className="text-gray-400">Ball Speed:</span>
                   <span className="text-white font-bold">167.4 vs Tour 168.0 MPH</span>
                 </div>
-                <div className="p-2.5 rounded-lg bg-[#181c24] flex justify-between items-center">
+                <div className="p-2.5 rounded-lg bg-[#252d3d] flex justify-between items-center">
                   <span className="text-gray-400">Launch Angle:</span>
                   <span className="text-white font-bold">12.8° vs Tour 11.2°</span>
                 </div>
-                <div className="p-2.5 rounded-lg bg-[#181c24] flex justify-between items-center">
+                <div className="p-2.5 rounded-lg bg-[#252d3d] flex justify-between items-center">
                   <span className="text-gray-400">Spin Rate:</span>
                   <span className="text-white font-bold">2,420 vs Tour 2,500 RPM</span>
                 </div>
-                <div className="p-2.5 rounded-lg bg-[#181c24] flex justify-between items-center">
+                <div className="p-2.5 rounded-lg bg-[#252d3d] flex justify-between items-center">
                   <span className="text-gray-400">Smash Factor:</span>
                   <span className="text-emerald-400 font-bold">1.47 vs Tour 1.49</span>
                 </div>
@@ -703,7 +703,7 @@ export default function TelemetryView() {
 
               <button
                 onClick={() => setShowBaselineModal(false)}
-                className="w-full py-2.5 bg-[#1b222d] hover:bg-[#242c3a] text-white font-bold text-xs uppercase rounded-xl transition-all cursor-pointer"
+                className="w-full py-2.5 bg-[#283142] hover:bg-[#323d50] text-white font-bold text-xs uppercase rounded-xl transition-all cursor-pointer"
               >
                 Done
               </button>
@@ -716,7 +716,7 @@ export default function TelemetryView() {
       {showDrillModal && (
         <PhonePortal>
           <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in text-left">
-            <div className="w-full max-w-[390px] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+            <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
               <button
                 onClick={() => setShowDrillModal(false)}
                 className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10 cursor-pointer transition-colors"
@@ -730,7 +730,7 @@ export default function TelemetryView() {
               <p className="text-xs text-gray-300 font-sans mb-3 leading-relaxed">
                 Setup two alignment tees 2 inches outside the toe and heel of your driver. Swing through the gate without clipping either peg to tighten sweet spot clustering.
               </p>
-              <div className="p-3 bg-[#181c24] rounded-xl border border-white/5 font-mono text-xs text-emerald-400 mb-4">
+              <div className="p-3 bg-[#252d3d] rounded-xl border border-white/5 font-mono text-xs text-emerald-400 mb-4">
                 Goal: Eliminate the +2mm toe bias and achieve 1.49 smash efficiency.
               </div>
               <button

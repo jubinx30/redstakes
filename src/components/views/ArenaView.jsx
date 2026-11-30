@@ -59,7 +59,7 @@ export default function ArenaView() {
   return (
     <div className="flex flex-col gap-4 px-4 pt-3 pb-8 text-left animate-fade-in">
       {/* 1. Live Status Header */}
-      <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#141822] border border-white/10 shadow-sm">
+      <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#202736] border border-white/10 shadow-sm">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f61919] opacity-75" />
@@ -76,26 +76,26 @@ export default function ArenaView() {
       </div>
 
       {/* 2. Spotlight Tournament Banner */}
-      <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#13171f] shadow-2xl group">
-        <div className="relative h-44 w-full overflow-hidden bg-[#0d1117]">
+      <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#1f2634] shadow-2xl group">
+        <div className="relative h-40 w-full overflow-hidden bg-[#191f2a] light:border-b light:border-slate-900/10">
           <img 
             src="/images/header_banner.png" 
             alt="Worldwide Invitational" 
-            className="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700" 
+            className="w-full h-full object-cover opacity-55 light:opacity-100 group-hover:scale-105 transition-transform duration-700" 
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#13171f] via-[#13171f]/70 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1f2634] via-[#1f2634]/80 to-transparent light:hidden" />
           
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-            <Badge variant="red" size="xs" dot dotPulse>
+            <Badge variant="red" size="xs" dot dotPulse className="theme-preserve-dark bg-[#171c26]/85 backdrop-blur-md">
               $25,000 GUARANTEED PURSE
             </Badge>
-            <Badge variant="glass" size="xs">
+            <Badge variant="glass" size="xs" className="theme-preserve-dark">
               RSG OCEAN LINKS
             </Badge>
           </div>
         </div>
 
-        <div className="p-4 -mt-10 relative flex flex-col gap-3">
+        <div className="p-4 -mt-4 light:mt-0 relative flex flex-col gap-3">
           <div>
             <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold flex items-center gap-1">
               <Trophy className="w-3 h-3" /> OFFICIAL RSG MAJORS
@@ -106,7 +106,7 @@ export default function ArenaView() {
           </div>
 
           {/* Split Stats: 1st Place Prize & Round Closes Countdown */}
-          <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-[#181c24] border border-white/5 font-mono">
+          <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-[#252d3d] border border-white/5 font-mono">
             <div className="flex flex-col">
               <span className="text-[9px] text-gray-400 uppercase font-semibold">1st Place Prize</span>
               <span className="text-xs font-bold text-amber-300 truncate">RSG Pro Enclosure + Gold Trophy</span>
@@ -124,7 +124,7 @@ export default function ArenaView() {
             onClick={() => setIsEnteredTournament(!isEnteredTournament)}
             className={`w-full py-3.5 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg ${
               isEnteredTournament 
-                ? 'bg-[#10b981] text-[#0a0e16] shadow-[0_0_16px_rgba(16,185,129,0.4)]' 
+                ? 'bg-[#10b981] text-[#161b26] shadow-[0_0_16px_rgba(16,185,129,0.4)]' 
                 : 'bg-[#f61919] hover:bg-[#ff3b30] text-white shadow-[0_0_20px_rgba(246,25,25,0.45)] active:scale-[0.98]'
             }`}
           >
@@ -157,7 +157,7 @@ export default function ArenaView() {
           </span>
         </div>
 
-        <div className="rounded-2xl bg-[#13171f] border border-white/10 overflow-hidden shadow-md divide-y divide-white/5">
+        <div className="rounded-2xl bg-[#1f2634] border border-white/10 overflow-hidden shadow-md divide-y divide-white/5">
           {ARENA_LEADERBOARD.map((player) => {
             const isUser = player.isUser;
             return (
@@ -167,7 +167,7 @@ export default function ArenaView() {
                 className={`p-3 flex items-center justify-between transition-colors cursor-pointer ${
                   isUser 
                     ? 'bg-[#f61919]/10 border-l-4 border-l-[#f61919] hover:bg-[#f61919]/15' 
-                    : 'hover:bg-[#181c26]'
+                    : 'hover:bg-[#252d3e]'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -183,7 +183,7 @@ export default function ArenaView() {
                   {/* Player Avatar & Details */}
                   <div className="flex items-center gap-2">
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold ${
-                      isUser ? 'bg-[#f61919] text-white ring-2 ring-white/20' : 'bg-[#1b222d] text-gray-300'
+                      isUser ? 'bg-[#f61919] text-white ring-2 ring-white/20' : 'bg-[#283142] text-gray-300'
                     }`}>
                       {player.avatar}
                     </div>
@@ -219,7 +219,7 @@ export default function ArenaView() {
       </div>
 
       {/* 4. Instant Matchmaking & Wagers */}
-      <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl">
+      <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Swords className="w-4 h-4 text-[#ff3b30]" />
@@ -233,7 +233,7 @@ export default function ArenaView() {
         </div>
 
         {/* Challenge Match Card */}
-        <div className="p-3 rounded-xl bg-[#181c24] border border-white/5 flex flex-col gap-2.5">
+        <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col gap-2.5">
           <div className="flex justify-between items-center">
             <div className="flex flex-col">
               <span className="text-xs font-bold text-white font-display">
@@ -250,15 +250,15 @@ export default function ArenaView() {
 
           {/* Target Conditions */}
           <div className="grid grid-cols-3 gap-2 font-mono text-center text-xs py-1">
-            <div className="p-1.5 rounded-lg bg-[#13171f] border border-white/5">
+            <div className="p-1.5 rounded-lg bg-[#1f2634] border border-white/5">
               <span className="text-[9px] text-gray-400 uppercase">Target</span>
               <div className="font-bold text-[#a3e635]">152 YD</div>
             </div>
-            <div className="p-1.5 rounded-lg bg-[#13171f] border border-white/5">
+            <div className="p-1.5 rounded-lg bg-[#1f2634] border border-white/5">
               <span className="text-[9px] text-gray-400 uppercase">Elevation</span>
               <div className="font-bold text-white">-12 FT</div>
             </div>
-            <div className="p-1.5 rounded-lg bg-[#13171f] border border-white/5">
+            <div className="p-1.5 rounded-lg bg-[#1f2634] border border-white/5">
               <span className="text-[9px] text-gray-400 uppercase">Wind</span>
               <div className="font-bold text-emerald-400 flex items-center justify-center gap-1">
                 <Wind className="w-3 h-3" /> 4 MPH ←
@@ -278,7 +278,7 @@ export default function ArenaView() {
             </button>
             <button
               onClick={() => setChallengeModal(true)}
-              className="py-2.5 px-3 rounded-xl bg-[#1b222d] hover:bg-[#242c3a] border border-white/10 text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+              className="py-2.5 px-3 rounded-xl bg-[#283142] hover:bg-[#323d50] border border-white/10 text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
             >
               + CHALLENGE
             </button>
@@ -287,7 +287,7 @@ export default function ArenaView() {
       </div>
 
       {/* 5. Sanctioned Handicap League & Club Perks */}
-      <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl">
+      <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
@@ -306,18 +306,18 @@ export default function ArenaView() {
 
         <button
           onClick={() => setSubmitLeagueModal(true)}
-          className="w-full py-2.5 rounded-xl bg-[#181c24] hover:bg-[#202735] border border-white/10 text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
+          className="w-full py-2.5 rounded-xl bg-[#252d3d] hover:bg-[#2e3749] border border-white/10 text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
         >
           Submit Weekly League Round →
         </button>
 
         {/* Global Network Stat Row */}
         <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/5 font-mono text-center">
-          <div className="p-2 rounded-xl bg-[#181c24]">
+          <div className="p-2 rounded-xl bg-[#252d3d]">
             <span className="text-[10px] text-gray-400 uppercase">Worldwide Network</span>
             <div className="text-sm font-bold text-white mt-0.5">18,000+ Members</div>
           </div>
-          <div className="p-2 rounded-xl bg-[#181c24]">
+          <div className="p-2 rounded-xl bg-[#252d3d]">
             <span className="text-[10px] text-gray-400 uppercase">Software Promise</span>
             <div className="text-sm font-bold text-emerald-400 mt-0.5">ZERO SUBSCRIPTIONS</div>
           </div>
@@ -329,7 +329,7 @@ export default function ArenaView() {
       {/* Matchmaking Status Modal */}
       {matchmakingState !== 'idle' && (
         <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-[390px] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+          <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             {matchmakingState === 'searching' ? (
               <div className="flex flex-col items-center py-6 text-center space-y-4">
                 <div className="relative flex items-center justify-center w-16 h-16">
@@ -344,7 +344,7 @@ export default function ArenaView() {
                 </div>
                 <button
                   onClick={() => setMatchmakingState('idle')}
-                  className="px-4 py-1.5 rounded-full bg-[#1b222d] text-gray-300 text-xs font-mono"
+                  className="px-4 py-1.5 rounded-full bg-[#283142] text-gray-300 text-xs font-mono"
                 >
                   Cancel
                 </button>
@@ -357,7 +357,7 @@ export default function ArenaView() {
                     <X className="w-5 h-5" />
                   </button>
                 </div>
-                <div className="p-4 rounded-xl bg-[#181c24] border border-emerald-500/30 flex items-center gap-3">
+                <div className="p-4 rounded-xl bg-[#252d3d] border border-emerald-500/30 flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-700">
                     <img src={matchedOpponent?.avatar} alt={matchedOpponent?.name} className="w-full h-full object-cover" />
                   </div>
@@ -367,7 +367,7 @@ export default function ArenaView() {
                     <span className="text-[10px] text-emerald-400 font-mono font-bold">HCP {matchedOpponent?.handicap} • {matchedOpponent?.rating}</span>
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-[#1b222d] font-mono text-xs space-y-1">
+                <div className="p-3 rounded-xl bg-[#283142] font-mono text-xs space-y-1">
                   <div className="flex justify-between text-gray-400">
                     <span>Wager Amount:</span>
                     <span className="text-white font-bold">$20.00 USD</span>
@@ -394,8 +394,8 @@ export default function ArenaView() {
 
       {/* Challenge Custom Player Modal */}
       {challengeModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[390px] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setChallengeModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -411,12 +411,12 @@ export default function ArenaView() {
                 <input 
                   type="text" 
                   placeholder="@tiger_woods_97" 
-                  className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                 />
               </div>
               <div>
                 <label className="text-[10px] text-gray-400 block mb-1">Stakes Pot</label>
-                <select className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none">
+                <select className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none">
                   <option>$10 USD / 100 PTS</option>
                   <option selected>$25 USD / 250 PTS</option>
                   <option>$50 USD / 500 PTS</option>
@@ -440,8 +440,8 @@ export default function ArenaView() {
 
       {/* Submit League Round Modal */}
       {submitLeagueModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[390px] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setSubmitLeagueModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -451,7 +451,7 @@ export default function ArenaView() {
             <h3 className="font-display font-bold text-lg text-white mb-2">Submit Weekly League Round</h3>
             <p className="text-xs text-gray-400 font-sans mb-3">Sync last completed 18-hole round from Bay 04 memory.</p>
             
-            <div className="p-3 bg-[#181c24] rounded-xl border border-white/5 space-y-2 mb-4 font-mono text-xs">
+            <div className="p-3 bg-[#252d3d] rounded-xl border border-white/5 space-y-2 mb-4 font-mono text-xs">
               <div className="flex justify-between">
                 <span className="text-gray-400">Course:</span>
                 <span className="text-white font-bold">Spyglass Dunes</span>
@@ -481,8 +481,8 @@ export default function ArenaView() {
 
       {/* Player Scorecard Modal */}
       {selectedPlayerModal && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-[390px] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => setSelectedPlayerModal(null)}
               className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
@@ -499,7 +499,7 @@ export default function ArenaView() {
               </div>
             </div>
 
-            <div className="p-3 bg-[#181c24] rounded-xl border border-white/5 font-mono text-xs space-y-1.5 mb-4">
+            <div className="p-3 bg-[#252d3d] rounded-xl border border-white/5 font-mono text-xs space-y-1.5 mb-4">
               <div className="flex justify-between">
                 <span className="text-gray-400">Holes Completed:</span>
                 <span className="text-white font-bold">{selectedPlayerModal.thru}</span>
@@ -516,7 +516,7 @@ export default function ArenaView() {
 
             <button
               onClick={() => setSelectedPlayerModal(null)}
-              className="w-full py-2 bg-[#1b222d] text-white text-xs font-bold uppercase rounded-xl"
+              className="w-full py-2 bg-[#283142] text-white text-xs font-bold uppercase rounded-xl"
             >
               Close Details
             </button>

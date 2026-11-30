@@ -64,7 +64,7 @@ export default function ProShopView({
           <div className="flex flex-col">
             <div className="flex items-center gap-1.5">
               <span className="font-display font-black text-xs tracking-tight">BLACK FRIDAY SPECIAL</span>
-              <span className="bg-[#0b0d10] text-[#a3e635] font-mono text-[9px] font-bold px-1.5 py-0.5 rounded">20% OFF</span>
+              <span className="bg-[#171c26] text-[#a3e635] font-mono text-[9px] font-bold px-1.5 py-0.5 rounded">20% OFF</span>
             </div>
             <span className="text-[11px] text-white/90 font-mono">
               Use code <strong className="underline underline-offset-2">BF20</strong> • 365-Day Trial
@@ -90,7 +90,7 @@ export default function ProShopView({
               AEROSPACE HARDWARE SUITE
             </span>
           </div>
-          <div className="flex items-center gap-1 bg-[#13171f] px-2 py-0.5 rounded-full border border-white/10 text-emerald-400">
+          <div className="flex items-center gap-1 bg-[#1f2634] px-2 py-0.5 rounded-full border border-white/10 text-emerald-400">
             <ShieldCheck className="w-3 h-3" />
             <span className="text-[9px] font-mono font-bold">OFFICIAL RSG GEAR</span>
           </div>
@@ -115,7 +115,7 @@ export default function ProShopView({
               className={`shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-display font-bold uppercase tracking-wider transition-all duration-150 cursor-pointer ${
                 isActive
                   ? 'bg-[#f61919] text-white shadow-[0_0_12px_rgba(246,25,25,0.4)]'
-                  : 'bg-[#141822] text-gray-400 hover:text-white hover:bg-[#1a202c] border border-white/5'
+                  : 'bg-[#202736] text-gray-400 hover:text-white hover:bg-[#273041] border border-white/5'
               }`}
             >
               {cat}
@@ -126,7 +126,7 @@ export default function ProShopView({
 
       {/* Cart Quick-Access Bar (Integrated into layout - no floating) */}
       {totalCartCount > 0 && (
-        <div className="p-3 rounded-2xl bg-[#141822] border border-white/10 flex items-center justify-between shadow-md">
+        <div className="p-3 rounded-2xl bg-[#202736] border border-white/10 flex items-center justify-between shadow-md">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-[#f61919] flex items-center justify-center font-mono font-bold text-xs text-white">
               {totalCartCount}
@@ -161,28 +161,28 @@ export default function ProShopView({
           return (
             <div
               key={product.id}
-              className="rounded-2xl border border-white/10 bg-[#13171f] overflow-hidden shadow-2xl flex flex-col group transition-all"
+              className="rounded-2xl border border-white/10 bg-[#1f2634] overflow-hidden shadow-2xl flex flex-col group transition-all"
             >
               {/* Product Image Stage */}
-              <div className="relative w-full aspect-[4/3] bg-[#0c1017] overflow-hidden">
+              <div className="relative w-full aspect-[4/3] bg-[#181e29] light:border-b light:border-slate-900/10 overflow-hidden">
                 <img
                   src={product.image}
                   alt={product.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#13171f] via-transparent to-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1f2634] via-transparent to-black/30 light:from-black/25 light:via-transparent light:to-black/15" />
 
                 {/* Overhead Badges */}
                 <div className="absolute top-3 left-3 flex flex-col gap-1.5">
                   <Badge variant="redSolid" size="xs">
                     {product.badge}
                   </Badge>
-                  <Badge variant="glass" size="xs" dot dotPulse className="text-emerald-400 border-white/10">
+                  <Badge variant="glass" size="xs" dot dotPulse className="text-emerald-400 border-white/10 theme-preserve-dark">
                     {product.deliveryStatus}
                   </Badge>
                 </div>
 
-                <div className="absolute bottom-3 right-3 bg-[#0b0d10]/90 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/10 text-right font-mono">
+                <div className="absolute bottom-3 right-3 bg-[#171c26]/90 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/10 text-right font-mono theme-preserve-dark">
                   <span className="block text-[8px] text-gray-400 uppercase">{product.sensorSub}</span>
                   <span className="text-xs font-bold text-white">{product.sensorBadge}</span>
                 </div>
@@ -251,7 +251,7 @@ export default function ProShopView({
                       className={`py-2 px-3 rounded-xl font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer border ${
                         isItemInCart
                           ? 'bg-[#10b981]/20 border-[#10b981]/50 text-emerald-400'
-                          : 'bg-[#181c24] hover:bg-[#222733] border-white/10 text-gray-300'
+                          : 'bg-[#252d3d] hover:bg-[#303747] border-white/10 text-gray-300'
                       }`}
                     >
                       <ShoppingBag className="w-3 h-3" />
@@ -260,7 +260,7 @@ export default function ProShopView({
 
                     <button
                       onClick={() => setConsultationModal(true)}
-                      className="py-2 px-3 rounded-xl bg-[#181c24] hover:bg-[#222733] border border-white/10 text-gray-300 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                      className="py-2 px-3 rounded-xl bg-[#252d3d] hover:bg-[#303747] border border-white/10 text-gray-300 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                     >
                       <Calendar className="w-3 h-3 text-amber-400" />
                       <span>CONSULTATION</span>
@@ -274,7 +274,7 @@ export default function ProShopView({
       </div>
 
       {/* 5. RSG Performance Promise Badges */}
-      <div className="p-4 rounded-2xl bg-[#13171f] border border-white/10 shadow-xl flex flex-col gap-3">
+      <div className="p-4 rounded-2xl bg-[#1f2634] border border-white/10 shadow-xl flex flex-col gap-3">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-400" />
           <h3 className="text-xs font-bold uppercase tracking-wider text-white font-display">
@@ -283,7 +283,7 @@ export default function ProShopView({
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 font-mono text-xs">
-          <div className="p-3 rounded-xl bg-[#181c24] border border-white/5 flex flex-col gap-1">
+          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col gap-1">
             <span className="text-[10px] text-gray-400 uppercase font-semibold">Engineering Origin</span>
             <span className="font-bold text-white flex items-center gap-1">
               🇺🇸 Made in America
@@ -291,13 +291,13 @@ export default function ProShopView({
             <span className="text-[9px] text-gray-500">Brighton, Michigan</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#181c24] border border-white/5 flex flex-col gap-1">
+          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col gap-1">
             <span className="text-[10px] text-gray-400 uppercase font-semibold">Satisfaction</span>
             <span className="font-bold text-emerald-400">365-Day Guarantee</span>
             <span className="text-[9px] text-gray-500">100% Full Refund</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#181c24] border border-white/5 flex flex-col gap-1">
+          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col gap-1">
             <span className="text-[10px] text-gray-400 uppercase font-semibold">Customer Trust</span>
             <span className="font-bold text-amber-300 flex items-center gap-1">
               <Star className="w-3 h-3 fill-amber-300" /> 4.8 / 5.0 Rating
@@ -305,7 +305,7 @@ export default function ProShopView({
             <span className="text-[9px] text-gray-500">18,000+ Reviews</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#181c24] border border-white/5 flex flex-col gap-1">
+          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col gap-1">
             <span className="text-[10px] text-gray-400 uppercase font-semibold">Honored Discount</span>
             <span className="font-bold text-[#ff3b30]">15% Military & First</span>
             <span className="text-[9px] text-gray-500">Responders Verified</span>
@@ -315,7 +315,7 @@ export default function ProShopView({
 
       {/* 6. Order Summary & Checkout Section (Naturally integrated into page flow) */}
       {totalCartCount > 0 && (
-        <div className="rounded-2xl border border-white/10 bg-[#13171f] p-4 flex flex-col gap-3 shadow-xl">
+        <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShoppingBag className="w-4 h-4 text-[#ff3b30]" />
@@ -345,7 +345,7 @@ export default function ProShopView({
             ))}
           </div>
 
-          <div className="p-3 rounded-xl bg-[#181c24] border border-white/5 space-y-1.5 font-mono text-xs">
+          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 space-y-1.5 font-mono text-xs">
             <div className="flex justify-between text-gray-400">
               <span>Subtotal:</span>
               <span className="text-white">${totalCartPrice.toLocaleString()}</span>
@@ -383,7 +383,7 @@ export default function ProShopView({
       {/* Schedule Consultation Modal */}
       {consultationModal && (
         <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-[390px] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
+          <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
             <button
               onClick={() => {
                 setConsultationModal(false);
@@ -410,12 +410,12 @@ export default function ProShopView({
                     <input 
                       type="text" 
                       defaultValue="Alex Reed"
-                      className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                      className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
                     />
                   </div>
                   <div>
                     <label className="text-[10px] text-gray-400 block mb-1">Target Ceiling Height (Ft)</label>
-                    <select className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none">
+                    <select className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none">
                       <option>9'0" to 9'6" (Standard Pro Enclosure)</option>
                       <option selected>9'7" to 10'6" (Optimal Dual-Vision Range)</option>
                       <option>10'7"+ (Commercial / Club Specification)</option>
@@ -423,7 +423,7 @@ export default function ProShopView({
                   </div>
                   <div>
                     <label className="text-[10px] text-gray-400 block mb-1">Preferred Consultation Time</label>
-                    <select className="w-full px-3 py-2 bg-[#0b0d10] border border-white/10 rounded-xl text-white outline-none">
+                    <select className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none">
                       <option>Tomorrow • 10:00 AM EST (Zoom & Phone)</option>
                       <option>Tomorrow • 02:30 PM EST (Zoom & Phone)</option>
                       <option>Friday • 11:00 AM EST (Zoom & Phone)</option>
@@ -452,7 +452,7 @@ export default function ProShopView({
                     setConsultationModal(false);
                     setConsultationSubmitted(false);
                   }}
-                  className="px-6 py-2 bg-[#1b222d] text-white text-xs font-bold uppercase rounded-xl"
+                  className="px-6 py-2 bg-[#283142] text-white text-xs font-bold uppercase rounded-xl"
                 >
                   Done
                 </button>
@@ -465,7 +465,7 @@ export default function ProShopView({
       {/* Checkout Drawer / Modal */}
       {checkoutModal && (
         <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-[400px] max-h-[90vh] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col">
+          <div className="w-full max-w-[400px] max-h-[90vh] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col">
             <button
               onClick={() => {
                 setCheckoutModal(false);
@@ -487,7 +487,7 @@ export default function ProShopView({
                   {/* Cart Items */}
                   <div className="space-y-2">
                     {cart.map((item) => (
-                      <div key={item.id} className="p-2.5 rounded-xl bg-[#181c24] flex items-center justify-between border border-white/5">
+                      <div key={item.id} className="p-2.5 rounded-xl bg-[#252d3d] flex items-center justify-between border border-white/5">
                         <div className="flex flex-col">
                           <span className="font-bold text-white truncate max-w-[200px]">{item.title}</span>
                           <span className="text-[10px] text-gray-400">${item.price.toLocaleString()}</span>
@@ -503,7 +503,7 @@ export default function ProShopView({
                   </div>
 
                   {/* Promo & Shipping Breakdown */}
-                  <div className="p-3 rounded-xl bg-[#1b222d] space-y-1.5 border border-white/5">
+                  <div className="p-3 rounded-xl bg-[#283142] space-y-1.5 border border-white/5">
                     <div className="flex justify-between text-gray-400">
                       <span>Subtotal:</span>
                       <span className="text-white">${totalCartPrice.toLocaleString()}</span>
@@ -522,7 +522,7 @@ export default function ProShopView({
                     </div>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-[#181c24] border border-white/5 flex items-center gap-2">
+                  <div className="p-2.5 rounded-xl bg-[#252d3d] border border-white/5 flex items-center gap-2">
                     <Truck className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span className="text-[10px] text-gray-300 font-sans">
                       Includes 365-day trial guarantee and lifetime free software updates.
@@ -554,7 +554,7 @@ export default function ProShopView({
                     setCheckoutModal(false);
                     setOrderConfirmed(false);
                   }}
-                  className="px-6 py-2 bg-[#1b222d] text-white text-xs font-bold uppercase rounded-xl"
+                  className="px-6 py-2 bg-[#283142] text-white text-xs font-bold uppercase rounded-xl"
                 >
                   Back to Pro Shop
                 </button>

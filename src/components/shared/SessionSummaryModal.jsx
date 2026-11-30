@@ -43,7 +43,7 @@ export default function SessionSummaryModal({
   return (
     <PhonePortal>
       <div className="absolute inset-0 z-50 flex items-center justify-center p-3.5 bg-black/85 backdrop-blur-md animate-fade-in text-left">
-        <div className="w-full max-w-[420px] max-h-[92vh] bg-[#13171f] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col overflow-y-auto no-scrollbar">
+        <div className="w-full max-w-[420px] max-h-[92vh] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col overflow-y-auto no-scrollbar">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -68,7 +68,7 @@ export default function SessionSummaryModal({
 
         {/* 4-Stat Metric Grid */}
         <div className="grid grid-cols-2 gap-2 mb-4 font-mono">
-          <div className="p-3 rounded-xl bg-[#181c24] border border-white/5 flex flex-col">
+          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col">
             <div className="flex items-center justify-between text-gray-400 text-[10px]">
               <span>BALLS STRUCK</span>
               <Target className="w-3.5 h-3.5 text-[#f61919]" />
@@ -81,7 +81,7 @@ export default function SessionSummaryModal({
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#181c24] border border-white/5 flex flex-col">
+          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col">
             <div className="flex items-center justify-between text-gray-400 text-[10px]">
               <span>SESSION TIME</span>
               <Clock className="w-3.5 h-3.5 text-blue-400" />
@@ -94,7 +94,7 @@ export default function SessionSummaryModal({
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#181c24] border border-white/5 flex flex-col">
+          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col">
             <div className="flex items-center justify-between text-gray-400 text-[10px]">
               <span>AVG SMASH</span>
               <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
@@ -107,7 +107,7 @@ export default function SessionSummaryModal({
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#181c24] border border-white/5 flex flex-col">
+          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col">
             <div className="flex items-center justify-between text-gray-400 text-[10px]">
               <span>FAIRWAY ACCURACY</span>
               <CheckCircle2 className="w-3.5 h-3.5 text-[#a3e635]" />
@@ -122,7 +122,7 @@ export default function SessionSummaryModal({
         </div>
 
         {/* AI Swing Coach Takeaway */}
-        <div className="p-3.5 rounded-xl bg-gradient-to-br from-[#1b222d] to-[#121620] border border-amber-400/20 mb-4 flex flex-col gap-2">
+        <div className="p-3.5 rounded-xl bg-gradient-to-br from-[#283142] to-[#1e2533] border border-amber-400/20 mb-4 flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-400" />
@@ -147,10 +147,10 @@ export default function SessionSummaryModal({
             {sessionShots.slice(0, 6).map((shot) => (
               <div 
                 key={shot.shotNumber}
-                className="p-2 rounded-lg bg-[#181c24] border border-white/5 flex items-center justify-between"
+                className="p-2 rounded-lg bg-[#252d3d] border border-white/5 flex items-center justify-between"
               >
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#1b222d] text-white flex items-center justify-center text-[10px] font-bold">
+                  <span className="w-5 h-5 rounded-full bg-[#283142] text-white flex items-center justify-center text-[10px] font-bold">
                     #{shot.shotNumber}
                   </span>
                   <div>
@@ -181,7 +181,7 @@ export default function SessionSummaryModal({
 
           <button
             onClick={handleExportCSV}
-            className="w-full py-2.5 rounded-xl bg-[#1b222d] hover:bg-[#242c3a] border border-white/10 text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all"
+            className="w-full py-2.5 rounded-xl bg-[#283142] hover:bg-[#323d50] border border-white/10 text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all"
           >
             <Download className="w-3.5 h-3.5 text-[#a3e635]" />
             Export Session Data (.CSV)

@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @theme {
-  --color-surface-canvas: #0b0d10;
-  --color-surface-card: #13171f;
-  --color-surface-elevated: #1b222d;
-  --color-surface-overlay: #242c3a;
+  --color-surface-canvas: #171c26;
+  --color-surface-card: #1f2634;
+  --color-surface-elevated: #283142;
+  --color-surface-overlay: #323d50;
   
   --color-hazard-red-core: #f61919;
   --color-hazard-red-bright: #ff3b30;
@@ -22,6 +24,32 @@
 
 :root {
   color-scheme: dark;
+  --bg-backdrop: #111620;
+  --bg-canvas: #171c26;
+  --bg-card: #1f2634;
+  --bg-elevated: #252d3d;
+  --bg-elevated-2: #283142;
+  --bg-elevated-hover: #303747;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #9ca3af;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-backdrop: #dce3ec;
+  --bg-canvas: #f4f6fa;
+  --bg-card: #ffffff;
+  --bg-elevated: #eef2f7;
+  --bg-elevated-2: #e2e8f0;
+  --bg-elevated-hover: #dce4ee;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-default: rgba(15, 23, 42, 0.14);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
 }
 
 html, body {
@@ -30,12 +58,13 @@ html, body {
   width: 100%;
   height: 100%;
   height: 100dvh;
-  background-color: #0b0d10;
-  color: #ffffff;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
   font-family: 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 #root {
@@ -48,7 +77,7 @@ html, body {
 @media (min-width: 640px) {
   html, body {
     overflow-y: auto;
-    background-color: #06080a;
+    background-color: var(--bg-backdrop);
     height: auto;
     min-height: 100vh;
   }
@@ -57,6 +86,102 @@ html, body {
     height: auto;
     overflow: visible;
   }
+}
+
+/* ==========================================================================
+   LIGHT THEME ADAPTATION FOR STUDIO & TELEMETRY SURFACES
+   ========================================================================== */
+[data-theme="light"] #phone-screen-root {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+/* Surface backgrounds */
+[data-theme="light"] #phone-screen-root :is(.bg-\[\#171c26\], .bg-\[\#161b26\]):not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  background-color: var(--bg-canvas);
+}
+
+[data-theme="light"] #phone-screen-root :is(.bg-\[\#171c26\]\/95, .bg-\[\#171c26\]\/90, .bg-\[\#171c26\]\/80):not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="light"] #phone-screen-root :is(.bg-\[\#1f2634\], .bg-\[\#202736\], .bg-\[\#1e2533\], .bg-\[\#1a2130\]):not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  background-color: var(--bg-card);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] #phone-screen-root :is(.bg-\[\#232b3b\], .bg-\[\#252d3d\], .bg-\[\#252d3e\], .bg-\[\#273041\], .bg-\[\#283142\], .bg-\[\#283142\]\/90, .bg-\[\#283142\]\/80, .bg-\[\#303747\], .bg-\[\#323d50\]):not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  background-color: var(--bg-elevated);
+}
+
+[data-theme="light"] #phone-screen-root :is(.hover\:bg-\[\#232b3b\]:hover, .hover\:bg-\[\#252d3e\]:hover, .hover\:bg-\[\#273041\]:hover, .hover\:bg-\[\#293244\]:hover, .hover\:bg-\[\#2d3647\]:hover, .hover\:bg-\[\#2e3749\]:hover, .hover\:bg-\[\#303747\]:hover, .hover\:bg-\[\#323d50\]:hover, .hover\:bg-\[\#334054\]:hover):not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  background-color: var(--bg-elevated-hover);
+}
+
+[data-theme="light"] #phone-screen-root :is(.bg-white\/5, .bg-white\/10):not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  background-color: rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] #phone-screen-root :is(.hover\:bg-white\/10:hover, .hover\:bg-white\/5:hover):not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  background-color: rgba(15, 23, 42, 0.08);
+}
+
+/* Text colors (keep white text inside solid red/emerald/dark-canvas elements) */
+[data-theme="light"] #phone-screen-root .text-white:not(.theme-preserve-dark):not(.theme-preserve-dark *):not(.bg-\[\#f61919\]):not(.bg-\[\#ff3b30\]):not(.bg-emerald-500):not(.bg-emerald-600):not(.bg-red-600):not([class*="from-[#f61919]"]) {
+  color: var(--text-primary);
+}
+
+[data-theme="light"] #phone-screen-root :is(.text-gray-100, .text-gray-200):not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #1e293b;
+}
+
+[data-theme="light"] #phone-screen-root .text-gray-300:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #334155;
+}
+
+[data-theme="light"] #phone-screen-root .text-gray-400:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #64748b;
+}
+
+[data-theme="light"] #phone-screen-root .text-gray-500:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #64748b;
+}
+
+/* Ensure high-contrast accent text in light mode */
+[data-theme="light"] #phone-screen-root .text-emerald-400:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #059669;
+}
+
+[data-theme="light"] #phone-screen-root .text-amber-300:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #b45309;
+}
+
+[data-theme="light"] #phone-screen-root .text-\[\#a3e635\]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  color: #4d7c0f;
+}
+
+/* Borders */
+[data-theme="light"] #phone-screen-root :is(.border-white\/5, .border-white\/8, .border-white\/10, .border-white\/15, .border-white\/20):not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  border-color: var(--border-default);
+}
+
+[data-theme="light"] #phone-screen-root :is(.divide-white\/5, .divide-white\/10) > :not(:last-child) {
+  border-color: var(--border-subtle);
+}
+
+[data-theme="light"] #phone-screen-root .ring-\[\#171c26\]:not(.theme-preserve-dark):not(.theme-preserve-dark *) {
+  --tw-ring-color: #ffffff;
+}
+
+/* Inputs & Selects */
+[data-theme="light"] #phone-screen-root input,
+[data-theme="light"] #phone-screen-root select,
+[data-theme="light"] #phone-screen-root textarea {
+  color: var(--text-primary);
+}
+
+[data-theme="light"] #phone-screen-root input::placeholder {
+  color: #94a3b8;
 }
 
 /* Custom scrollbar hiding */
