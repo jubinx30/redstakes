@@ -276,6 +276,19 @@ export const PRODUCTS = [
     deliveryStatus: "IN STOCK • READY IN 30 DAYS",
     sensorBadge: "1,000 FPS SENSOR",
     sensorSub: "OVERHEAD DUAL-VISION",
+    rating: 4.9,
+    reviewCount: 412,
+    description:
+      "Bring a premium, American-made golf simulator experience into your home with the RSG Pro Studio | Club Edition. Combines tour-level dual-camera precision with a complete professional studio setup, lifetime RSG Club platform access, and zero recurring software fees.",
+    whatsIncluded: [
+      "RSG Pro Dual-Camera Overhead Simulator",
+      "4' × 10' Pro Stance Mat with flush sensor routing",
+      "4K Ultra-Short Throw HD Laser Projector",
+      "9'H × 12'W × 5'D Aerospace-Grade Full Enclosure",
+      "RSG Club Game Engine & RSG Swing Analysis",
+      "Monthly swing analysis with coach Nick Bradley"
+    ],
+    requirements: "Dedicated space (min. 9'6\" ceiling height) & Windows 11 PC.",
     features: [
       "Dual-camera machine vision ceiling unit (3,200 FPS ball & club capture)",
       "9'H x 12'W x 5'D aerospace-grade acoustic impact enclosure",
@@ -283,6 +296,38 @@ export const PRODUCTS = [
       "150+ LiDAR 4K courses included with lifetime free software updates",
       "Pro hitting turf with seamless flush stance mat integration",
       "High-spec 4K ultra-short throw laser projector package"
+    ],
+    reviews: [
+      {
+        id: "r1",
+        author: "Grant M.",
+        location: "Austin, TX",
+        rating: 5,
+        date: "2 weeks ago",
+        verified: true,
+        title: "Tour-level numbers without the yearly fees",
+        comment: "Compared ball speed and spin side-by-side with a Trackman at my club—within 1% across driver and wedges. Having zero annual subscription fees sold me immediately."
+      },
+      {
+        id: "r2",
+        author: "Derek H.",
+        location: "Bloomfield Hills, MI",
+        rating: 5,
+        date: "1 month ago",
+        verified: true,
+        title: "Cleanest turn-key bay on the market",
+        comment: "The 9x12x5 enclosure is dead quiet on driver impacts and the 4K projector looks unreal. White-glove setup had us playing Pebble Bay the same afternoon."
+      },
+      {
+        id: "r3",
+        author: "Rachel T.",
+        location: "Scottsdale, AZ",
+        rating: 5,
+        date: "1 month ago",
+        verified: true,
+        title: "365-day guarantee made it an easy yes",
+        comment: "Zero risk with the 365-day money-back guarantee, and after 60 days of daily use I'm never sending it back. Putting and short chips read cleanly."
+      }
     ],
     inCart: true
   },
@@ -299,12 +344,46 @@ export const PRODUCTS = [
     deliveryStatus: "SHIPS IN 48 HOURS",
     sensorBadge: "1,200 FPS CAPTURE",
     sensorSub: "DUAL HIGH-SPEED VISION",
+    rating: 4.9,
+    reviewCount: 684,
+    description:
+      "RSG Pro delivers premium club and ball data through a synchronized dual-camera system built for precision, consistency, and real performance. Includes 10 full virtual courses, 3 practice ranges, and putting mode with no mandatory subscription.",
+    whatsIncluded: [
+      "RSG Pro Dual-Camera Launch Monitor",
+      "10 Included Virtual Golf Courses (No Subscription)",
+      "3 Practice Ranges (Driving, Chipping & Putting)",
+      "Online Tournaments & Wager Match Access",
+      "Universal Ceiling Mounting Bracket & Gigabit Ethernet"
+    ],
+    requirements: "Windows 11 PC & dedicated indoor bay with proper ceiling height.",
     features: [
       "1,200 FPS high-speed optical tracking with sub-millimeter precision",
       "Zero marked ball requirement – tracks any standard golf ball",
       "Club path, face angle, impact location, dynamic loft & angle of attack",
       "Ethernet gigabit instant telemetry with <2ms display latency",
       "Mounting hardware & universal ceiling bracket included"
+    ],
+    reviews: [
+      {
+        id: "r4",
+        author: "Kevin B.",
+        location: "Chicago, IL",
+        rating: 5,
+        date: "1 week ago",
+        verified: true,
+        title: "Punches way above its price point",
+        comment: "No special marked golf balls needed—just tee up your gamer Pro V1 and swing. Face-to-path and spin axis read instantly with zero lag."
+      },
+      {
+        id: "r5",
+        author: "Coach Mike S.",
+        location: "Orlando, FL",
+        rating: 5,
+        date: "3 weeks ago",
+        verified: true,
+        title: "Built for daily instruction & fitting",
+        comment: "We run 40+ lessons a week under the RSG Pro. Dual-camera impact replay lets students immediately see heel/toe strikes and face angle at 0.00ms."
+      }
     ],
     inCart: false
   },
@@ -321,12 +400,46 @@ export const PRODUCTS = [
     deliveryStatus: "SAME DAY DISPATCH",
     sensorBadge: "8.5 HR BATTERY",
     sensorSub: "INDOOR / RANGE HYBRID",
+    rating: 4.8,
+    reviewCount: 529,
+    description:
+      "Designed for convenience and built for performance, the RSG One features down-the-line optical tracking and delivers advanced shot data and spin-based shot shape from the comfort of home or on the range—now compatible with foam golf balls for indoor safety.",
+    whatsIncluded: [
+      "RSG One Portable Launch Monitor",
+      "10 Virtual Golf Courses & 3 Practice Ranges",
+      "Realistic Shot Shape using Spin Logic + Putting Mode",
+      "USB-C Fast Charger & Protective Travel Case",
+      "Foam Ball & Standard Golf Ball Indoor Compatibility"
+    ],
+    requirements: "Windows 11 PC for full simulator play, or standalone iOS/Android.",
     features: [
       "Rugged CNC milled aluminum chassis with all-weather water resistance",
       "Built-in 8.5 hour high-capacity lithium battery for driving range sessions",
       "Direct Wi-Fi 6 & Bluetooth 5.3 low-energy connectivity to iOS/Android",
       "High-visibility OLED sunlight display for standalone outdoor practice",
       "Compact footprint fits seamlessly into golf bag side pocket"
+    ],
+    reviews: [
+      {
+        id: "r6",
+        author: "Travis L.",
+        location: "Denver, CO",
+        rating: 5,
+        date: "5 days ago",
+        verified: true,
+        title: "Simple to set up, dead-on carry numbers",
+        comment: "Takes 30 seconds to align down-the-line. I use it in my garage with foam balls during the week and bring it to the range on Saturdays."
+      },
+      {
+        id: "r7",
+        author: "Nate P.",
+        location: "Charlotte, NC",
+        rating: 4,
+        date: "2 weeks ago",
+        verified: true,
+        title: "Best value under $3k",
+        comment: "Battery easily lasts two full range sessions. Spin logic shot shape matches my actual outdoor ball flight surprisingly well."
+      }
     ],
     inCart: false
   },
@@ -343,11 +456,44 @@ export const PRODUCTS = [
     deliveryStatus: "IN STOCK",
     sensorBadge: "5' X 5' SURFACE",
     sensorSub: "TRUE-TURF REAL FEEL",
+    rating: 4.8,
+    reviewCount: 318,
+    description:
+      "Enhance your golf simulator bay with the RSG Tour Stance Mat & Sensor Rig. Built with 1-1/4\" high-density shock-absorbing foam and dual-pile True-Turf that accepts real wooden tees while eliminating wrist and elbow fatigue.",
+    whatsIncluded: [
+      "5' × 5' High-Density Dual-Pile Stance Mat (1.25\" thick)",
+      "Flush-Mount Optical Sensor Cable Channel Kit",
+      "Heavy-Duty Non-Slip Rubber Underlayment",
+      "4× Adjustable Rubber Tee Holders"
+    ],
+    requirements: "Flat indoor concrete, wood, or garage flooring.",
     features: [
       "True-Turf dual pile realistic grass feel that accepts real wooden tees",
       "Prevents joint fatigue and elbow strain with medical shock dampening",
       "Engineered cable channels for seamless flush simulator floor routing",
       "Heavy duty non-slip rubber base resistant to indoor humidity"
+    ],
+    reviews: [
+      {
+        id: "r8",
+        author: "Jordan W.",
+        location: "Minneapolis, MN",
+        rating: 5,
+        date: "3 weeks ago",
+        verified: true,
+        title: "Saved my wrists and elbows",
+        comment: "My old cheap mat gave me golfer's elbow in two weeks. The 1.25-inch foam density on this RSG mat feels like hitting off real fairway turf."
+      },
+      {
+        id: "r9",
+        author: "Chris V.",
+        location: "Brighton, MI",
+        rating: 5,
+        date: "1 month ago",
+        verified: true,
+        title: "Clean cable routing & real tees",
+        comment: "Accepts standard wooden tees without bouncing out and hides all my bay cables cleanly underneath."
+      }
     ],
     inCart: false
   }

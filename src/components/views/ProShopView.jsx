@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import Badge from '../shared/Badge';
 import PhonePortal from '../shared/PhonePortal';
+import ProductDetailView from './ProductDetailView';
 import { PRODUCTS } from '../../data/mockData';
 
 export default function ProShopView({ 
@@ -30,6 +31,7 @@ export default function ProShopView({
   onNavigateToCheckout 
 }) {
   const [activeCategory, setActiveCategory] = useState('ALL SYSTEMS');
+  const [selectedProduct, setSelectedProduct] = useState(null);
   const [consultationModal, setConsultationModal] = useState(false);
   const [checkoutModal, setCheckoutModal] = useState(false);
   const [consultationSubmitted, setConsultationSubmitted] = useState(false);
@@ -43,6 +45,22 @@ export default function ProShopView({
 
   const totalCartPrice = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
   const totalCartCount = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+
+  if (selectedProduct) {
+    return (
+      <ProductDetailView
+        product={selectedProduct}
+        isInCart={cart.some(item => item.id === selectedProduct.id)}
+        onBack={() => setSelectedProduct(null)}
+        onAddToCart={onAddToCart}
+        onRemoveFromCart={onRemoveFromCart}
+        onBuyNow={(prod) => {
+          if (onNavigateToCheckout) onNavigateToCheckout(prod);
+          else setCheckoutModal(true);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="flex flex-col gap-3.5 px-4 pt-3 pb-20 text-left animate-fade-in relative">
@@ -91,7 +109,8 @@ export default function ProShopView({
           return (
             <div
               key={product.id}
-              className="rounded-2xl border border-white/10 bg-[#1f2634] overflow-hidden shadow-xl flex flex-col group transition-all"
+              onClick={() => setSelectedProduct(product)}
+              className="rounded-2xl border border-white/10 hover:border-white/25 bg-[#1f2634] overflow-hidden shadow-xl flex flex-col group transition-all cursor-pointer"
             >
               {/* Product Image Stage */}
               <div className="relative w-full aspect-[16/9] bg-[#181e29] light:border-b light:border-slate-900/10 overflow-hidden">
@@ -155,7 +174,8 @@ export default function ProShopView({
                 {/* CTAs: Buy Now & Add to Bag */}
                 <div className="space-y-1.5 pt-1">
                   <button
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.stopPropagation();
                       if (onNavigateToCheckout) {
                         onNavigateToCheckout(product);
                       } else {
@@ -171,7 +191,8 @@ export default function ProShopView({
 
                   <div className="grid grid-cols-2 gap-1.5">
                     <button
-                      onClick={() => {
+                      onClick={(e) => {
+                        e.stopPropagation();
                         if (isItemInCart) {
                           onRemoveFromCart(product.id);
                         } else {
@@ -189,7 +210,10 @@ export default function ProShopView({
                     </button>
 
                     <button
-                      onClick={() => setConsultationModal(true)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setConsultationModal(true);
+                      }}
                       className="py-1.5 px-2.5 rounded-xl bg-[#252d3d] hover:bg-[#303747] border border-white/10 text-gray-300 font-mono text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all cursor-pointer"
                     >
                       <Calendar className="w-3 h-3 text-amber-400" />
