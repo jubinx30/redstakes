@@ -15,7 +15,7 @@ export default function IPhoneFrame({ children }) {
         {/* Outer Chassis */}
         <div
           className={`relative w-full h-full sm:w-[458px] sm:h-[974px] sm:max-h-[96vh] border-0 sm:border sm:border-[#3b4254] sm:bg-[#2b3140] rounded-none sm:rounded-[56px] p-0 sm:p-[9px] flex flex-col transition-all overflow-hidden sm:shadow-2xl ${
-            isLight ? 'bg-[#f4f6fa]' : 'bg-[#171c26]'
+            isLight ? 'max-sm:bg-[#f4f6fa]' : 'max-sm:bg-[#171c26]'
           }`}
         >
           
@@ -52,8 +52,8 @@ export default function IPhoneFrame({ children }) {
 
           {/* OLED Screen Bezel & Container - Ultra-thin 1.15mm Micro-Bezel */}
           <div
-            className={`relative w-full h-full rounded-none sm:rounded-[47px] overflow-hidden flex flex-col sm:ring-1 sm:ring-black/90 transition-colors duration-300 ${
-              isLight ? 'bg-[#f4f6fa] text-slate-900' : 'bg-[#171c26] text-white'
+            className={`relative isolate w-full h-full rounded-none sm:rounded-[47px] overflow-hidden flex flex-col sm:bg-black sm:ring-1 sm:ring-black/90 transition-colors duration-300 ${
+              isLight ? 'max-sm:bg-[#f4f6fa] text-slate-900' : 'max-sm:bg-[#171c26] text-white'
             }`}
           >
             {/* Main App Content Viewport */}
