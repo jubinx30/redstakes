@@ -84,7 +84,8 @@ function AppContent() {
           />
 
           {/* Dynamic Main Views (Scrollable) */}
-          <main className="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden no-scrollbar pb-4 sm:pb-6 overscroll-contain">
+          <div id="main-viewport-root" className="relative flex-1 min-h-0 w-full flex flex-col overflow-hidden">
+            <main className="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden no-scrollbar pb-4 sm:pb-6 overscroll-contain">
             {activeTab === 'play' && (
               <PlayStudioView 
                 onNavigateToTelemetry={() => setActiveTab('telemetry')}
@@ -125,7 +126,8 @@ function AppContent() {
                 onNavigateToPlay={() => setActiveTab('play')}
               />
             )}
-          </main>
+            </main>
+          </div>
 
           {/* Bottom Nav inside app screen - Anchored permanently at bottom */}
           <BottomNav 

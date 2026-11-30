@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   ShoppingBag, 
   Calendar, 
   Check, 
-  Copy, 
   ShieldCheck, 
   Star, 
   Award, 
@@ -13,7 +13,6 @@ import {
   Plus, 
   Minus, 
   CreditCard, 
-  Sparkles,
   PhoneCall,
   Clock,
   MapPin,
@@ -30,7 +29,6 @@ export default function ProShopView({
   onNavigateToCheckout 
 }) {
   const [activeCategory, setActiveCategory] = useState('ALL SYSTEMS');
-  const [copiedPromo, setCopiedPromo] = useState(false);
   const [consultationModal, setConsultationModal] = useState(false);
   const [checkoutModal, setCheckoutModal] = useState(false);
   const [consultationSubmitted, setConsultationSubmitted] = useState(false);
@@ -42,46 +40,12 @@ export default function ProShopView({
     ? PRODUCTS
     : PRODUCTS.filter(p => p.category === activeCategory);
 
-  const handleCopyCode = () => {
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText('BF20');
-    }
-    setCopiedPromo(true);
-    setTimeout(() => setCopiedPromo(false), 2000);
-  };
-
   const totalCartPrice = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
   const totalCartCount = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
 
   return (
-    <div className="flex flex-col gap-4 px-4 pt-3 pb-28 text-left animate-fade-in relative">
-      {/* 1. Promotion Banner */}
-      <div className="p-3 rounded-2xl bg-gradient-to-r from-[#f61919] via-[#d61313] to-[#990000] shadow-[0_0_24px_rgba(246,25,25,0.35)] border border-white/20 flex items-center justify-between text-white">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-black/30 backdrop-blur-sm">
-            <Sparkles className="w-4 h-4 text-amber-300" />
-          </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-1.5">
-              <span className="font-display font-black text-xs tracking-tight">BLACK FRIDAY SPECIAL</span>
-              <span className="bg-[#171c26] text-[#a3e635] font-mono text-[9px] font-bold px-1.5 py-0.5 rounded">20% OFF</span>
-            </div>
-            <span className="text-[11px] text-white/90 font-mono">
-              Use code <strong className="underline underline-offset-2">BF20</strong> • 365-Day Trial
-            </span>
-          </div>
-        </div>
-
-        <button
-          onClick={handleCopyCode}
-          className="px-2.5 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-sm font-mono text-[10px] font-bold tracking-wider uppercase flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
-        >
-          {copiedPromo ? <Check className="w-3 h-3 text-emerald-300" /> : <Copy className="w-3 h-3" />}
-          {copiedPromo ? 'COPIED' : 'COPY'}
-        </button>
-      </div>
-
-      {/* 2. Header & Telemetry Badges */}
+    <div className="flex flex-col gap-3.5 px-4 pt-3 pb-20 text-left animate-fade-in relative">
+      {/* 1. Header & Telemetry Badges */}
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -90,21 +54,15 @@ export default function ProShopView({
               AEROSPACE HARDWARE SUITE
             </span>
           </div>
-          <div className="flex items-center gap-1 bg-[#1f2634] px-2 py-0.5 rounded-full border border-white/10 text-emerald-400">
-            <ShieldCheck className="w-3 h-3" />
-            <span className="text-[9px] font-mono font-bold">OFFICIAL RSG GEAR</span>
-          </div>
+          
         </div>
 
         <h1 className="text-2xl font-black font-display tracking-tight text-white">
           Studio Hardware & Pro Shop
         </h1>
-        <p className="text-xs text-gray-400 font-sans leading-relaxed">
-          Precision dual-camera machine vision, tour enclosures, and turn-key home simulators engineered in Brighton, MI.
-        </p>
       </div>
 
-      {/* 3. Category Filter Tabs */}
+      {/* 2. Category Filter Tabs */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
         {categories.map((cat) => {
           const isActive = activeCategory === cat;
@@ -124,47 +82,18 @@ export default function ProShopView({
         })}
       </div>
 
-      {/* Cart Quick-Access Bar (Integrated into layout - no floating) */}
-      {totalCartCount > 0 && (
-        <div className="p-3 rounded-2xl bg-[#202736] border border-white/10 flex items-center justify-between shadow-md">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#f61919] flex items-center justify-center font-mono font-bold text-xs text-white">
-              {totalCartCount}
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xs font-bold text-white font-mono">
-                {totalCartCount} {totalCartCount === 1 ? 'Item' : 'Items'} in Bag • ${totalCartPrice.toLocaleString()}
-              </span>
-              <span className="text-[10px] text-emerald-400 font-mono">
-                Free White-Glove Freight Included
-              </span>
-            </div>
-          </div>
-          <button
-            onClick={() => {
-              if (onNavigateToCheckout) onNavigateToCheckout();
-              else setCheckoutModal(true);
-            }}
-            className="py-2 px-3 rounded-xl bg-[#f61919] hover:bg-[#ff3b30] text-white font-display font-extrabold text-[11px] uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_12px_rgba(246,25,25,0.4)] active:scale-95 transition-all cursor-pointer"
-          >
-            <span>CHECKOUT</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
-
-      {/* 4. Product Cards List */}
-      <div className="space-y-4">
+      {/* 3. Product Cards List (Compact 75% scale) */}
+      <div className="space-y-3">
         {filteredProducts.map((product) => {
           const isItemInCart = cart.some(item => item.id === product.id);
 
           return (
             <div
               key={product.id}
-              className="rounded-2xl border border-white/10 bg-[#1f2634] overflow-hidden shadow-2xl flex flex-col group transition-all"
+              className="rounded-2xl border border-white/10 bg-[#1f2634] overflow-hidden shadow-xl flex flex-col group transition-all"
             >
               {/* Product Image Stage */}
-              <div className="relative w-full aspect-[4/3] bg-[#181e29] light:border-b light:border-slate-900/10 overflow-hidden">
+              <div className="relative w-full aspect-[16/9] bg-[#181e29] light:border-b light:border-slate-900/10 overflow-hidden">
                 <img
                   src={product.image}
                   alt={product.title}
@@ -173,7 +102,7 @@ export default function ProShopView({
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1f2634] via-transparent to-black/30 light:from-black/25 light:via-transparent light:to-black/15" />
 
                 {/* Overhead Badges */}
-                <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+                <div className="absolute top-2.5 left-2.5 flex flex-col gap-1">
                   <Badge variant="redSolid" size="xs">
                     {product.badge}
                   </Badge>
@@ -182,48 +111,48 @@ export default function ProShopView({
                   </Badge>
                 </div>
 
-                <div className="absolute bottom-3 right-3 bg-[#171c26]/90 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/10 text-right font-mono theme-preserve-dark">
-                  <span className="block text-[8px] text-gray-400 uppercase">{product.sensorSub}</span>
-                  <span className="text-xs font-bold text-white">{product.sensorBadge}</span>
+                <div className="absolute bottom-2.5 right-2.5 bg-[#171c26]/90 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10 text-right font-mono theme-preserve-dark">
+                  <span className="block text-[7.5px] text-gray-400 uppercase">{product.sensorSub}</span>
+                  <span className="text-[11px] font-bold text-white">{product.sensorBadge}</span>
                 </div>
               </div>
 
               {/* Product Info & Pricing */}
-              <div className="p-4 flex flex-col gap-3">
+              <div className="p-3 flex flex-col gap-2">
                 <div>
-                  <h2 className="text-lg font-black font-display text-white tracking-tight">
+                  <h2 className="text-base font-black font-display text-white tracking-tight leading-snug">
                     {product.title}
                   </h2>
-                  <span className="text-[10px] font-mono text-gray-400 uppercase tracking-wider">
+                  <span className="text-[9.5px] font-mono text-gray-400 uppercase tracking-wider">
                     {product.tagline}
                   </span>
                 </div>
 
                 {/* Price Display */}
                 <div className="flex items-baseline gap-2 py-1 border-y border-white/5 font-mono">
-                  <span className="text-2xl font-bold text-white tracking-tight">
+                  <span className="text-xl font-bold text-white tracking-tight">
                     ${product.price.toLocaleString()}
                   </span>
-                  <span className="text-xs text-gray-500 line-through">
+                  <span className="text-[11px] text-gray-500 line-through">
                     ${product.regularPrice.toLocaleString()}
                   </span>
-                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                  <span className="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-full border border-emerald-500/20">
                     SAVE ${product.savings.toLocaleString()} (BF20)
                   </span>
                 </div>
 
                 {/* Specs & Features List */}
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   {product.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-xs text-gray-300 font-sans">
-                      <Check className="w-3.5 h-3.5 text-[#10b981] shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-1.5 text-[11px] text-gray-300 font-sans leading-snug">
+                      <Check className="w-3 h-3 text-[#10b981] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
                 </div>
 
                 {/* CTAs: Buy Now & Add to Bag */}
-                <div className="space-y-2 pt-2">
+                <div className="space-y-1.5 pt-1">
                   <button
                     onClick={() => {
                       if (onNavigateToCheckout) {
@@ -232,14 +161,14 @@ export default function ProShopView({
                         onAddToCart(product);
                       }
                     }}
-                    className="w-full py-3 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg active:scale-[0.98] bg-gradient-to-r from-[#f61919] via-[#e61414] to-[#cc0000] hover:from-[#ff3b30] hover:to-[#f61919] text-white shadow-[0_0_20px_rgba(246,25,25,0.4)]"
+                    className="w-full py-2.5 px-3 rounded-xl font-display font-extrabold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-lg active:scale-[0.98] bg-gradient-to-r from-[#f61919] via-[#e61414] to-[#cc0000] hover:from-[#ff3b30] hover:to-[#f61919] text-white shadow-[0_0_20px_rgba(246,25,25,0.4)]"
                   >
                     <Zap className="w-3.5 h-3.5 fill-current" />
                     <span>BUY NOW • ${product.price.toLocaleString()}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-1.5">
                     <button
                       onClick={() => {
                         if (isItemInCart) {
@@ -248,7 +177,7 @@ export default function ProShopView({
                           onAddToCart(product);
                         }
                       }}
-                      className={`py-2 px-3 rounded-xl font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer border ${
+                      className={`py-1.5 px-2.5 rounded-xl font-mono text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all cursor-pointer border ${
                         isItemInCart
                           ? 'bg-[#10b981]/20 border-[#10b981]/50 text-emerald-400'
                           : 'bg-[#252d3d] hover:bg-[#303747] border-white/10 text-gray-300'
@@ -260,7 +189,7 @@ export default function ProShopView({
 
                     <button
                       onClick={() => setConsultationModal(true)}
-                      className="py-2 px-3 rounded-xl bg-[#252d3d] hover:bg-[#303747] border border-white/10 text-gray-300 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                      className="py-1.5 px-2.5 rounded-xl bg-[#252d3d] hover:bg-[#303747] border border-white/10 text-gray-300 font-mono text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all cursor-pointer"
                     >
                       <Calendar className="w-3 h-3 text-amber-400" />
                       <span>CONSULTATION</span>
@@ -312,6 +241,36 @@ export default function ProShopView({
           </div>
         </div>
       </div>
+
+      {/* Floating Bottom Checkout Card - 5px above BottomNav */}
+      {totalCartCount > 0 && typeof document !== 'undefined' && document.getElementById('main-viewport-root') && createPortal(
+        <div className="absolute bottom-[5px] left-4 right-4 z-30 p-2.5 rounded-2xl bg-[#202736]/95 light:bg-white/95 backdrop-blur-xl border border-white/15 light:border-slate-900/12 flex items-center justify-between shadow-[0_8px_28px_rgba(0,0,0,0.5)] light:shadow-[0_8px_24px_rgba(15,23,42,0.12)]">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-[#f61919] flex items-center justify-center font-mono font-bold text-xs text-white shadow-[0_0_12px_rgba(246,25,25,0.4)]">
+              {totalCartCount}
+            </div>
+            <div className="flex flex-col">
+              <span className="text-xs font-bold text-white font-mono">
+                {totalCartCount} {totalCartCount === 1 ? 'Item' : 'Items'} in Bag • ${totalCartPrice.toLocaleString()}
+              </span>
+              <span className="text-[10px] text-emerald-400 font-mono">
+                Free White-Glove Freight Included
+              </span>
+            </div>
+          </div>
+          <button
+            onClick={() => {
+              if (onNavigateToCheckout) onNavigateToCheckout();
+              else setCheckoutModal(true);
+            }}
+            className="py-2 px-3 rounded-xl bg-[#f61919] hover:bg-[#ff3b30] text-white font-display font-extrabold text-[11px] uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_12px_rgba(246,25,25,0.4)] active:scale-95 transition-all cursor-pointer"
+          >
+            <span>CHECKOUT</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>,
+        document.getElementById('main-viewport-root')
+      )}
 
       {/* 6. Order Summary & Checkout Section (Naturally integrated into page flow) */}
       {totalCartCount > 0 && (

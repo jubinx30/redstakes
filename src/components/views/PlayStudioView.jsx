@@ -93,55 +93,15 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
 
   return (
     <div className="flex flex-col gap-4 px-4 pt-3 pb-8 text-left animate-fade-in">
-      {/* 1. Top Sensor Status Banner */}
-      <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#202736] border border-white/10 shadow-sm">
-        <div className="flex items-center gap-2">
-          <span className="relative flex h-2 w-2">
-            <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isSessionActive ? 'bg-red-400' : 'bg-emerald-400'}`} />
-            <span className={`relative inline-flex rounded-full h-2 w-2 ${isSessionActive ? 'bg-[#f61919]' : 'bg-emerald-500'}`} />
-          </span>
-          <div className="flex flex-col">
-            <span className="text-[11px] font-mono font-bold text-gray-200 uppercase tracking-tight flex items-center gap-1.5">
-              {isSessionActive ? (
-                <>
-                  <span className="text-[#f61919]">BAY 04 LIVE</span>
-                  <span className="text-gray-400 font-normal">({elapsedTimeFormatted})</span>
-                </>
-              ) : (
-                'RSG PRO STUDIO ONLINE'
-              )}
-            </span>
-            <span className="text-[9px] font-mono text-gray-400">
-              Dual Machine Vision (3,200 FPS)
-            </span>
-          </div>
-        </div>
-
-        {isSessionActive ? (
-          <button
-            onClick={() => setIsModalOpen(true)}
-            className="px-2.5 py-1 rounded-lg bg-[#f61919]/20 hover:bg-[#f61919]/30 border border-[#f61919]/40 text-[#ff3b30] font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-all active:scale-95"
-          >
-            <Radio className="w-3 h-3 animate-pulse" />
-            OPEN BAY
-          </button>
-        ) : (
-          <Badge variant="emerald" size="xs" dot>
-            CALIBRATED
-          </Badge>
-        )}
-      </div>
-
-      {/* 2. Hero Session Card */}
+      {/* 1. Hero Session Card */}
       <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#1f2634] shadow-2xl group">
         {/* Course Background Graphic */}
-        <div className="relative h-44 w-full overflow-hidden bg-[#191f2a] light:border-b light:border-slate-900/10">
+        <div className="relative h-44 w-full overflow-hidden bg-[#191f2a] border-b border-white/10 light:border-slate-900/10">
           <img 
             src="/images/simulator_bay.png" 
             alt="RSG Studio Simulator Bay" 
-            className="w-full h-full object-cover opacity-65 light:opacity-100 group-hover:scale-105 transition-transform duration-700" 
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
           />
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1f2634] via-[#1f2634]/80 to-transparent light:hidden" />
           
           {/* Top Overlays */}
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
@@ -155,7 +115,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
         </div>
 
         {/* Content & Action Buttons */}
-        <div className="relative p-4 -mt-5 light:mt-0 flex flex-col gap-3">
+        <div className="relative p-4 flex flex-col gap-3">
           <div>
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-widest text-[#ff3b30] font-bold flex items-center gap-1">
@@ -212,6 +172,45 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
             </button>
           </div>
         </div>
+      </div>
+
+      {/* 2. Sensor Status Banner */}
+      <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#202736] border border-white/10 shadow-sm">
+        <div className="flex items-center gap-2">
+          <span className="relative flex h-2 w-2">
+            <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isSessionActive ? 'bg-red-400' : 'bg-emerald-400'}`} />
+            <span className={`relative inline-flex rounded-full h-2 w-2 ${isSessionActive ? 'bg-[#f61919]' : 'bg-emerald-500'}`} />
+          </span>
+          <div className="flex flex-col">
+            <span className="text-[11px] font-mono font-bold text-gray-200 uppercase tracking-tight flex items-center gap-1.5">
+              {isSessionActive ? (
+                <>
+                  <span className="text-[#f61919]">BAY 04 LIVE</span>
+                  <span className="text-gray-400 font-normal">({elapsedTimeFormatted})</span>
+                </>
+              ) : (
+                'RSG PRO STUDIO ONLINE'
+              )}
+            </span>
+            <span className="text-[9px] font-mono text-gray-400">
+              Dual Machine Vision (3,200 FPS)
+            </span>
+          </div>
+        </div>
+
+        {isSessionActive ? (
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="px-2.5 py-1 rounded-lg bg-[#f61919]/20 hover:bg-[#f61919]/30 border border-[#f61919]/40 text-[#ff3b30] font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-all active:scale-95"
+          >
+            <Radio className="w-3 h-3 animate-pulse" />
+            OPEN BAY
+          </button>
+        ) : (
+          <Badge variant="emerald" size="xs" dot>
+            CALIBRATED
+          </Badge>
+        )}
       </div>
 
       {/* 3. Recent Performance Card */}

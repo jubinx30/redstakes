@@ -77,13 +77,12 @@ export default function ArenaView() {
 
       {/* 2. Spotlight Tournament Banner */}
       <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#1f2634] shadow-2xl group">
-        <div className="relative h-40 w-full overflow-hidden bg-[#191f2a] light:border-b light:border-slate-900/10">
+        <div className="relative h-40 w-full overflow-hidden bg-[#191f2a] border-b border-white/10 light:border-slate-900/10">
           <img 
             src="/images/header_banner.png" 
             alt="Worldwide Invitational" 
-            className="w-full h-full object-cover opacity-55 light:opacity-100 group-hover:scale-105 transition-transform duration-700" 
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
           />
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1f2634] via-[#1f2634]/80 to-transparent light:hidden" />
           
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
             <Badge variant="red" size="xs" dot dotPulse className="theme-preserve-dark bg-[#171c26]/85 backdrop-blur-md">
@@ -95,7 +94,7 @@ export default function ArenaView() {
           </div>
         </div>
 
-        <div className="p-4 -mt-4 light:mt-0 relative flex flex-col gap-3">
+        <div className="p-4 relative flex flex-col gap-3">
           <div>
             <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold flex items-center gap-1">
               <Trophy className="w-3 h-3" /> OFFICIAL RSG MAJORS
