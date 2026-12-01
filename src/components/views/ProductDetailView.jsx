@@ -89,12 +89,16 @@ export default function ProductDetailView({
             <span className="text-2xl font-bold text-white tracking-tight">
               ${product.price.toLocaleString()}
             </span>
-            <span className="text-xs text-gray-500 line-through">
-              ${product.regularPrice.toLocaleString()}
-            </span>
-            <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-              SAVE ${product.savings.toLocaleString()}
-            </span>
+            {product.savings > 0 && (
+              <>
+                <span className="text-xs text-gray-500 line-through">
+                  ${product.regularPrice.toLocaleString()}
+                </span>
+                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                  SAVE ${product.savings.toLocaleString()}
+                </span>
+              </>
+            )}
           </div>
 
           <p className="text-xs text-gray-300 font-sans leading-relaxed">
@@ -166,7 +170,8 @@ export default function ProductDetailView({
       </div>
 
       {/* Verified Customer Reviews */}
-      <div className="p-4 rounded-2xl bg-[#1f2634] border border-white/10 shadow-md flex flex-col gap-3">
+      {product.reviews?.length > 0 && (
+        <div className="p-4 rounded-2xl bg-[#1f2634] border border-white/10 shadow-md flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
@@ -220,7 +225,8 @@ export default function ProductDetailView({
             </div>
           ))}
         </div>
-      </div>
+        </div>
+      )}
 
       {/* Floating Bottom Buy Now & Add to Bag Bar */}
       {portalRoot && createPortal(

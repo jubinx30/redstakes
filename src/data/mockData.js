@@ -267,11 +267,12 @@ export const PRODUCTS = [
     id: "pro-studio-club",
     title: "RSG Pro Studio | Club Edition",
     tagline: "FLAGSHIP TURN-KEY SIMULATOR",
-    category: "STUDIO ENCLOSURES",
-    price: 13200,
+    category: "Studios",
+    price: 16500,
     regularPrice: 16500,
-    savings: 3300,
-    image: "/images/pro_studio_club.png",
+    savings: 0,
+    image: "/images/shop/pro-studio-club.png",
+    imageFit: "contain",
     badge: "FLAGSHIP TURN-KEY",
     deliveryStatus: "IN STOCK • READY IN 30 DAYS",
     sensorBadge: "1,000 FPS SENSOR",
@@ -317,29 +318,188 @@ export const PRODUCTS = [
         verified: true,
         title: "Cleanest turn-key bay on the market",
         comment: "The 9x12x5 enclosure is dead quiet on driver impacts and the 4K projector looks unreal. White-glove setup had us playing Pebble Bay the same afternoon."
-      },
-      {
-        id: "r3",
-        author: "Rachel T.",
-        location: "Scottsdale, AZ",
-        rating: 5,
-        date: "1 month ago",
-        verified: true,
-        title: "365-day guarantee made it an easy yes",
-        comment: "Zero risk with the 365-day money-back guarantee, and after 60 days of daily use I'm never sending it back. Putting and short chips read cleanly."
       }
     ],
     inCart: true
   },
   {
+    id: "pro-studio-vanish",
+    title: "RSG Pro Studio | Vanish Edition",
+    tagline: "RETRACTABLE GARAGE STUDIO",
+    category: "Studios",
+    price: 15000,
+    regularPrice: 15000,
+    savings: 0,
+    image: "/images/shop/pro-studio-vanish.gif",
+    imageFit: "cover",
+    badge: "RETRACTABLE BAY",
+    deliveryStatus: "SHIPS IN 2–3 WEEKS",
+    sensorBadge: "1,200 FPS VISION",
+    sensorSub: "MOTORIZED RETRACTABLE",
+    rating: 4.9,
+    reviewCount: 164,
+    description:
+      "The fully retractable golf simulator studio engineered for multi-purpose garages and living spaces. Deploys in seconds with motorized precision and pairs with the RSG Pro overhead launch monitor.",
+    whatsIncluded: [
+      "RSG Pro Overhead Launch Monitor",
+      "Motorized Retractable Impact Screen & Side Curtains",
+      "Short-Throw Laser Projector & Ceiling Mount",
+      "Pro Hitting Mat & Turf Kit"
+    ],
+    requirements: "Dedicated space (min. 9'6\" ceiling height) & Windows 11 PC.",
+    features: [
+      "Full motorized retraction clears your garage or room in under 30 seconds",
+      "Overhead dual-camera optical tracking with zero floor clutter",
+      "Heavy-duty impact screen rated for 200+ MPH ball speeds",
+      "10 included virtual courses with zero mandatory subscriptions"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "pro-studio-edition",
+    title: "RSG Pro | Studio Edition",
+    tagline: "COMPLETE PRO SIMULATOR BAY",
+    category: "Studios",
+    price: 12650,
+    regularPrice: 12650,
+    savings: 0,
+    image: "/images/shop/pro-studio-edition.jpg",
+    imageFit: "cover",
+    badge: "BEST SELLER",
+    deliveryStatus: "IN STOCK",
+    sensorBadge: "1,200 FPS VISION",
+    sensorSub: "DUAL-CAMERA OVERHEAD",
+    rating: 4.9,
+    reviewCount: 289,
+    description:
+      "Complete overhead golf simulator package pairing the RSG Pro Launch Monitor with a commercial-grade enclosure, HD projector, and Pro Stance Mat.",
+    whatsIncluded: [
+      "RSG Pro Dual-Camera Launch Monitor",
+      "RSG Premium Simulator Enclosure & Impact Screen",
+      "HD Short-Throw Projector",
+      "RSG Center Strike Hitting Mat"
+    ],
+    requirements: "Dedicated space (min. 9' ceiling height) & Windows 11 PC.",
+    features: [
+      "Ceiling-mounted dual-camera tracking for right- and left-handed play",
+      "No marked golf balls required",
+      "10 virtual golf courses and 3 practice ranges included",
+      "365-day money-back guarantee"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "one-studio-edition",
+    title: "RSG One | Studio Edition",
+    tagline: "COMPLETE HOME SIMULATOR",
+    category: "Studios",
+    price: 7250,
+    regularPrice: 7250,
+    savings: 0,
+    image: "/images/shop/one-studio-edition.png",
+    imageFit: "cover",
+    badge: "POPULAR STUDIO",
+    deliveryStatus: "SHIPS IN 5 DAYS",
+    sensorBadge: "OPTICAL SPIN",
+    sensorSub: "RSG ONE + ENCLOSURE",
+    rating: 4.8,
+    reviewCount: 215,
+    description:
+      "Everything you need for an immersive indoor golf studio at home—featuring the RSG One Launch Monitor, full enclosure with impact screen, projector, and stance mat.",
+    whatsIncluded: [
+      "RSG One Portable Launch Monitor",
+      "RSG Standard Simulator Enclosure & Screen",
+      "HD Projector & Mounting Kit",
+      "Pro Hitting Mat"
+    ],
+    requirements: "Windows 11 PC for full simulator play.",
+    features: [
+      "Down-the-line optical tracking with spin-based shot shape",
+      "Foam ball & standard golf ball compatible",
+      "10 virtual courses + 3 practice ranges included",
+      "Quick assembly frame with heavy-duty impact screen"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "one-starter-edition",
+    title: "RSG One | Starter Edition",
+    tagline: "PRACTICE NET & LAUNCH MONITOR",
+    category: "Studios",
+    price: 3650,
+    regularPrice: 3650,
+    savings: 0,
+    image: "/images/shop/one-starter-edition.png",
+    imageFit: "contain",
+    badge: "STARTER BUNDLE",
+    deliveryStatus: "SHIPS IN 48 HOURS",
+    sensorBadge: "PORTABLE + NET",
+    sensorSub: "INDOOR / OUTDOOR",
+    rating: 4.8,
+    reviewCount: 178,
+    description:
+      "The fastest way to start practicing at home or in the backyard. Combines the RSG One Launch Monitor with a heavy-duty practice net and stance mat.",
+    whatsIncluded: [
+      "RSG One Launch Monitor",
+      "Heavy-Duty Practice Net",
+      "Pro Stance Mat",
+      "10 Virtual Courses & 3 Practice Ranges"
+    ],
+    requirements: "Windows 11 PC or iOS/Android device.",
+    features: [
+      "15-minute setup for indoor garages or outdoor patios",
+      "Tracks ball speed, launch angle, carry, total, and spin",
+      "8.5-hour rechargeable battery for range portability",
+      "365-day money-back guarantee"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "multi-media-bundle",
+    title: "Multi-Media Bundle",
+    tagline: "PROJECTOR & ENCLOSURE MEDIA KIT",
+    category: "Studios",
+    price: 3570,
+    regularPrice: 3570,
+    savings: 0,
+    image: "/images/shop/multi-media-bundle.png",
+    imageFit: "cover",
+    badge: "MEDIA BUNDLE",
+    deliveryStatus: "IN STOCK",
+    sensorBadge: "HD PROJECTION",
+    sensorSub: "BAY + VISUALS",
+    rating: 4.7,
+    reviewCount: 94,
+    description:
+      "Upgrade any launch monitor into a full-screen theater simulator bay with our matched enclosure, impact screen, turf, and high-lumen projector bundle.",
+    whatsIncluded: [
+      "RSG Enclosure & Impact Screen",
+      "High-Lumen Short-Throw Projector",
+      "Pro Hitting Turf & Landing Pad"
+    ],
+    requirements: "Compatible with RSG Pro, RSG One, or third-party launch monitors.",
+    features: [
+      "Bright, crisp course visuals even in ambient garage lighting",
+      "Triple-layer quiet impact screen",
+      "Heavy-duty steel frame and protective side netting"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
     id: "pro-launch-monitor",
     title: "RSG Pro Launch Monitor",
     tagline: "CEILING MACHINE VISION",
-    category: "LAUNCH MONITORS",
-    price: 5600,
+    category: "Monitors",
+    price: 7000,
     regularPrice: 7000,
-    savings: 1400,
-    image: "/images/launch_monitor.png",
+    savings: 0,
+    image: "/images/shop/pro-launch-monitor.png",
+    imageFit: "contain",
     badge: "PGA TOUR CALIBRATED",
     deliveryStatus: "SHIPS IN 48 HOURS",
     sensorBadge: "1,200 FPS CAPTURE",
@@ -373,29 +533,20 @@ export const PRODUCTS = [
         verified: true,
         title: "Punches way above its price point",
         comment: "No special marked golf balls needed—just tee up your gamer Pro V1 and swing. Face-to-path and spin axis read instantly with zero lag."
-      },
-      {
-        id: "r5",
-        author: "Coach Mike S.",
-        location: "Orlando, FL",
-        rating: 5,
-        date: "3 weeks ago",
-        verified: true,
-        title: "Built for daily instruction & fitting",
-        comment: "We run 40+ lessons a week under the RSG Pro. Dual-camera impact replay lets students immediately see heel/toe strikes and face angle at 0.00ms."
       }
     ],
     inCart: false
   },
   {
     id: "rsg-one-portable",
-    title: "RSG One Portable Monitor",
+    title: "RSG One Launch Monitor",
     tagline: "HYBRID INDOOR / RANGE UNIT",
-    category: "LAUNCH MONITORS",
-    price: 2400,
+    category: "Monitors",
+    price: 3000,
     regularPrice: 3000,
-    savings: 600,
-    image: "/images/rsg_one.png",
+    savings: 0,
+    image: "/images/shop/one-launch-monitor.png",
+    imageFit: "contain",
     badge: "PORTABLE TOUR TECH",
     deliveryStatus: "SAME DAY DISPATCH",
     sensorBadge: "8.5 HR BATTERY",
@@ -429,29 +580,244 @@ export const PRODUCTS = [
         verified: true,
         title: "Simple to set up, dead-on carry numbers",
         comment: "Takes 30 seconds to align down-the-line. I use it in my garage with foam balls during the week and bring it to the range on Saturdays."
-      },
-      {
-        id: "r7",
-        author: "Nate P.",
-        location: "Charlotte, NC",
-        rating: 4,
-        date: "2 weeks ago",
-        verified: true,
-        title: "Best value under $3k",
-        comment: "Battery easily lasts two full range sessions. Spin logic shot shape matches my actual outdoor ball flight surprisingly well."
       }
     ],
     inCart: false
   },
   {
-    id: "pro-stance-mat-gear",
-    title: "RSG Tour Stance Mat & Sensor Rig",
-    tagline: "PRECISION TURF & CABLE SYSTEM",
-    category: "STANCE MATS & GEAR",
-    price: 1199,
-    regularPrice: 1499,
-    savings: 300,
-    image: "/images/studio_included.png",
+    id: "sportscreen-enclosure",
+    title: "RSG SportScreen Premium Square Pole Enclosure",
+    tagline: "HEAVY-DUTY SQUARE POLE BAY",
+    category: "Bays",
+    price: 2400,
+    regularPrice: 2400,
+    savings: 0,
+    image: "/images/shop/sportscreen-enclosure.jpg",
+    imageFit: "cover",
+    badge: "COMMERCIAL GRADE",
+    deliveryStatus: "IN STOCK",
+    sensorBadge: "SQUARE POLE",
+    sensorSub: "SPORTSCREEN SERIES",
+    rating: 4.9,
+    reviewCount: 112,
+    description:
+      "Commercial-grade square pole simulator enclosure paired with SportScreen impact protection for ultra-quiet, wrinkle-free 4K projection.",
+    whatsIncluded: [
+      "Square Pole Structural Steel Frame",
+      "SportScreen Premium Impact Screen",
+      "Blackout Acoustic Side & Top Panels"
+    ],
+    requirements: "Flat indoor flooring.",
+    features: [
+      "Rigid square-tube framing eliminates screen sag",
+      "Acoustic dampening side walls reduce driver noise",
+      "Supports 4K ultra-short-throw projection"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "pro-bay",
+    title: "Red Stakes Golf Pro Bay",
+    tagline: "MULTI-SIZE STUDIO ENCLOSURE",
+    category: "Bays",
+    price: 2300,
+    regularPrice: 2300,
+    savings: 0,
+    image: "/images/shop/pro-bay.jpg",
+    imageFit: "cover",
+    badge: "PRO BAY",
+    deliveryStatus: "IN STOCK",
+    sensorBadge: "MULTI-SIZE",
+    sensorSub: "CUSTOM FIT BAY",
+    rating: 4.8,
+    reviewCount: 143,
+    description:
+      "Available in multiple widths and depths to fit garages, basements, and commercial bays. Built with heavy-duty aluminum framing and premium impact screen.",
+    whatsIncluded: [
+      "Modular Pro Bay Frame",
+      "Triple-Layer Impact Screen",
+      "Protective Foam Pole Pads & Side Netting"
+    ],
+    requirements: "Flat indoor flooring.",
+    features: [
+      "Available in multiple sizes to fit your room",
+      "High-contrast woven impact screen",
+      "Tool-free corner connectors for fast setup"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "premium-enclosure",
+    title: "RSG Premium Enclosure",
+    tagline: "HIGH-DENSITY IMPACT ENCLOSURE",
+    category: "Bays",
+    price: 1470,
+    regularPrice: 1470,
+    savings: 0,
+    image: "/images/shop/premium-enclosure.jpg",
+    imageFit: "cover",
+    badge: "POPULAR BAY",
+    deliveryStatus: "SHIPS IN 48 HOURS",
+    sensorBadge: "HD SCREEN",
+    sensorSub: "PREMIUM SERIES",
+    rating: 4.9,
+    reviewCount: 204,
+    description:
+      "Our most popular home simulator enclosure, combining a rigid powder-coated frame with a high-definition triple-layer impact screen.",
+    whatsIncluded: [
+      "RSG Premium Steel Frame",
+      "HD Triple-Layer Impact Screen",
+      "Light-Blocking Top & Side Shroud"
+    ],
+    requirements: "Flat indoor flooring.",
+    features: [
+      "Blocks ambient light for crisp projection contrast",
+      "Rated for full-speed driver shots up to 210 MPH",
+      "Quick bungee tensioning system"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "standard-enclosure",
+    title: "RSG Standard Enclosure",
+    tagline: "ESSENTIAL SIMULATOR BAY",
+    category: "Bays",
+    price: 1200,
+    regularPrice: 1200,
+    savings: 0,
+    image: "/images/shop/standard-enclosure.jpg",
+    imageFit: "cover",
+    badge: "VALUE PICK",
+    deliveryStatus: "IN STOCK",
+    sensorBadge: "STANDARD BAY",
+    sensorSub: "GARAGE READY",
+    rating: 4.8,
+    reviewCount: 186,
+    description:
+      "Clean, reliable simulator enclosure designed for residential garages and spare rooms—delivering great screen tension and ball containment.",
+    whatsIncluded: [
+      "RSG Standard Frame Kit",
+      "Woven Impact Projection Screen",
+      "Side & Top Enclosure Panels"
+    ],
+    requirements: "Flat indoor flooring.",
+    features: [
+      "Compact 5-foot depth fits standard garages",
+      "Smooth projection surface with minimal bounce-back",
+      "Easy two-person assembly"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "portable-enclosure",
+    title: "RSG Portable Enclosure",
+    tagline: "FOLDABLE POP-UP BAY",
+    category: "Bays",
+    price: 1200,
+    regularPrice: 1200,
+    savings: 0,
+    image: "/images/shop/portable-enclosure.jpg",
+    imageFit: "contain",
+    badge: "PORTABLE",
+    deliveryStatus: "IN STOCK",
+    sensorBadge: "QUICK SETUP",
+    sensorSub: "FOLDABLE FRAME",
+    rating: 4.7,
+    reviewCount: 92,
+    description:
+      "Set up and tear down your golf simulator bay in minutes. Ideal for renters, shared garages, and seasonal indoor practice.",
+    whatsIncluded: [
+      "Collapsible Portable Frame",
+      "Detachable Impact Screen",
+      "Carry & Storage Bag"
+    ],
+    requirements: "Flat indoor or covered patio surface.",
+    features: [
+      "Lightweight collapsible frame packs away cleanly",
+      "Full projector-ready white impact screen",
+      "Side barrier wings catch mis-hits"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "practice-enclosure",
+    title: "Golf Practice Enclosure",
+    tagline: "ENTRY PRACTICE NET & SCREEN",
+    category: "Bays",
+    price: 499,
+    regularPrice: 499,
+    savings: 0,
+    image: "/images/shop/practice-enclosure.jpg",
+    imageFit: "cover",
+    badge: "ENTRY BAY",
+    deliveryStatus: "SAME DAY DISPATCH",
+    sensorBadge: "PRACTICE BAY",
+    sensorSub: "INDOOR / OUTDOOR",
+    rating: 4.7,
+    reviewCount: 141,
+    description:
+      "Affordable, high-durability practice cage with integrated impact screen—perfect for pairing with the RSG One Launch Monitor.",
+    whatsIncluded: [
+      "Practice Cage Frame & Netting",
+      "Center Impact Target Screen"
+    ],
+    requirements: "Indoor or outdoor level ground.",
+    features: [
+      "Full side and top netting for worry-free wedge & driver swings",
+      "Works with standard or foam golf balls",
+      "Sets up in under 20 minutes"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "club-lifetime",
+    title: "RSG Club Lifetime",
+    tagline: "UNLIMITED LIFETIME MEMBERSHIP",
+    category: "Gear",
+    price: 750,
+    regularPrice: 750,
+    savings: 0,
+    image: "/images/shop/club-lifetime.png",
+    imageFit: "contain",
+    badge: "LIFETIME ACCESS",
+    deliveryStatus: "INSTANT DIGITAL ACTIVATION",
+    sensorBadge: "150+ COURSES",
+    sensorSub: "ZERO ANNUAL FEES",
+    rating: 5.0,
+    reviewCount: 310,
+    description:
+      "One-time upgrade unlocking all 150+ LiDAR 4K courses, online tournaments, wager matches, and lifetime software updates for your RSG Launch Monitor.",
+    whatsIncluded: [
+      "Lifetime RSG Club Software License",
+      "150+ LiDAR-Mapped 4K Courses",
+      "Online Arena Tournaments & Wager Play",
+      "All Future Course & Feature Updates"
+    ],
+    requirements: "RSG Pro or RSG One Launch Monitor.",
+    features: [
+      "Pay once—never pay an annual simulator subscription",
+      "Instant account activation upon checkout",
+      "Includes cloud shot history & AI swing telemetry"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "center-strike-mat",
+    title: "RSG Center Strike Mat",
+    tagline: "PRECISION TURF & STANCE MAT",
+    category: "Gear",
+    price: 799,
+    regularPrice: 799,
+    savings: 0,
+    image: "/images/shop/center-strike-mat.jpg",
+    imageFit: "contain",
     badge: "TOUR STANCE TECH",
     deliveryStatus: "IN STOCK",
     sensorBadge: "5' X 5' SURFACE",
@@ -459,42 +825,81 @@ export const PRODUCTS = [
     rating: 4.8,
     reviewCount: 318,
     description:
-      "Enhance your golf simulator bay with the RSG Tour Stance Mat & Sensor Rig. Built with 1-1/4\" high-density shock-absorbing foam and dual-pile True-Turf that accepts real wooden tees while eliminating wrist and elbow fatigue.",
+      "Built with high-density shock-absorbing foam and dual-pile True-Turf that accepts real wooden tees while eliminating wrist and elbow fatigue.",
     whatsIncluded: [
-      "5' × 5' High-Density Dual-Pile Stance Mat (1.25\" thick)",
-      "Flush-Mount Optical Sensor Cable Channel Kit",
+      "RSG Center Strike Hitting Mat (1.25\" thick)",
       "Heavy-Duty Non-Slip Rubber Underlayment",
-      "4× Adjustable Rubber Tee Holders"
+      "Adjustable Rubber Tee Holders"
     ],
     requirements: "Flat indoor concrete, wood, or garage flooring.",
     features: [
       "True-Turf dual pile realistic grass feel that accepts real wooden tees",
       "Prevents joint fatigue and elbow strain with medical shock dampening",
-      "Engineered cable channels for seamless flush simulator floor routing",
       "Heavy duty non-slip rubber base resistant to indoor humidity"
     ],
-    reviews: [
-      {
-        id: "r8",
-        author: "Jordan W.",
-        location: "Minneapolis, MN",
-        rating: 5,
-        date: "3 weeks ago",
-        verified: true,
-        title: "Saved my wrists and elbows",
-        comment: "My old cheap mat gave me golfer's elbow in two weeks. The 1.25-inch foam density on this RSG mat feels like hitting off real fairway turf."
-      },
-      {
-        id: "r9",
-        author: "Chris V.",
-        location: "Brighton, MI",
-        rating: 5,
-        date: "1 month ago",
-        verified: true,
-        title: "Clean cable routing & real tees",
-        comment: "Accepts standard wooden tees without bouncing out and hides all my bay cables cleanly underneath."
-      }
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "terrashield",
+    title: "TerraShield Enclosure",
+    tagline: "FLOOR PROJECTOR ARMOR",
+    category: "Gear",
+    price: 349.99,
+    regularPrice: 349.99,
+    savings: 0,
+    image: "/images/shop/terrashield.jpg",
+    imageFit: "contain",
+    badge: "BAY PROTECTION",
+    deliveryStatus: "IN STOCK",
+    sensorBadge: "TURF TOPPED",
+    sensorSub: "STEEL SHIELD",
+    rating: 4.9,
+    reviewCount: 87,
+    description:
+      "Heavy-duty steel floor projector enclosure topped with realistic turf to protect your short-throw projector from stray golf balls and club hits.",
+    whatsIncluded: [
+      "TerraShield Powder-Coated Steel Housing",
+      "Integrated Turf Topper",
+      "Ventilation & Cable Pass-Through Ports"
     ],
+    requirements: "Compatible with floor-mounted short-throw projectors.",
+    features: [
+      "Deflects 180+ MPH golf ball impacts safely",
+      "Side ventilation keeps projectors cool during long sessions",
+      "Blends seamlessly into simulator bay turf"
+    ],
+    reviews: [],
+    inCart: false
+  },
+  {
+    id: "usb-cable",
+    title: "High-Speed USB Cable",
+    tagline: "SHIELDED TELEMETRY CABLE",
+    category: "Gear",
+    price: 30,
+    regularPrice: 30,
+    savings: 0,
+    image: "/images/shop/usb-cable.jpg",
+    imageFit: "contain",
+    badge: "ESSENTIAL GEAR",
+    deliveryStatus: "SAME DAY DISPATCH",
+    sensorBadge: "HIGH-SPEED",
+    sensorSub: "DATA LINK",
+    rating: 4.9,
+    reviewCount: 152,
+    description:
+      "Shielded high-speed USB data cable engineered for rock-solid, zero-drop telemetry between your RSG Launch Monitor and simulator PC.",
+    whatsIncluded: [
+      "High-Speed Shielded USB Cable"
+    ],
+    requirements: "Standard USB port.",
+    features: [
+      "EMI-shielded jacket prevents signal interference in simulator bays",
+      "Reinforced strain-relief connectors",
+      "Plug-and-play compatibility with RSG hardware"
+    ],
+    reviews: [],
     inCart: false
   }
 ];

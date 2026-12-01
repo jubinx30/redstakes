@@ -28,20 +28,13 @@ export default function TopHeader({
     <>
       <header className="flex-none relative z-40 w-full bg-[#171c26] light:bg-white border-b border-white/10 light:border-slate-900/10 px-3 sm:px-5 py-2.5 sm:py-3 pt-[max(env(safe-area-inset-top),10px)] sm:pt-4 transition-colors duration-300">
         <div className="w-full max-w-[440px] mx-auto flex items-center justify-between gap-1.5 sm:gap-2">
-          {/* Brand Wordmark & Circle-R Logo */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink min-w-0">
-            <div className="relative flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-[#f61919] to-[#990000] shadow-[0_0_12px_rgba(246,25,25,0.5)] border border-white/20 shrink-0 theme-preserve-dark">
-              <span className="font-extrabold text-[11px] sm:text-xs text-white tracking-tighter">R</span>
-              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] ring-2 ring-[#171c26] light:ring-white" />
-            </div>
-            <div className="flex flex-col min-w-0">
-              <span className="text-xs sm:text-[13px] font-black tracking-tight font-display text-white leading-tight flex items-center gap-1 truncate">
-                RED STAKES <span className="text-[#f61919]">GOLF</span>
-              </span>
-              <span className="text-[7px] sm:text-[7.5px] font-mono tracking-widest text-gray-400 font-semibold uppercase leading-none truncate">
-                AEROSPACE TELEMETRY
-              </span>
-            </div>
+          {/* Brand Logo */}
+          <div className="flex items-center shrink min-w-0">
+            <img
+              src="/images/rsg_logo.png"
+              alt="Red Stakes Golf"
+              className="h-5 sm:h-6 w-auto max-w-full object-contain invert light:invert-0 transition-all duration-300"
+            />
           </div>
 
           {/* Connection Status Pill, Theme Toggle, Bag & Golfer Avatar / Sign In */}

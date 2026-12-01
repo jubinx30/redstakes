@@ -1,196 +1,150 @@
-import React, { useState } from 'react';
-import { createPortal } from 'react-dom';
-import { 
-  ShoppingBag, 
-  Calendar, 
-  Check, 
-  ShieldCheck, 
-  Star, 
-  Award, 
-  Truck, 
-  ArrowRight, 
-  X, 
-  Plus, 
-  Minus, 
-  CreditCard, 
-  PhoneCall,
-  Clock,
-  MapPin,
-  Zap
-} from 'lucide-react';
-import Badge from '../shared/Badge';
-import PhonePortal from '../shared/PhonePortal';
+import React, { useState, useMemo } from 'react';
+import { Search, Plus, Check, X } from 'lucide-react';
 import ProductDetailView from './ProductDetailView';
 import { PRODUCTS } from '../../data/mockData';
 
-export default function ProShopView({ 
-  cart, 
-  onAddToCart, 
-  onRemoveFromCart, 
-  onClearCart,
-  onNavigateToCheckout 
+const CATEGORIES = ['All', 'Studios', 'Monitors', 'Bays', 'Gear'];
+
+function formatPrice(price) {
+  return Number.isInteger(price)
+    ? `$${price.toLocaleString('en-US')}`
+    : `$${price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+export default function ProShopView({
+  cart,
+  onAddToCart,
+  onRemoveFromCart,
+  onNavigateToCheckout
 }) {
-  const [activeCategory, setActiveCategory] = useState('ALL SYSTEMS');
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [consultationModal, setConsultationModal] = useState(false);
-  const [checkoutModal, setCheckoutModal] = useState(false);
-  const [consultationSubmitted, setConsultationSubmitted] = useState(false);
-  const [orderConfirmed, setOrderConfirmed] = useState(false);
 
-  const categories = ['ALL SYSTEMS', 'LAUNCH MONITORS', 'STUDIO ENCLOSURES', 'STANCE MATS & GEAR'];
-
-  const filteredProducts = activeCategory === 'ALL SYSTEMS'
-    ? PRODUCTS
-    : PRODUCTS.filter(p => p.category === activeCategory);
-
-  const totalCartPrice = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
-  const totalCartCount = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+  const filteredProducts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return PRODUCTS.filter((product) => {
+      const matchesCategory = activeCategory === 'All' || product.category === activeCategory;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      return (
+        product.title.toLowerCase().includes(q) ||
+        product.category.toLowerCase().includes(q) ||
+        (product.tagline && product.tagline.toLowerCase().includes(q)) ||
+        (product.description && product.description.toLowerCase().includes(q))
+      );
+    });
+  }, [activeCategory, searchQuery]);
 
   if (selectedProduct) {
     return (
       <ProductDetailView
         product={selectedProduct}
-        isInCart={cart.some(item => item.id === selectedProduct.id)}
+        isInCart={cart.some((item) => item.id === selectedProduct.id)}
         onBack={() => setSelectedProduct(null)}
         onAddToCart={onAddToCart}
         onRemoveFromCart={onRemoveFromCart}
         onBuyNow={(prod) => {
           if (onNavigateToCheckout) onNavigateToCheckout(prod);
-          else setCheckoutModal(true);
+          else onAddToCart(prod);
         }}
       />
     );
   }
 
   return (
-    <div className="flex flex-col gap-3.5 px-4 pt-3 pb-20 text-left animate-fade-in relative">
-      {/* 1. Header & Telemetry Badges */}
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-3.5 bg-[#f61919] rounded-full" />
-            <span className="text-[10px] font-mono font-bold tracking-widest text-gray-400 uppercase">
-              AEROSPACE HARDWARE SUITE
-            </span>
-          </div>
-          
-        </div>
-
-        <h1 className="text-2xl font-black font-display tracking-tight text-white">
-          Studio Hardware & Pro Shop
+    <div className="flex flex-col gap-3 px-4 pt-3 pb-20 text-left animate-fade-in">
+      {/* Header */}
+      <div className="flex flex-col gap-0.5">
+        <h1 className="text-[22px] font-black font-display tracking-tight text-white light:text-slate-900 leading-tight">
+          Pro shop
         </h1>
+        <p className="text-xs text-gray-400 light:text-slate-500 font-sans">
+          {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'} · 365-day money-back guarantee
+        </p>
       </div>
 
-      {/* 2. Category Filter Tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-        {categories.map((cat) => {
-          const isActive = activeCategory === cat;
+      {/* Search Bar */}
+      <div className="relative flex items-center rounded-xl bg-[#202736] light:bg-white border border-white/10 light:border-slate-200 px-3 py-2 focus-within:border-white/30 light:focus-within:border-slate-400 transition-colors">
+        <Search className="w-4 h-4 text-gray-400 light:text-slate-400 shrink-0 mr-2" />
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search simulators, enclosures, mats..."
+          aria-label="Search pro shop products"
+          className="w-full bg-transparent text-[13px] text-white light:text-slate-900 placeholder:text-gray-400 light:placeholder:text-slate-400 focus:outline-none"
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => setSearchQuery('')}
+            aria-label="Clear search"
+            className="ml-1.5 p-0.5 rounded-full text-gray-400 hover:text-white light:hover:text-slate-700 cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        )}
+      </div>
+
+      {/* Segmented Category Tabs */}
+      <div className="grid grid-cols-5 p-1 rounded-xl bg-[#202736] light:bg-slate-100 border border-white/5 light:border-slate-200/80">
+        {CATEGORIES.map((category) => {
+          const isActive = activeCategory === category;
           return (
             <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-display font-bold uppercase tracking-wider transition-all duration-150 cursor-pointer ${
+              key={category}
+              type="button"
+              onClick={() => setActiveCategory(category)}
+              className={`py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-150 cursor-pointer text-center ${
                 isActive
-                  ? 'bg-[#f61919] text-white shadow-[0_0_12px_rgba(246,25,25,0.4)]'
-                  : 'bg-[#202736] text-gray-400 hover:text-white hover:bg-[#273041] border border-white/5'
+                  ? 'bg-[#2b3548] light:bg-white text-white light:text-slate-900 shadow-sm'
+                  : 'text-gray-400 light:text-slate-500 hover:text-white light:hover:text-slate-800'
               }`}
             >
-              {cat}
+              {category}
             </button>
           );
         })}
       </div>
 
-      {/* 3. Product Cards List (Compact 75% scale) */}
-      <div className="space-y-3">
-        {filteredProducts.map((product) => {
-          const isItemInCart = cart.some(item => item.id === product.id);
+      {/* 2-Column Product Grid */}
+      {filteredProducts.length > 0 ? (
+        <div className="grid grid-cols-2 gap-2.5">
+          {filteredProducts.map((product) => {
+            const isItemInCart = cart.some((item) => item.id === product.id);
 
-          return (
-            <div
-              key={product.id}
-              onClick={() => setSelectedProduct(product)}
-              className="rounded-2xl border border-white/10 hover:border-white/25 bg-[#1f2634] overflow-hidden shadow-xl flex flex-col group transition-all cursor-pointer"
-            >
-              {/* Product Image Stage */}
-              <div className="relative w-full aspect-[16/9] bg-[#181e29] light:border-b light:border-slate-900/10 overflow-hidden">
-                <img
-                  src={product.image}
-                  alt={product.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1f2634] via-transparent to-black/30 light:from-black/25 light:via-transparent light:to-black/15" />
-
-                {/* Overhead Badges */}
-                <div className="absolute top-2.5 left-2.5 flex flex-col gap-1">
-                  <Badge variant="redSolid" size="xs">
-                    {product.badge}
-                  </Badge>
-                  <Badge variant="glass" size="xs" dot dotPulse className="text-emerald-400 border-white/10 theme-preserve-dark">
-                    {product.deliveryStatus}
-                  </Badge>
+            return (
+              <div
+                key={product.id}
+                onClick={() => setSelectedProduct(product)}
+                className="rounded-xl border border-white/10 light:border-slate-200/90 bg-[#1f2634] light:bg-white overflow-hidden flex flex-col justify-between shadow-sm hover:border-white/25 light:hover:border-slate-300 transition-all cursor-pointer group"
+              >
+                {/* Product Image */}
+                <div className="aspect-square w-full bg-white overflow-hidden">
+                  <img
+                    src={product.image}
+                    alt={product.title}
+                    loading="lazy"
+                    className={`w-full h-full ${
+                      product.imageFit === 'contain' ? 'object-contain p-1.5' : 'object-cover'
+                    } group-hover:scale-105 transition-transform duration-300`}
+                  />
                 </div>
 
-                <div className="absolute bottom-2.5 right-2.5 bg-[#171c26]/90 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10 text-right font-mono theme-preserve-dark">
-                  <span className="block text-[7.5px] text-gray-400 uppercase">{product.sensorSub}</span>
-                  <span className="text-[11px] font-bold text-white">{product.sensorBadge}</span>
-                </div>
-              </div>
-
-              {/* Product Info & Pricing */}
-              <div className="p-3 flex flex-col gap-2">
-                <div>
-                  <h2 className="text-base font-black font-display text-white tracking-tight leading-snug">
+                {/* Title & Bottom Action Bar */}
+                <div className="p-2.5 flex flex-col flex-1 justify-between gap-2.5">
+                  <h2 className="text-[12px] font-semibold text-white light:text-slate-900 leading-snug line-clamp-2">
                     {product.title}
                   </h2>
-                  <span className="text-[9.5px] font-mono text-gray-400 uppercase tracking-wider">
-                    {product.tagline}
-                  </span>
-                </div>
 
-                {/* Price Display */}
-                <div className="flex items-baseline gap-2 py-1 border-y border-white/5 font-mono">
-                  <span className="text-xl font-bold text-white tracking-tight">
-                    ${product.price.toLocaleString()}
-                  </span>
-                  <span className="text-[11px] text-gray-500 line-through">
-                    ${product.regularPrice.toLocaleString()}
-                  </span>
-                  <span className="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-full border border-emerald-500/20">
-                    SAVE ${product.savings.toLocaleString()} (BF20)
-                  </span>
-                </div>
+                  <div className="pt-2 border-t border-white/10 light:border-slate-100 flex items-center justify-between gap-1.5">
+                    <span className="text-[13px] font-bold text-white light:text-slate-900 tabular-nums tracking-tight">
+                      {formatPrice(product.price)}
+                    </span>
 
-                {/* Specs & Features List */}
-                <div className="space-y-1">
-                  {product.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-1.5 text-[11px] text-gray-300 font-sans leading-snug">
-                      <Check className="w-3 h-3 text-[#10b981] shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* CTAs: Buy Now & Add to Bag */}
-                <div className="space-y-1.5 pt-1">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (onNavigateToCheckout) {
-                        onNavigateToCheckout(product);
-                      } else {
-                        onAddToCart(product);
-                      }
-                    }}
-                    className="w-full py-2.5 px-3 rounded-xl font-display font-extrabold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-lg active:scale-[0.98] bg-gradient-to-r from-[#f61919] via-[#e61414] to-[#cc0000] hover:from-[#ff3b30] hover:to-[#f61919] text-white shadow-[0_0_20px_rgba(246,25,25,0.4)]"
-                  >
-                    <Zap className="w-3.5 h-3.5 fill-current" />
-                    <span>BUY NOW • ${product.price.toLocaleString()}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-
-                  <div className="grid grid-cols-2 gap-1.5">
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         if (isItemInCart) {
@@ -199,357 +153,49 @@ export default function ProShopView({
                           onAddToCart(product);
                         }
                       }}
-                      className={`py-1.5 px-2.5 rounded-xl font-mono text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all cursor-pointer border ${
+                      className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer active:scale-95 shrink-0 ${
                         isItemInCart
-                          ? 'bg-[#10b981]/20 border-[#10b981]/50 text-emerald-400'
-                          : 'bg-[#252d3d] hover:bg-[#303747] border-white/10 text-gray-300'
+                          ? 'bg-[#b91c1c] text-white hover:bg-[#991b1b]'
+                          : 'bg-white text-slate-900 hover:bg-gray-100 light:bg-[#1a1f29] light:text-white light:hover:bg-slate-800'
                       }`}
                     >
-                      <ShoppingBag className="w-3 h-3" />
-                      <span>{isItemInCart ? 'IN BAG • REMOVE' : 'ADD TO BAG'}</span>
-                    </button>
-
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setConsultationModal(true);
-                      }}
-                      className="py-1.5 px-2.5 rounded-xl bg-[#252d3d] hover:bg-[#303747] border border-white/10 text-gray-300 font-mono text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all cursor-pointer"
-                    >
-                      <Calendar className="w-3 h-3 text-amber-400" />
-                      <span>CONSULTATION</span>
+                      {isItemInCart ? (
+                        <>
+                          <Check className="w-3 h-3" />
+                          <span>Added</span>
+                        </>
+                      ) : (
+                        <>
+                          <Plus className="w-3 h-3" />
+                          <span>Add</span>
+                        </>
+                      )}
                     </button>
                   </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* 5. RSG Performance Promise Badges */}
-      <div className="p-4 rounded-2xl bg-[#1f2634] border border-white/10 shadow-xl flex flex-col gap-3">
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-400" />
-          <h3 className="text-xs font-bold uppercase tracking-wider text-white font-display">
-            The Red Stakes Performance Promise
-          </h3>
+            );
+          })}
         </div>
-
-        <div className="grid grid-cols-2 gap-2.5 font-mono text-xs">
-          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col gap-1">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold">Engineering Origin</span>
-            <span className="font-bold text-white flex items-center gap-1">
-              🇺🇸 Made in America
-            </span>
-            <span className="text-[9px] text-gray-500">Brighton, Michigan</span>
-          </div>
-
-          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col gap-1">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold">Satisfaction</span>
-            <span className="font-bold text-emerald-400">365-Day Guarantee</span>
-            <span className="text-[9px] text-gray-500">100% Full Refund</span>
-          </div>
-
-          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col gap-1">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold">Customer Trust</span>
-            <span className="font-bold text-amber-300 flex items-center gap-1">
-              <Star className="w-3 h-3 fill-amber-300" /> 4.8 / 5.0 Rating
-            </span>
-            <span className="text-[9px] text-gray-500">18,000+ Reviews</span>
-          </div>
-
-          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col gap-1">
-            <span className="text-[10px] text-gray-400 uppercase font-semibold">Honored Discount</span>
-            <span className="font-bold text-[#ff3b30]">15% Military & First</span>
-            <span className="text-[9px] text-gray-500">Responders Verified</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Floating Bottom Checkout Card - 5px above BottomNav */}
-      {totalCartCount > 0 && typeof document !== 'undefined' && document.getElementById('main-viewport-root') && createPortal(
-        <div className="absolute bottom-[5px] left-4 right-4 z-30 p-2.5 rounded-2xl bg-[#202736]/95 light:bg-white/95 backdrop-blur-xl border border-white/15 light:border-slate-900/12 flex items-center justify-between shadow-[0_8px_28px_rgba(0,0,0,0.5)] light:shadow-[0_8px_24px_rgba(15,23,42,0.12)]">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#f61919] flex items-center justify-center font-mono font-bold text-xs text-white shadow-[0_0_12px_rgba(246,25,25,0.4)]">
-              {totalCartCount}
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xs font-bold text-white font-mono">
-                {totalCartCount} {totalCartCount === 1 ? 'Item' : 'Items'} in Bag • ${totalCartPrice.toLocaleString()}
-              </span>
-              <span className="text-[10px] text-emerald-400 font-mono">
-                Free White-Glove Freight Included
-              </span>
-            </div>
-          </div>
+      ) : (
+        <div className="py-12 px-4 rounded-xl border border-white/10 light:border-slate-200 bg-[#1f2634] light:bg-white text-center flex flex-col items-center gap-2">
+          <p className="text-sm font-semibold text-white light:text-slate-900">
+            No products match your search
+          </p>
+          <p className="text-xs text-gray-400 light:text-slate-500">
+            Try clearing your search or switching categories.
+          </p>
           <button
+            type="button"
             onClick={() => {
-              if (onNavigateToCheckout) onNavigateToCheckout();
-              else setCheckoutModal(true);
+              setActiveCategory('All');
+              setSearchQuery('');
             }}
-            className="py-2 px-3 rounded-xl bg-[#f61919] hover:bg-[#ff3b30] text-white font-display font-extrabold text-[11px] uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_12px_rgba(246,25,25,0.4)] active:scale-95 transition-all cursor-pointer"
+            className="mt-1 px-3 py-1.5 rounded-lg bg-[#f61919] text-white text-xs font-semibold cursor-pointer"
           >
-            <span>CHECKOUT</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>,
-        document.getElementById('main-viewport-root')
-      )}
-
-      {/* 6. Order Summary & Checkout Section (Naturally integrated into page flow) */}
-      {totalCartCount > 0 && (
-        <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <ShoppingBag className="w-4 h-4 text-[#ff3b30]" />
-              <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
-                CART ORDER SUMMARY
-              </span>
-            </div>
-            <Badge variant="emerald" size="xs">
-              {totalCartCount} {totalCartCount === 1 ? 'ITEM' : 'ITEMS'} IN BAG
-            </Badge>
-          </div>
-
-          <div className="divide-y divide-white/5 font-mono text-xs">
-            {cart.map((item) => (
-              <div key={item.id} className="py-2.5 flex items-center justify-between">
-                <div className="flex flex-col">
-                  <span className="text-white font-bold truncate max-w-[210px]">{item.title}</span>
-                  <span className="text-[10px] text-gray-400">${item.price.toLocaleString()} each</span>
-                </div>
-                <button
-                  onClick={() => onRemoveFromCart(item.id)}
-                  className="text-[10px] text-red-400 hover:text-red-300 underline underline-offset-2 ml-2"
-                >
-                  Remove
-                </button>
-              </div>
-            ))}
-          </div>
-
-          <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 space-y-1.5 font-mono text-xs">
-            <div className="flex justify-between text-gray-400">
-              <span>Subtotal:</span>
-              <span className="text-white">${totalCartPrice.toLocaleString()}</span>
-            </div>
-            <div className="flex justify-between text-emerald-400">
-              <span>Black Friday Special (BF20):</span>
-              <span>20% OFF INCLUDED</span>
-            </div>
-            <div className="flex justify-between text-gray-400">
-              <span>White-Glove Delivery:</span>
-              <span className="text-emerald-400 font-bold">FREE ($850 Value)</span>
-            </div>
-            <div className="pt-2 border-t border-white/10 flex justify-between font-bold text-white text-sm">
-              <span>Total Due:</span>
-              <span className="text-emerald-400 font-mono">${totalCartPrice.toLocaleString()}</span>
-            </div>
-          </div>
-
-          <button
-            onClick={() => {
-              if (onNavigateToCheckout) onNavigateToCheckout();
-              else setCheckoutModal(true);
-            }}
-            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#f61919] to-[#d61313] hover:from-[#ff3b30] hover:to-[#f61919] text-white font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(246,25,25,0.45)] active:scale-[0.98] transition-all cursor-pointer"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span>PROCEED TO CHECKOUT • ${totalCartPrice.toLocaleString()}</span>
-            <ArrowRight className="w-4 h-4" />
+            Reset filters
           </button>
         </div>
-      )}
-
-      {/* --- PRO SHOP MODALS --- */}
-
-      {/* Schedule Consultation Modal */}
-      {consultationModal && (
-        <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in">
-            <div className="w-full max-w-[390px] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left">
-            <button
-              onClick={() => {
-                setConsultationModal(false);
-                setConsultationSubmitted(false);
-              }}
-              className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {!consultationSubmitted ? (
-              <div className="space-y-3 font-sans">
-                <div className="flex items-center gap-2">
-                  <Calendar className="w-5 h-5 text-amber-400" />
-                  <h3 className="font-display font-bold text-lg text-white">Book 30-Min Engineering Consult</h3>
-                </div>
-                <p className="text-xs text-gray-400">
-                  Speak directly with an RSG simulator architect in Brighton, MI about ceiling dimensions, room layout, and optical throw distance.
-                </p>
-
-                <div className="space-y-2.5 font-mono text-xs pt-1">
-                  <div>
-                    <label className="text-[10px] text-gray-400 block mb-1">Your Full Name</label>
-                    <input 
-                      type="text" 
-                      defaultValue="Alex Reed"
-                      className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[10px] text-gray-400 block mb-1">Target Ceiling Height (Ft)</label>
-                    <select className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none">
-                      <option>9'0" to 9'6" (Standard Pro Enclosure)</option>
-                      <option selected>9'7" to 10'6" (Optimal Dual-Vision Range)</option>
-                      <option>10'7"+ (Commercial / Club Specification)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="text-[10px] text-gray-400 block mb-1">Preferred Consultation Time</label>
-                    <select className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none">
-                      <option>Tomorrow • 10:00 AM EST (Zoom & Phone)</option>
-                      <option>Tomorrow • 02:30 PM EST (Zoom & Phone)</option>
-                      <option>Friday • 11:00 AM EST (Zoom & Phone)</option>
-                    </select>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setConsultationSubmitted(true)}
-                  className="w-full py-3 bg-[#f61919] hover:bg-[#ff3b30] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-[0_0_16px_rgba(246,25,25,0.4)] mt-2"
-                >
-                  Confirm Appointment
-                </button>
-              </div>
-            ) : (
-              <div className="py-6 text-center space-y-3 animate-fade-in font-sans">
-                <div className="w-12 h-12 rounded-full bg-[#10b981]/20 border border-[#10b981] flex items-center justify-center mx-auto text-[#10b981]">
-                  <Check className="w-6 h-6 stroke-[3]" />
-                </div>
-                <h3 className="font-display font-bold text-lg text-white">Consultation Confirmed!</h3>
-                <p className="text-xs text-gray-300">
-                  Senior Architect Dave Miller has been assigned to your studio blueprint. Calendar invitation sent to your email.
-                </p>
-                <button
-                  onClick={() => {
-                    setConsultationModal(false);
-                    setConsultationSubmitted(false);
-                  }}
-                  className="px-6 py-2 bg-[#283142] text-white text-xs font-bold uppercase rounded-xl"
-                >
-                  Done
-                </button>
-              </div>
-            )}
-            </div>
-          </div>
-        </PhonePortal>
-      )}
-
-      {/* Checkout Drawer / Modal */}
-      {checkoutModal && (
-        <PhonePortal>
-          <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/85 light:bg-slate-900/40 backdrop-blur-md sm:rounded-[45px] animate-fade-in">
-            <div className="w-full max-w-[400px] max-h-[90vh] bg-[#1f2634] border border-white/15 rounded-2xl p-5 shadow-2xl relative text-left flex flex-col">
-            <button
-              onClick={() => {
-                setCheckoutModal(false);
-                setOrderConfirmed(false);
-              }}
-              className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-white/10"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {!orderConfirmed ? (
-              <>
-                <div className="pb-3 border-b border-white/10 mb-3">
-                  <h3 className="font-display font-bold text-lg text-white">Order Checkout</h3>
-                  <span className="text-[10px] font-mono text-emerald-400">ENCRYPTED 256-BIT PRO SHOP ESCROW</span>
-                </div>
-
-                <div className="overflow-y-auto space-y-3 mb-4 pr-1 font-mono text-xs">
-                  {/* Cart Items */}
-                  <div className="space-y-2">
-                    {cart.map((item) => (
-                      <div key={item.id} className="p-2.5 rounded-xl bg-[#252d3d] flex items-center justify-between border border-white/5">
-                        <div className="flex flex-col">
-                          <span className="font-bold text-white truncate max-w-[200px]">{item.title}</span>
-                          <span className="text-[10px] text-gray-400">${item.price.toLocaleString()}</span>
-                        </div>
-                        <button
-                          onClick={() => onRemoveFromCart(item.id)}
-                          className="text-[10px] text-red-400 hover:underline"
-                        >
-                          Remove
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Promo & Shipping Breakdown */}
-                  <div className="p-3 rounded-xl bg-[#283142] space-y-1.5 border border-white/5">
-                    <div className="flex justify-between text-gray-400">
-                      <span>Subtotal:</span>
-                      <span className="text-white">${totalCartPrice.toLocaleString()}</span>
-                    </div>
-                    <div className="flex justify-between text-emerald-400">
-                      <span>Black Friday Promo (BF20):</span>
-                      <span>APPLIED (-20%)</span>
-                    </div>
-                    <div className="flex justify-between text-gray-400">
-                      <span>White-Glove Freight:</span>
-                      <span className="text-emerald-400 font-bold">FREE ($850 Value)</span>
-                    </div>
-                    <div className="pt-2 border-t border-white/10 flex justify-between text-sm font-bold text-white">
-                      <span>Total Due:</span>
-                      <span className="text-emerald-400">${totalCartPrice.toLocaleString()}</span>
-                    </div>
-                  </div>
-
-                  <div className="p-2.5 rounded-xl bg-[#252d3d] border border-white/5 flex items-center gap-2">
-                    <Truck className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span className="text-[10px] text-gray-300 font-sans">
-                      Includes 365-day trial guarantee and lifetime free software updates.
-                    </span>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => {
-                    setOrderConfirmed(true);
-                    onClearCart();
-                  }}
-                  className="w-full py-3.5 bg-[#f61919] hover:bg-[#ff3b30] text-white font-display font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(246,25,25,0.5)] cursor-pointer"
-                >
-                  Place Order • ${totalCartPrice.toLocaleString()}
-                </button>
-              </>
-            ) : (
-              <div className="py-6 text-center space-y-3 animate-fade-in font-sans">
-                <div className="w-12 h-12 rounded-full bg-[#10b981]/20 border border-[#10b981] flex items-center justify-center mx-auto text-[#10b981]">
-                  <Check className="w-6 h-6 stroke-[3]" />
-                </div>
-                <h3 className="font-display font-bold text-xl text-white">Order Confirmed!</h3>
-                <p className="text-xs text-gray-300">
-                  Order #RSG-88492 placed. Brighton engineering team is preparing your hardware shipment. White-glove logistics will reach out to coordinate delivery.
-                </p>
-                <button
-                  onClick={() => {
-                    setCheckoutModal(false);
-                    setOrderConfirmed(false);
-                  }}
-                  className="px-6 py-2 bg-[#283142] text-white text-xs font-bold uppercase rounded-xl"
-                >
-                  Back to Pro Shop
-                </button>
-              </div>
-            )}
-            </div>
-          </div>
-        </PhonePortal>
       )}
     </div>
   );
