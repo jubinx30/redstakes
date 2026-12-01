@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Crosshair, Activity, Trophy, ShoppingBag } from 'lucide-react';
 
 export default function BottomNav({ activeTab, onSelectTab, cartCount = 1 }) {
@@ -42,13 +42,13 @@ export default function BottomNav({ activeTab, onSelectTab, cartCount = 1 }) {
               key={tab.id}
               onClick={() => onSelectTab(tab.id)}
               className={`relative flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all duration-200 cursor-pointer group flex-1 max-w-[84px] ${isActive
-                ? 'text-[#ff3b30] light:text-[#e11d1d]'
+                ? 'text-[#ef4444] light:text-[#dc2626]'
                 : 'text-gray-400 light:text-slate-500 hover:text-gray-200 light:hover:text-slate-800'
                 }`}
             >
               {/* Active Top Glow Pill */}
               {isActive && (
-                <span className="absolute -top-2 w-8 h-1 rounded-full bg-[#f61919] shadow-[0_0_12px_#f61919]" />
+                <span className="absolute -top-2 w-8 h-1 rounded-full bg-[#dc2626] shadow-sm" />
               )}
 
               {/* Icon Container with Badge */}
@@ -56,7 +56,7 @@ export default function BottomNav({ activeTab, onSelectTab, cartCount = 1 }) {
                 <Icon className={`w-5 h-5 transition-transform duration-200 ${isActive ? 'scale-110 stroke-[2.4]' : 'group-hover:scale-105 stroke-[1.8]'}`} />
 
                 {tab.badge && (
-                  <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#f61919] text-white text-[9px] font-mono font-bold flex items-center justify-center shadow-[0_0_8px_rgba(246,25,25,0.7)] ring-1 ring-[#171c26] light:ring-white">
+                  <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#dc2626] text-white text-[9px] font-mono font-bold flex items-center justify-center shadow-sm ring-1 ring-[#171c26] light:ring-white">
                     {tab.badge}
                   </span>
                 )}

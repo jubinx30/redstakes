@@ -173,9 +173,9 @@ export default function CheckoutView({
             onClick={() => {
               if (onAddToCart) onAddToCart(PRODUCTS[0]);
             }}
-            className="w-full py-3 px-4 bg-[#f61919] hover:bg-[#ff3b30] text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl shadow-[0_0_16px_rgba(246,25,25,0.4)] active:scale-95 transition-all cursor-pointer"
+            className="w-full py-3 px-4 bg-[#dc2626] hover:bg-[#ef4444] text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl shadow-sm active:scale-95 transition-all cursor-pointer"
           >
-            Add Flagship RSG Pro Studio ($13,200)
+            Add Flagship RSG Pro Studio (${PRODUCTS[0].price.toLocaleString()})
           </button>
           <button
             onClick={onBackToShop}
@@ -210,7 +210,7 @@ export default function CheckoutView({
       <div className="grid grid-cols-3 gap-2">
         <div className={`py-1.5 px-2 rounded-lg text-center font-mono text-[10px] font-bold border transition-all ${
           step === 'review'
-            ? 'bg-[#f61919]/20 border-[#f61919] text-white shadow-[0_0_10px_rgba(246,25,25,0.3)]'
+            ? 'bg-[#dc2626]/20 border-[#dc2626] text-white shadow-sm'
             : step === 'gateway' || step === 'confirmed'
             ? 'bg-[#10b981]/15 border-[#10b981]/40 text-emerald-400'
             : 'bg-[#202736] border-white/5 text-gray-500'
@@ -219,7 +219,7 @@ export default function CheckoutView({
         </div>
         <div className={`py-1.5 px-2 rounded-lg text-center font-mono text-[10px] font-bold border transition-all ${
           step === 'gateway'
-            ? 'bg-[#f61919]/20 border-[#f61919] text-white shadow-[0_0_10px_rgba(246,25,25,0.3)]'
+            ? 'bg-[#dc2626]/20 border-[#dc2626] text-white shadow-sm'
             : step === 'confirmed'
             ? 'bg-[#10b981]/15 border-[#10b981]/40 text-emerald-400'
             : 'bg-[#202736] border-white/5 text-gray-500'
@@ -243,7 +243,7 @@ export default function CheckoutView({
           {/* Header Title */}
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-1.5 h-3.5 bg-[#f61919] rounded-full" />
+              <span className="w-1.5 h-3.5 bg-[#dc2626] rounded-full" />
               <span className="text-[10px] font-mono font-bold tracking-widest text-gray-400 uppercase">
                 HARDWARE ORDER REVIEW
               </span>
@@ -257,7 +257,7 @@ export default function CheckoutView({
           <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl">
             <div className="flex items-center justify-between pb-2 border-b border-white/5">
               <div className="flex items-center gap-2">
-                <ShoppingBag className="w-4 h-4 text-[#f61919]" />
+                <ShoppingBag className="w-4 h-4 text-[#dc2626]" />
                 <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
                   SELECTED HARDWARE ({cart.reduce((s, i) => s + (i.quantity || 1), 0)})
                 </span>
@@ -271,7 +271,7 @@ export default function CheckoutView({
               {cart.map((item) => {
                 const qty = item.quantity || 1;
                 const matchedProduct = PRODUCTS.find(p => p.id === item.id);
-                const itemImage = matchedProduct?.image || '/images/pro_studio_club.png';
+                const itemImage = matchedProduct?.image || PRODUCTS[0].image;
                 const sensorBadge = matchedProduct?.sensorBadge || 'AEROSPACE SENSOR';
                 const deliveryTime = matchedProduct?.deliveryStatus || 'SHIPS IN 48 HOURS';
 
@@ -371,7 +371,7 @@ export default function CheckoutView({
                   type="text"
                   value={customerInfo.fullName}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, fullName: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626]"
                 />
               </div>
 
@@ -381,7 +381,7 @@ export default function CheckoutView({
                   type="email"
                   value={customerInfo.email}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, email: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626]"
                 />
               </div>
 
@@ -391,7 +391,7 @@ export default function CheckoutView({
                   type="tel"
                   value={customerInfo.phone}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, phone: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626]"
                 />
               </div>
 
@@ -401,7 +401,7 @@ export default function CheckoutView({
                   type="text"
                   value={customerInfo.address}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, address: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626]"
                 />
               </div>
 
@@ -411,7 +411,7 @@ export default function CheckoutView({
                   type="text"
                   value={customerInfo.suite}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, suite: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626]"
                 />
               </div>
 
@@ -421,7 +421,7 @@ export default function CheckoutView({
                   type="text"
                   value={customerInfo.city}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, city: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626]"
                 />
               </div>
 
@@ -431,7 +431,7 @@ export default function CheckoutView({
                   type="text"
                   value={customerInfo.state}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, state: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626]"
                 />
               </div>
 
@@ -441,7 +441,7 @@ export default function CheckoutView({
                   type="text"
                   value={customerInfo.zip}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, zip: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626]"
                 />
               </div>
 
@@ -521,7 +521,7 @@ export default function CheckoutView({
           <div className="p-3 rounded-xl bg-[#1f2634] border border-white/10 flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono text-gray-300 font-semibold flex items-center gap-1.5">
-                <Tag className="w-3.5 h-3.5 text-[#f61919]" />
+                <Tag className="w-3.5 h-3.5 text-[#dc2626]" />
                 PROMO CODE / FOUNDER VOUCHER
               </span>
               {appliedPromo.active && (
@@ -537,7 +537,7 @@ export default function CheckoutView({
                 placeholder="Enter BF20 or Voucher"
                 value={promoCode}
                 onChange={(e) => setPromoCode(e.target.value)}
-                className="flex-1 px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs font-mono uppercase text-white outline-none focus:border-[#f61919]"
+                className="flex-1 px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs font-mono uppercase text-white outline-none focus:border-[#dc2626]"
               />
               {appliedPromo.active ? (
                 <button
@@ -549,7 +549,7 @@ export default function CheckoutView({
               ) : (
                 <button
                   onClick={handleApplyPromo}
-                  className="px-4 py-2 bg-[#f61919] hover:bg-[#ff3b30] text-white text-xs font-mono font-bold uppercase rounded-xl transition-all cursor-pointer shadow-md"
+                  className="px-4 py-2 bg-[#dc2626] hover:bg-[#ef4444] text-white text-xs font-mono font-bold uppercase rounded-xl transition-all cursor-pointer shadow-md"
                 >
                   Apply
                 </button>
@@ -597,7 +597,7 @@ export default function CheckoutView({
 
             <button
               onClick={() => setStep('gateway')}
-              className="w-full py-4 px-4 rounded-xl bg-gradient-to-r from-[#f61919] via-[#e61414] to-[#c70000] hover:from-[#ff3b30] hover:to-[#f61919] text-white font-display font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(246,25,25,0.5)] active:scale-[0.98] transition-all cursor-pointer mt-1"
+              className="w-full py-4 px-4 rounded-xl bg-gradient-to-r from-[#dc2626] via-[#dc2626] to-[#b91c1c] hover:from-[#ef4444] hover:to-[#dc2626] text-white font-display font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all cursor-pointer mt-1"
             >
               <span>CONTINUE TO PAYMENT GATEWAY</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -625,7 +625,7 @@ export default function CheckoutView({
               </span>
               <button
                 onClick={() => setStep('review')}
-                className="text-[10px] font-mono text-[#ff3b30] hover:underline cursor-pointer"
+                className="text-[10px] font-mono text-[#ef4444] hover:underline cursor-pointer"
               >
                 Edit Order Details
               </button>
@@ -638,7 +638,7 @@ export default function CheckoutView({
               onClick={() => setPaymentMethod('card')}
               className={`py-2 px-1 rounded-lg text-center font-mono text-[10px] font-bold flex flex-col items-center gap-1 transition-all cursor-pointer ${
                 paymentMethod === 'card'
-                  ? 'bg-[#f61919] text-white shadow-md'
+                  ? 'bg-[#dc2626] text-white shadow-md'
                   : 'text-gray-400 hover:text-white'
               }`}
             >
@@ -689,11 +689,11 @@ export default function CheckoutView({
               {/* Interactive Virtual Card Hologram */}
               <div className="relative w-full aspect-[1.8/1] rounded-2xl p-4 overflow-hidden shadow-2xl border border-white/20 bg-gradient-to-br from-[#2a3345] via-[#1c2330] to-[#141923] flex flex-col justify-between theme-preserve-dark">
                 {/* Background circuit lines glow */}
-                <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#f61919_1px,transparent_1px)] [background-size:16px_16px]" />
+                <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#dc2626_1px,transparent_1px)] [background-size:16px_16px]" />
                 
                 <div className="flex justify-between items-center relative z-10">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#f61919]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#dc2626]" />
                     <span className="font-display font-extrabold text-xs tracking-wider text-white">RED STAKES FOUNDER CARD</span>
                   </div>
                   <span className="font-mono text-xs font-black tracking-widest text-amber-400 uppercase">
@@ -738,7 +738,7 @@ export default function CheckoutView({
                       value={cardDetails.cardNumber}
                       onChange={handleCardNumberChange}
                       placeholder="4242 4242 4242 4242"
-                      className="w-full px-3 py-2.5 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919] font-mono tracking-wider"
+                      className="w-full px-3 py-2.5 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626] font-mono tracking-wider"
                     />
                     <CreditCard className="w-4 h-4 text-gray-500 absolute right-3 top-3" />
                   </div>
@@ -752,7 +752,7 @@ export default function CheckoutView({
                       value={cardDetails.expDate}
                       onChange={(e) => setCardDetails({ ...cardDetails, expDate: e.target.value })}
                       placeholder="MM/YY"
-                      className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                      className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626]"
                     />
                   </div>
                   <div>
@@ -763,7 +763,7 @@ export default function CheckoutView({
                       onChange={(e) => setCardDetails({ ...cardDetails, cvv: e.target.value })}
                       maxLength={4}
                       placeholder="•••"
-                      className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                      className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626]"
                     />
                   </div>
                 </div>
@@ -775,7 +775,7 @@ export default function CheckoutView({
                     value={cardDetails.cardHolder}
                     onChange={(e) => setCardDetails({ ...cardDetails, cardHolder: e.target.value.toUpperCase() })}
                     placeholder="ALEX REED"
-                    className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                    className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626]"
                   />
                 </div>
 
@@ -784,7 +784,7 @@ export default function CheckoutView({
                     type="checkbox"
                     checked={cardDetails.saveCard}
                     onChange={(e) => setCardDetails({ ...cardDetails, saveCard: e.target.checked })}
-                    className="w-3.5 h-3.5 rounded accent-[#f61919]"
+                    className="w-3.5 h-3.5 rounded accent-[#dc2626]"
                   />
                   <span>Save encrypted token for RSG Tour Arena stakes</span>
                 </label>
@@ -957,7 +957,7 @@ export default function CheckoutView({
             ) : (
               <button
                 onClick={handleAuthorizePayment}
-                className="w-full py-4 px-4 rounded-xl bg-gradient-to-r from-[#f61919] via-[#e61414] to-[#c70000] hover:from-[#ff3b30] hover:to-[#f61919] text-white font-display font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_28px_rgba(246,25,25,0.6)] active:scale-[0.98] transition-all cursor-pointer"
+                className="w-full py-4 px-4 rounded-xl bg-gradient-to-r from-[#dc2626] via-[#dc2626] to-[#b91c1c] hover:from-[#ef4444] hover:to-[#dc2626] text-white font-display font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all cursor-pointer"
               >
                 <Lock className="w-4 h-4 stroke-[2.5]" />
                 <span>
@@ -1094,7 +1094,7 @@ export default function CheckoutView({
 
             <button
               onClick={onNavigateToPlay}
-              className="w-full py-3.5 px-4 rounded-xl bg-[#f61919] hover:bg-[#ff3b30] text-white font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-[0_0_20px_rgba(246,25,25,0.4)]"
+              className="w-full py-3.5 px-4 rounded-xl bg-[#dc2626] hover:bg-[#ef4444] text-white font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Return to Simulator Bay (Play Studio)</span>

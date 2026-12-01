@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   Play, 
   Target, 
@@ -118,8 +118,8 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
         <div className="relative p-4 flex flex-col gap-3">
           <div>
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#ff3b30] font-bold flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#f61919] animate-pulse" />
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#ef4444] font-bold flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#dc2626] animate-pulse" />
                 ACTIVE SIMULATOR BAY 04
               </span>
               {isSessionActive && (
@@ -139,7 +139,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
           {/* Main Red Launch / Resume Button */}
           <button
             onClick={handleLaunchSession}
-            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#f61919] to-[#d61313] hover:from-[#ff3b30] hover:to-[#f61919] text-white font-display font-extrabold text-sm tracking-wider uppercase flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(246,25,25,0.45)] hover:shadow-[0_0_32px_rgba(246,25,25,0.65)] active:scale-[0.98] transition-all cursor-pointer group"
+            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#dc2626] to-[#b91c1c] hover:from-[#ef4444] hover:to-[#dc2626] text-white font-display font-extrabold text-sm tracking-wider uppercase flex items-center justify-center gap-2 shadow-sm hover:shadow-md active:scale-[0.98] transition-all cursor-pointer group"
           >
             {isSessionActive ? (
               <>
@@ -179,13 +179,13 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
             <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isSessionActive ? 'bg-red-400' : 'bg-emerald-400'}`} />
-            <span className={`relative inline-flex rounded-full h-2 w-2 ${isSessionActive ? 'bg-[#f61919]' : 'bg-emerald-500'}`} />
+            <span className={`relative inline-flex rounded-full h-2 w-2 ${isSessionActive ? 'bg-[#dc2626]' : 'bg-emerald-500'}`} />
           </span>
           <div className="flex flex-col">
             <span className="text-[11px] font-mono font-bold text-gray-200 uppercase tracking-tight flex items-center gap-1.5">
               {isSessionActive ? (
                 <>
-                  <span className="text-[#f61919]">BAY 04 LIVE</span>
+                  <span className="text-[#dc2626]">BAY 04 LIVE</span>
                   <span className="text-gray-400 font-normal">({elapsedTimeFormatted})</span>
                 </>
               ) : (
@@ -201,7 +201,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
         {isSessionActive ? (
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-2.5 py-1 rounded-lg bg-[#f61919]/20 hover:bg-[#f61919]/30 border border-[#f61919]/40 text-[#ff3b30] font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-all active:scale-95"
+            className="px-2.5 py-1 rounded-lg bg-[#dc2626]/20 hover:bg-[#dc2626]/30 border border-[#dc2626]/40 text-[#ef4444] font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-all active:scale-95"
           >
             <Radio className="w-3 h-3 animate-pulse" />
             OPEN BAY
@@ -307,8 +307,8 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
             className="p-3.5 rounded-xl bg-[#1f2634] hover:bg-[#252d3e] border border-white/8 flex items-center justify-between transition-all cursor-pointer group"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#283142] border border-white/10 flex items-center justify-center text-white group-hover:border-[#f61919]/50 transition-colors">
-                <Layers className="w-5 h-5 text-gray-300 group-hover:text-[#ff3b30]" />
+              <div className="w-10 h-10 rounded-xl bg-[#283142] border border-white/10 flex items-center justify-center text-white group-hover:border-[#dc2626]/50 transition-colors">
+                <Layers className="w-5 h-5 text-gray-300 group-hover:text-[#ef4444]" />
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
@@ -355,8 +355,8 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
             className="p-3.5 rounded-xl bg-[#1f2634] hover:bg-[#252d3e] border border-white/8 flex items-center justify-between transition-all cursor-pointer group"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#283142] border border-white/10 flex items-center justify-center text-white group-hover:border-[#f61919]/50 transition-colors">
-                <Flame className="w-5 h-5 text-[#ff3b30]" />
+              <div className="w-10 h-10 rounded-xl bg-[#283142] border border-white/10 flex items-center justify-center text-white group-hover:border-[#dc2626]/50 transition-colors">
+                <Flame className="w-5 h-5 text-[#ef4444]" />
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
@@ -426,7 +426,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
             {/* Modal Top Header */}
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#f61919] animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#dc2626] animate-pulse" />
                 <div>
                   <h3 className="font-display font-black text-base text-white tracking-tight">
                     BAY 04 • RANGE HUD
@@ -445,7 +445,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
                     setIsModalOpen(false);
                     endSession();
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-[#f61919]/20 hover:bg-[#f61919]/30 border border-[#f61919]/40 text-[#ff3b30] font-mono text-[10px] font-bold uppercase tracking-wider cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[#dc2626]/20 hover:bg-[#dc2626]/30 border border-[#dc2626]/40 text-[#ef4444] font-mono text-[10px] font-bold uppercase tracking-wider cursor-pointer"
                   title="End session and view Performance Audit Report"
                 >
                   End Session
@@ -477,7 +477,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
                       }}
                       className={`shrink-0 px-2.5 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer flex flex-col items-center ${
                         isActive
-                          ? 'bg-[#f61919] text-white shadow-[0_0_12px_rgba(246,25,25,0.6)] scale-[1.03]'
+                          ? 'bg-[#dc2626] text-white shadow-sm scale-[1.03]'
                           : 'bg-[#252d3d] hover:bg-[#2e3749] text-gray-300 border border-white/5'
                       }`}
                     >
@@ -588,7 +588,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
               </div>
             ) : (
               <div className="p-5 text-center border border-dashed border-white/15 rounded-2xl mb-3 bg-[#252d3d]/60 flex flex-col items-center justify-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-[#283142] border border-white/10 flex items-center justify-center text-[#f61919] animate-pulse">
+                <div className="w-10 h-10 rounded-full bg-[#283142] border border-white/10 flex items-center justify-center text-[#dc2626] animate-pulse">
                   <Radio className="w-5 h-5" />
                 </div>
                 <div className="text-xs font-mono font-bold text-white uppercase">
@@ -606,7 +606,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
               <button
                 onClick={handleStrike}
                 disabled={isStriking}
-                className={`w-full py-3.5 rounded-xl bg-gradient-to-r from-[#f61919] to-[#d61313] hover:from-[#ff3b30] hover:to-[#f61919] text-white font-display font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(246,25,25,0.45)] cursor-pointer transition-all active:scale-[0.98] ${
+                className={`w-full py-3.5 rounded-xl bg-gradient-to-r from-[#dc2626] to-[#b91c1c] hover:from-[#ef4444] hover:to-[#dc2626] text-white font-display font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all active:scale-[0.98] ${
                   isStriking ? 'scale-[0.98] opacity-80' : ''
                 }`}
               >
@@ -690,7 +690,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
                       setSelectedCourseModal(false);
                       handleLaunchSession();
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-[#f61919] hover:bg-[#ff3b30] text-white text-[10px] font-bold uppercase cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#dc2626] hover:bg-[#ef4444] text-white text-[10px] font-bold uppercase cursor-pointer"
                   >
                     Load Bay
                   </button>
@@ -740,7 +740,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
                 setBagMappingModal(false);
                 onNavigateToTelemetry();
               }}
-              className="w-full py-2.5 bg-[#f61919] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-[0_0_12px_rgba(246,25,25,0.4)] cursor-pointer"
+              className="w-full py-2.5 bg-[#dc2626] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-sm cursor-pointer"
             >
               View Detailed Telemetry
             </button>
@@ -785,7 +785,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgC
                 setSkillsModal(false);
                 handleLaunchSession();
               }}
-              className="w-full py-2.5 bg-[#f61919] text-white font-bold text-xs uppercase rounded-xl cursor-pointer"
+              className="w-full py-2.5 bg-[#dc2626] text-white font-bold text-xs uppercase rounded-xl cursor-pointer"
             >
               Launch Drill in Bay 04
             </button>

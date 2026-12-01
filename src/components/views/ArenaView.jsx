@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   Trophy, 
   Flame, 
@@ -108,7 +108,7 @@ export default function ArenaView() {
             className={`w-full py-3.5 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg ${
               isEnteredTournament 
                 ? 'bg-[#10b981] text-[#161b26] shadow-[0_0_16px_rgba(16,185,129,0.4)]' 
-                : 'bg-[#f61919] hover:bg-[#ff3b30] text-white shadow-[0_0_20px_rgba(246,25,25,0.45)] active:scale-[0.98]'
+                : 'bg-[#dc2626] hover:bg-[#ef4444] text-white shadow-sm active:scale-[0.98]'
             }`}
           >
             {isEnteredTournament ? (
@@ -130,8 +130,8 @@ export default function ArenaView() {
       <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#202736] border border-white/10 shadow-sm">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f61919] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#f61919]" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#dc2626] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#dc2626]" />
           </span>
           <span className="text-[11px] font-mono font-bold text-white uppercase tracking-wider">
             TOURNAMENT LIVE
@@ -166,7 +166,7 @@ export default function ArenaView() {
                 onClick={() => setSelectedPlayerModal(player)}
                 className={`p-3 flex items-center justify-between transition-colors cursor-pointer ${
                   isUser 
-                    ? 'bg-[#f61919]/10 border-l-4 border-l-[#f61919] hover:bg-[#f61919]/15' 
+                    ? 'bg-[#dc2626]/10 border-l-4 border-l-[#dc2626] hover:bg-[#dc2626]/15' 
                     : 'hover:bg-[#252d3e]'
                 }`}
               >
@@ -183,7 +183,7 @@ export default function ArenaView() {
                   {/* Player Avatar & Details */}
                   <div className="flex items-center gap-2">
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold ${
-                      isUser ? 'bg-[#f61919] text-white ring-2 ring-white/20' : 'bg-[#283142] text-gray-300'
+                      isUser ? 'bg-[#dc2626] text-white ring-2 ring-white/20' : 'bg-[#283142] text-gray-300'
                     }`}>
                       {player.avatar}
                     </div>
@@ -222,7 +222,7 @@ export default function ArenaView() {
       <div className="rounded-2xl border border-white/10 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Swords className="w-4 h-4 text-[#ff3b30]" />
+            <Swords className="w-4 h-4 text-[#ef4444]" />
             <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
               INSTANT MATCHMAKING & WAGERS
             </span>
@@ -271,7 +271,7 @@ export default function ArenaView() {
             <button
               onClick={handleInstantMatch}
               disabled={matchmakingState === 'searching'}
-              className="py-2.5 px-3 rounded-xl bg-[#f61919] hover:bg-[#ff3b30] text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(246,25,25,0.4)] active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+              className="py-2.5 px-3 rounded-xl bg-[#dc2626] hover:bg-[#ef4444] text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all cursor-pointer disabled:opacity-50"
             >
               <Zap className="w-3.5 h-3.5 fill-white" />
               {matchmakingState === 'searching' ? 'Searching...' : '⚡ INSTANT MATCH'}
@@ -334,8 +334,8 @@ export default function ArenaView() {
             {matchmakingState === 'searching' ? (
               <div className="flex flex-col items-center py-6 text-center space-y-4">
                 <div className="relative flex items-center justify-center w-16 h-16">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f61919] opacity-50" />
-                  <div className="w-12 h-12 rounded-full bg-[#f61919] flex items-center justify-center shadow-[0_0_20px_#f61919]">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#dc2626] opacity-50" />
+                  <div className="w-12 h-12 rounded-full bg-[#dc2626] flex items-center justify-center shadow-sm">
                     <Search className="w-6 h-6 text-white animate-spin" />
                   </div>
                 </div>
@@ -383,7 +383,7 @@ export default function ArenaView() {
                     alert('Bay 04 target loaded! Step up to the stance mat.');
                     setMatchmakingState('idle');
                   }}
-                  className="w-full py-3 bg-[#f61919] hover:bg-[#ff3b30] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(246,25,25,0.4)]"
+                  className="w-full py-3 bg-[#dc2626] hover:bg-[#ef4444] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-sm"
                 >
                   Accept & Launch Bay Session
                 </button>
@@ -414,7 +414,7 @@ export default function ArenaView() {
                 <input 
                   type="text" 
                   placeholder="@tiger_woods_97" 
-                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#f61919]"
+                  className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-white outline-none focus:border-[#dc2626]"
                 />
               </div>
               <div>
@@ -433,7 +433,7 @@ export default function ArenaView() {
                 alert('Challenge invitation broadcasted to RSG Network!');
                 setChallengeModal(false);
               }}
-              className="w-full py-2.5 bg-[#f61919] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg"
+              className="w-full py-2.5 bg-[#dc2626] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg"
             >
               Send Challenge Invite
             </button>
@@ -497,7 +497,7 @@ export default function ArenaView() {
               <X className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-full bg-[#f61919] flex items-center justify-center font-mono font-bold text-sm text-white">
+              <div className="w-10 h-10 rounded-full bg-[#dc2626] flex items-center justify-center font-mono font-bold text-sm text-white">
                 {selectedPlayerModal.avatar}
               </div>
               <div>

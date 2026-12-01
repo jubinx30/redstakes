@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import Badge from './Badge';
 
 export default function MetricCard({
@@ -32,8 +32,8 @@ export default function MetricCard({
       glow: 'from-cyan-400/20'
     },
     red: {
-      text: 'text-[#ff3b30]',
-      bar: 'bg-[#f61919]',
+      text: 'text-[#ef4444]',
+      bar: 'bg-[#dc2626]',
       badgeVariant: 'red',
       glow: 'from-red-500/20'
     }

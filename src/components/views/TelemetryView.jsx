@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   Activity, 
   RotateCcw, 
@@ -117,7 +117,7 @@ export default function TelemetryView() {
             onClick={() => setShowClubDropdown(!showClubDropdown)}
             className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#202736] border border-white/10 hover:border-white/20 transition-all cursor-pointer active:scale-95"
           >
-            <div className="w-2 h-2 rounded-full bg-[#f61919] animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-[#dc2626] animate-pulse" />
             <div className="flex flex-col text-left">
               <span className="text-xs font-mono font-bold text-white flex items-center gap-1">
                 {currentShot.club} • SHOT #{currentShot.shotNumber}
@@ -142,7 +142,7 @@ export default function TelemetryView() {
                     setShowClubDropdown(false);
                   }}
                   className={`w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between transition-colors cursor-pointer ${
-                    selectedClubKey === clubKey ? 'bg-[#f61919] text-white font-bold' : 'hover:bg-white/5 text-gray-300'
+                    selectedClubKey === clubKey ? 'bg-[#dc2626] text-white font-bold' : 'hover:bg-white/5 text-gray-300'
                   }`}
                 >
                   <span>{telemetryCatalog[clubKey].club}</span>
@@ -175,7 +175,7 @@ export default function TelemetryView() {
               onClick={() => setActiveFilter(tab)}
               className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer active:scale-95 ${
                 isActive
-                  ? 'bg-[#f61919] text-white shadow-[0_0_14px_rgba(246,25,25,0.5)] scale-[1.02]'
+                  ? 'bg-[#dc2626] text-white shadow-sm scale-[1.02]'
                   : 'bg-[#202736] text-gray-400 hover:text-white hover:bg-[#273041] border border-white/5'
               }`}
             >
@@ -225,8 +225,8 @@ export default function TelemetryView() {
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 160">
                 <defs>
                   <linearGradient id="tracerGradient" x1="0%" y1="100%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#f61919" />
-                    <stop offset="50%" stopColor="#ff3b30" />
+                    <stop offset="0%" stopColor="#dc2626" />
+                    <stop offset="50%" stopColor="#ef4444" />
                     <stop offset="100%" stopColor="#a3e635" />
                   </linearGradient>
                   <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
@@ -242,7 +242,7 @@ export default function TelemetryView() {
                 <path
                   d="M 25 135 Q 180 15 325 135"
                   fill="none"
-                  stroke="rgba(255,59,48,0.2)"
+                  stroke="rgba(239, 68, 68,0.2)"
                   strokeWidth="6"
                   className="transition-all opacity-40"
                 />
@@ -291,11 +291,11 @@ export default function TelemetryView() {
                 <button
                   onClick={handleAnimateFlight}
                   disabled={isFlightAnimating}
-                  className={`px-2.5 py-1 rounded bg-[#f61919]/20 hover:bg-[#f61919]/40 border border-[#f61919]/40 text-[#ff3b30] text-[10px] font-mono font-bold flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 ${
-                    isFlightAnimating ? 'opacity-70 cursor-not-allowed' : 'hover:shadow-[0_0_12px_rgba(246,25,25,0.4)]'
+                  className={`px-2.5 py-1 rounded bg-[#dc2626]/20 hover:bg-[#dc2626]/40 border border-[#dc2626]/40 text-[#ef4444] text-[10px] font-mono font-bold flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 ${
+                    isFlightAnimating ? 'opacity-70 cursor-not-allowed' : 'hover:shadow-md'
                   }`}
                 >
-                  <Play className={`w-3 h-3 fill-[#ff3b30] ${isFlightAnimating ? 'animate-pulse' : ''}`} />
+                  <Play className={`w-3 h-3 fill-[#ef4444] ${isFlightAnimating ? 'animate-pulse' : ''}`} />
                   REPLAY TRACER
                 </button>
               </div>
@@ -331,7 +331,7 @@ export default function TelemetryView() {
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between px-1">
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-200 font-display flex items-center gap-1.5">
-                <Activity className="w-3.5 h-3.5 text-[#f61919] animate-pulse" />
+                <Activity className="w-3.5 h-3.5 text-[#dc2626] animate-pulse" />
                 Tour-Grade Telemetry Metrics
               </h3>
               <span className="text-[10px] font-mono text-gray-400 uppercase">
@@ -360,7 +360,7 @@ export default function TelemetryView() {
           <div className="rounded-2xl border border-white/10 hover:border-white/20 bg-[#1f2634] p-4 flex flex-col gap-3 shadow-xl transition-all duration-300">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Crosshair className="w-4 h-4 text-[#ff3b30]" />
+                <Crosshair className="w-4 h-4 text-[#ef4444]" />
                 <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
                   CLUBFACE SWEET SPOT RADAR
                 </span>
@@ -393,7 +393,7 @@ export default function TelemetryView() {
 
               {/* Dynamic Glowing Impact Marker with Acoustic Compression Shockwaves */}
               <div 
-                className="absolute w-5 h-5 rounded-full bg-[#f61919] shadow-[0_0_18px_#f61919] flex items-center justify-center transition-all duration-300 ease-out pointer-events-none"
+                className="absolute w-5 h-5 rounded-full bg-[#dc2626] shadow-sm flex items-center justify-center transition-all duration-300 ease-out pointer-events-none"
                 style={{ 
                   transform: `translate(${interactiveImpact.x}px, ${interactiveImpact.y}px)` 
                 }}
@@ -507,13 +507,13 @@ export default function TelemetryView() {
               })}
               {/* Active current shot with animated beacon ring */}
               <div 
-                className="absolute w-3.5 h-3.5 rounded-full bg-[#f61919] ring-2 ring-white/80 flex items-center justify-center shadow-[0_0_14px_rgba(246,25,25,0.9)] z-10 transition-all duration-300"
+                className="absolute w-3.5 h-3.5 rounded-full bg-[#dc2626] ring-2 ring-white/80 flex items-center justify-center shadow-sm z-10 transition-all duration-300"
                 style={{ 
                   left: `${64 + (currentShot.flightMicroStats.offline.includes('L') ? -parseFloat(currentShot.flightMicroStats.offline) * 12 : parseFloat(currentShot.flightMicroStats.offline) * 12)}px`,
                   top: `${Math.max(20, Math.min(150, 85 - (currentShot.carryYardage - 250) * 0.8))}px`
                 }}
               >
-                <span className="absolute inset-0 rounded-full bg-[#f61919] animate-beacon opacity-75" />
+                <span className="absolute inset-0 rounded-full bg-[#dc2626] animate-beacon opacity-75" />
                 <div className="w-1 h-1 rounded-full bg-white" />
               </div>
             </div>
@@ -602,14 +602,14 @@ export default function TelemetryView() {
               >
                 <div className="flex items-center gap-2">
                   <span className={`w-5 h-5 rounded-full flex items-center justify-center font-bold text-[10px] transition-colors ${
-                    idx === 0 ? 'bg-[#f61919] text-white shadow-[0_0_8px_rgba(246,25,25,0.6)]' : 'bg-[#283142] text-white group-hover:bg-white/20'
+                    idx === 0 ? 'bg-[#dc2626] text-white shadow-sm' : 'bg-[#283142] text-white group-hover:bg-white/20'
                   }`}>
                     #{shot.shotNumber}
                   </span>
                   <div>
                     <div className="font-bold text-white flex items-center gap-1.5">
                       {shot.clubName}
-                      {idx === 0 && <span className="text-[9px] text-[#f61919] font-bold">LATEST</span>}
+                      {idx === 0 && <span className="text-[9px] text-[#dc2626] font-bold">LATEST</span>}
                     </div>
                     <div className="text-[10px] text-gray-400">
                       {shot.ballSpeed} MPH Ball • {shot.launch}° Launch • {shot.shape}
@@ -630,7 +630,7 @@ export default function TelemetryView() {
       <div className="flex flex-col gap-2 pt-2">
         <button
           onClick={() => setShowReplayModal(true)}
-          className="relative overflow-hidden w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#f61919] to-[#d61313] hover:from-[#ff3b30] hover:to-[#f61919] text-white font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(246,25,25,0.4)] hover:shadow-[0_0_25px_rgba(246,25,25,0.6)] active:scale-[0.98] transition-all cursor-pointer group"
+          className="relative overflow-hidden w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#dc2626] to-[#b91c1c] hover:from-[#ef4444] hover:to-[#dc2626] text-white font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm hover:shadow-md active:scale-[0.98] transition-all cursor-pointer group"
         >
           {/* Subtle light shimmer sheen */}
           <div className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 animate-shimmer pointer-events-none" />
@@ -735,7 +735,7 @@ export default function TelemetryView() {
               </div>
               <button
                 onClick={() => setShowDrillModal(false)}
-                className="w-full py-2.5 bg-[#f61919] hover:bg-[#ff3b30] text-white font-bold text-xs uppercase rounded-xl transition-all active:scale-95 cursor-pointer"
+                className="w-full py-2.5 bg-[#dc2626] hover:bg-[#ef4444] text-white font-bold text-xs uppercase rounded-xl transition-all active:scale-95 cursor-pointer"
               >
                 Start Drill in Bay
               </button>

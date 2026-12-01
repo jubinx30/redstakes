@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   X, 
   Mail, 
@@ -129,12 +129,12 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
 
         {/* Header / Brand */}
         <div className="flex items-center gap-2.5 pb-3 border-b border-white/10">
-          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-[#f61919] to-[#990000] shadow-[0_0_12px_rgba(246,25,25,0.5)] border border-white/20 shrink-0">
+          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-[#dc2626] to-[#991b1b] shadow-sm border border-white/20 shrink-0">
             <span className="font-extrabold text-sm text-white font-display">R</span>
           </div>
           <div className="flex flex-col">
             <h3 className="font-display font-extrabold text-base text-white flex items-center gap-1 leading-tight">
-              RED STAKES <span className="text-[#f61919]">GOLF</span>
+              RED STAKES <span className="text-[#dc2626]">GOLF</span>
             </h3>
             <span className="text-[9px] font-mono tracking-widest text-gray-400 uppercase">
               AEROSPACE CLOUD TELEMETRY
@@ -148,7 +148,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
             onClick={() => setAuthMode('login')}
             className={`py-1.5 text-xs font-mono font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer ${
               authMode === 'login'
-                ? 'bg-[#f61919] text-white shadow-sm'
+                ? 'bg-[#dc2626] text-white shadow-sm'
                 : 'text-gray-400 hover:text-white'
             }`}
           >
@@ -158,7 +158,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
             onClick={() => setAuthMode('signup')}
             className={`py-1.5 text-xs font-mono font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer ${
               authMode === 'signup'
-                ? 'bg-[#f61919] text-white shadow-sm'
+                ? 'bg-[#dc2626] text-white shadow-sm'
                 : 'text-gray-400 hover:text-white'
             }`}
           >
@@ -182,7 +182,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Alex Reed"
-                    className="w-full pl-9 pr-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#f61919]"
+                    className="w-full pl-9 pr-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#dc2626]"
                   />
                 </div>
               </div>
@@ -196,7 +196,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                     value={handicap}
                     onChange={(e) => setHandicap(e.target.value)}
                     placeholder="+1.4"
-                    className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-emerald-400 font-mono font-bold outline-none focus:border-[#f61919]"
+                    className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-emerald-400 font-mono font-bold outline-none focus:border-[#dc2626]"
                   />
                 </div>
                 <div>
@@ -206,7 +206,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                     value={homeStudio}
                     onChange={(e) => setHomeStudio(e.target.value)}
                     placeholder="Bay 04"
-                    className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#f61919]"
+                    className="w-full px-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#dc2626]"
                   />
                 </div>
               </div>
@@ -224,7 +224,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="alex.reed@redstakesgolf.com"
-                className="w-full pl-9 pr-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#f61919]"
+                className="w-full pl-9 pr-3 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#dc2626]"
               />
             </div>
           </div>
@@ -247,7 +247,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full pl-9 pr-9 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#f61919]"
+                className="w-full pl-9 pr-9 py-2 bg-[#171c26] border border-white/10 rounded-xl text-xs text-white font-mono outline-none focus:border-[#dc2626]"
               />
               <button
                 type="button"
@@ -266,7 +266,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
               id="rememberBay"
               checked={rememberBay}
               onChange={(e) => setRememberBay(e.target.checked)}
-              className="w-3.5 h-3.5 rounded bg-[#171c26] border-white/20 text-[#f61919] focus:ring-0 cursor-pointer"
+              className="w-3.5 h-3.5 rounded bg-[#171c26] border-white/20 text-[#dc2626] focus:ring-0 cursor-pointer"
             />
             <label htmlFor="rememberBay" className="text-[11px] text-gray-300 font-sans cursor-pointer">
               Remember credentials for this Simulator Bay
@@ -277,7 +277,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
           <button
             type="submit"
             disabled={isLoading || authSuccess}
-            className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#f61919] to-[#d61313] hover:from-[#ff3b30] hover:to-[#f61919] text-white font-display font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(246,25,25,0.4)] active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
+            className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#dc2626] to-[#b91c1c] hover:from-[#ef4444] hover:to-[#dc2626] text-white font-display font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
           >
             {isLoading ? (
               <span className="flex items-center gap-2">

@@ -102,7 +102,7 @@ export default function RsgClubView({ cart = [], onAddToCart, onNavigateToChecko
           onClick={() => setActiveSubTab('courses')}
           className={`py-2 px-3 rounded-lg text-xs font-semibold font-sans transition-all cursor-pointer ${
             activeSubTab === 'courses'
-              ? 'bg-[#171c26] light:bg-white text-white light:text-slate-900 shadow-sm'
+              ? 'bg-[#dc2626] light:bg-[#dc2626] !text-white shadow-[0_0_12px_rgba(220,38,38,0.35)]'
               : 'text-gray-400 light:text-slate-600 hover:text-gray-200 light:hover:text-slate-900'
           }`}
         >
@@ -113,7 +113,7 @@ export default function RsgClubView({ cart = [], onAddToCart, onNavigateToChecko
           onClick={() => setActiveSubTab('membership')}
           className={`py-2 px-3 rounded-lg text-xs font-semibold font-sans transition-all cursor-pointer ${
             activeSubTab === 'membership'
-              ? 'bg-[#171c26] light:bg-white text-white light:text-slate-900 shadow-sm'
+              ? 'bg-[#dc2626] light:bg-[#dc2626] !text-white shadow-[0_0_12px_rgba(220,38,38,0.35)]'
               : 'text-gray-400 light:text-slate-600 hover:text-gray-200 light:hover:text-slate-900'
           }`}
         >
@@ -142,7 +142,7 @@ export default function RsgClubView({ cart = [], onAddToCart, onNavigateToChecko
                   <button
                     type="button"
                     onClick={() => setSelectedCourse(null)}
-                    className="text-[11px] font-medium text-[#ff3b30] hover:underline cursor-pointer"
+                    className="text-[11px] font-medium text-[#ef4444] hover:underline cursor-pointer"
                   >
                     Show all
                   </button>
@@ -159,7 +159,7 @@ export default function RsgClubView({ cart = [], onAddToCart, onNavigateToChecko
                       onClick={() => setSelectedCourse(isSelected ? null : course)}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer border ${
                         isSelected
-                          ? 'bg-[#f61919] text-white border-[#f61919] shadow-sm'
+                          ? 'bg-[#dc2626] text-white border-[#dc2626] shadow-sm'
                           : 'bg-[#252d3d] light:bg-slate-100 text-gray-200 light:text-slate-700 border-white/8 light:border-slate-200 hover:border-white/20 light:hover:border-slate-300'
                       }`}
                     >
@@ -210,7 +210,7 @@ export default function RsgClubView({ cart = [], onAddToCart, onNavigateToChecko
                       className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                         isEntered
                           ? 'bg-emerald-500/10 light:bg-emerald-50 text-emerald-400 light:text-emerald-700 border border-emerald-500/30 light:border-emerald-200'
-                          : 'bg-[#f61919] light:bg-slate-900 hover:bg-[#ff3b30] light:hover:bg-slate-800 text-white shadow-sm'
+                          : 'bg-[#dc2626] light:bg-slate-900 hover:bg-[#ef4444] light:hover:bg-slate-800 text-white shadow-sm'
                       }`}
                     >
                       {isEntered ? 'Entered' : 'Join event'}

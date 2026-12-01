@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { 
   X, 
   CheckCircle2, 
@@ -71,7 +71,7 @@ export default function SessionSummaryModal({
           <div className="p-3 rounded-xl bg-[#252d3d] border border-white/5 flex flex-col">
             <div className="flex items-center justify-between text-gray-400 text-[10px]">
               <span>BALLS STRUCK</span>
-              <Target className="w-3.5 h-3.5 text-[#f61919]" />
+              <Target className="w-3.5 h-3.5 text-[#dc2626]" />
             </div>
             <div className="text-2xl font-bold text-white mt-1">
               {sessionStats.totalBallsHit}
@@ -174,7 +174,7 @@ export default function SessionSummaryModal({
               onClose();
               if (onNavigateToTelemetry) onNavigateToTelemetry();
             }}
-            className="w-full py-3 rounded-xl bg-[#f61919] hover:bg-[#ff3b30] text-white font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(246,25,25,0.4)] cursor-pointer transition-all active:scale-95"
+            className="w-full py-3 rounded-xl bg-[#dc2626] hover:bg-[#ef4444] text-white font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all active:scale-95"
           >
             Review Detailed Telemetry & Dispersion →
           </button>

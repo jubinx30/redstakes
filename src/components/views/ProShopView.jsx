@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Search, Plus, Check, X, ShoppingCart } from 'lucide-react';
 import ProductDetailView from './ProductDetailView';
 import { PRODUCTS } from '../../data/mockData';
@@ -76,14 +76,14 @@ export default function ProShopView({
           aria-label={cartCount > 0 ? `View cart and checkout (${cartCount} ${cartCount === 1 ? 'item' : 'items'})` : 'View cart and checkout'}
           className={`relative shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
             cartCount > 0
-              ? 'bg-[#f61919] hover:bg-[#ff3b30] border-[#ff3b30]/50 text-white shadow-[0_4px_14px_rgba(246,25,25,0.35)]'
+              ? 'bg-[#dc2626] hover:bg-[#ef4444] border-[#ef4444]/50 text-white shadow-md'
               : 'bg-[#202736] light:bg-white hover:bg-[#273041] light:hover:bg-slate-50 border-white/10 light:border-slate-200 text-gray-300 light:text-slate-700'
           }`}
         >
           <ShoppingCart className="w-4 h-4 shrink-0" />
           <span>Checkout</span>
           {cartCount > 0 && (
-            <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-white text-[#f61919] text-[10px] font-mono font-bold flex items-center justify-center tabular-nums">
+            <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-white text-[#dc2626] text-[10px] font-mono font-bold flex items-center justify-center tabular-nums">
               {cartCount}
             </span>
           )}
@@ -217,7 +217,7 @@ export default function ProShopView({
               setActiveCategory('All');
               setSearchQuery('');
             }}
-            className="mt-1 px-3 py-1.5 rounded-lg bg-[#f61919] text-white text-xs font-semibold cursor-pointer"
+            className="mt-1 px-3 py-1.5 rounded-lg bg-[#dc2626] text-white text-xs font-semibold cursor-pointer"
           >
             Reset filters
           </button>

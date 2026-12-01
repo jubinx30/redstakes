@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
@@ -111,7 +111,7 @@ export default function ProductDetailView({
       {product.whatsIncluded?.length > 0 && (
         <div className="p-4 rounded-2xl bg-[#1f2634] border border-white/10 shadow-md flex flex-col gap-2.5">
           <div className="flex items-center gap-2">
-            <Package className="w-4 h-4 text-[#ff3b30]" />
+            <Package className="w-4 h-4 text-[#ef4444]" />
             <h2 className="text-xs font-bold uppercase tracking-wider text-white font-display">
               What&apos;s Included
             </h2>
@@ -245,7 +245,7 @@ export default function ProductDetailView({
 
           <button
             onClick={() => onBuyNow(product)}
-            className="flex-1 py-2.5 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-lg active:scale-[0.98] bg-gradient-to-r from-[#f61919] via-[#e61414] to-[#cc0000] hover:from-[#ff3b30] hover:to-[#f61919] text-white shadow-[0_0_16px_rgba(246,25,25,0.4)]"
+            className="flex-1 py-2.5 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-lg active:scale-[0.98] bg-gradient-to-r from-[#dc2626] via-[#dc2626] to-[#b91c1c] hover:from-[#ef4444] hover:to-[#dc2626] text-white shadow-sm"
           >
             <Zap className="w-3.5 h-3.5 fill-current" />
             <span>BUY NOW • ${product.price.toLocaleString()}</span>

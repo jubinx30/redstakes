@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Wifi, ShieldCheck, BatteryCharging, ChevronRight, X, User, Crown, RefreshCw, ShoppingBag, LogIn, Sun, Moon } from 'lucide-react';
 import Badge from '../shared/Badge';
 import { useTheme } from '../../context/ThemeContext';
@@ -75,11 +75,11 @@ export default function TopHeader({
             {cartCount > 0 && onOpenCheckout && (
               <button
                 onClick={onOpenCheckout}
-                className="flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full bg-[#f61919]/20 border border-[#f61919]/40 hover:bg-[#f61919]/30 text-white font-mono text-[9px] sm:text-[10px] font-bold transition-all cursor-pointer shadow-sm active:scale-95"
+                className="flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full bg-[#dc2626]/20 border border-[#dc2626]/40 hover:bg-[#dc2626]/30 text-white font-mono text-[9px] sm:text-[10px] font-bold transition-all cursor-pointer shadow-sm active:scale-95"
                 title="View Bag & Checkout"
               >
-                <ShoppingBag className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#ff3b30]" />
-                <span className="text-[#ff3b30]">{cartCount}</span>
+                <ShoppingBag className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#ef4444]" />
+                <span className="text-[#ef4444]">{cartCount}</span>
               </button>
             )}
 
@@ -106,7 +106,7 @@ export default function TopHeader({
             ) : (
               <button
                 onClick={onOpenAuth}
-                className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#f61919] hover:bg-[#ff3b30] text-white font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-[0_0_10px_rgba(246,25,25,0.4)] active:scale-95 transition-all cursor-pointer"
+                className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#dc2626] hover:bg-[#ef4444] text-white font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm active:scale-95 transition-all cursor-pointer"
               >
                 <LogIn className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                 <span>SIGN IN</span>
@@ -163,7 +163,7 @@ export default function TopHeader({
               <button
                 onClick={handleRecalibrate}
                 disabled={isCalibrating}
-                className="w-full py-2.5 rounded-xl bg-[#f61919] hover:bg-[#ff3b30] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(246,25,25,0.4)] disabled:opacity-50"
+                className="w-full py-2.5 rounded-xl bg-[#dc2626] hover:bg-[#ef4444] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm disabled:opacity-50"
               >
                 <RefreshCw className={`w-4 h-4 ${isCalibrating ? 'animate-spin' : ''}`} />
                 {isCalibrating ? 'Recalibrating High-Speed Shutter...' : 'Recalibrate Optics (3-Sec)'}

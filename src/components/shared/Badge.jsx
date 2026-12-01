@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 export default function Badge({ 
   children, 
@@ -11,8 +11,8 @@ export default function Badge({
 }) {
   const variants = {
     default: 'bg-[#283142] text-gray-300 border-white/10',
-    red: 'bg-[#f61919]/15 text-[#ff3b30] light:text-[#dc2626] border-[#f61919]/30',
-    redSolid: 'bg-[#f61919] text-white border-transparent shadow-[0_0_12px_rgba(246,25,25,0.4)] theme-preserve-dark',
+    red: 'bg-[#dc2626]/15 text-[#ef4444] light:text-[#dc2626] border-[#dc2626]/30',
+    redSolid: 'bg-[#dc2626] text-white border-transparent shadow-sm theme-preserve-dark',
     emerald: 'bg-[#10b981]/15 text-[#10b981] light:text-[#059669] border-[#10b981]/30',
     emeraldSolid: 'bg-[#10b981] text-[#161b26] border-transparent shadow-[0_0_12px_rgba(16,185,129,0.3)] theme-preserve-dark',
     lime: 'bg-[#a3e635]/15 text-[#a3e635] light:text-[#4d7c0f] border-[#a3e635]/30 light:border-[#65a30d]/35',
@@ -37,7 +37,7 @@ export default function Badge({
       {dot && (
         <span className={`w-1.5 h-1.5 rounded-full ${
           variant.startsWith('emerald') ? 'bg-[#10b981]' :
-          variant.startsWith('red') ? 'bg-[#f61919]' :
+          variant.startsWith('red') ? 'bg-[#dc2626]' :
           variant.startsWith('lime') ? 'bg-[#a3e635]' :
           variant.startsWith('cyan') ? 'bg-[#06b6d4]' : 'bg-gray-400'
         } ${dotPulse ? 'animate-pulse' : ''}`} />

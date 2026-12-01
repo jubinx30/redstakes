@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
@@ -8,9 +8,9 @@
   --color-surface-elevated: #283142;
   --color-surface-overlay: #323d50;
   
-  --color-hazard-red-core: #f61919;
-  --color-hazard-red-bright: #ff3b30;
-  --color-hazard-red-deep: #c93333;
+  --color-hazard-red-core: #dc2626;
+  --color-hazard-red-bright: #ef4444;
+  --color-hazard-red-deep: #b91c1c;
   
   --color-radar-emerald: #10b981;
   --color-radar-neon: #34d399;
@@ -127,7 +127,7 @@ html, body {
 }
 
 /* Text colors (keep white text inside solid red/emerald/dark-canvas elements) */
-[data-theme="light"] #phone-screen-root .text-white:not(.theme-preserve-dark):not(.theme-preserve-dark *):not(.bg-\[\#f61919\]):not(.bg-\[\#ff3b30\]):not(.bg-emerald-500):not(.bg-emerald-600):not(.bg-red-600):not([class*="from-[#f61919]"]) {
+[data-theme="light"] #phone-screen-root .text-white:not(.theme-preserve-dark):not(.theme-preserve-dark *):not(.bg-\[\#dc2626\]):not(.bg-\[\#ef4444\]):not(.bg-emerald-500):not(.bg-emerald-600):not(.bg-red-600):not([class*="from-[#dc2626]"]) {
   color: var(--text-primary);
 }
 
@@ -302,7 +302,7 @@ html, body {
 }
 
 .radar-glow {
-  box-shadow: 0 0 20px rgba(246, 25, 25, 0.4);
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.18);
 }
 
 .emerald-glow {
