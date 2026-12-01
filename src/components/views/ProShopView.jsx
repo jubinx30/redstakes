@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Search, Plus, Check, X } from 'lucide-react';
+import { Search, Plus, Check, X, ShoppingCart } from 'lucide-react';
 import ProductDetailView from './ProductDetailView';
 import { PRODUCTS } from '../../data/mockData';
 
@@ -20,6 +20,11 @@ export default function ProShopView({
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProduct, setSelectedProduct] = useState(null);
+
+  const cartCount = useMemo(
+    () => cart.reduce((sum, item) => sum + (item.quantity || 1), 0),
+    [cart]
+  );
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -55,13 +60,34 @@ export default function ProShopView({
   return (
     <div className="flex flex-col gap-3 px-4 pt-3 pb-20 text-left animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col gap-0.5">
-        <h1 className="text-[22px] font-black font-display tracking-tight text-white light:text-slate-900 leading-tight">
-          Pro shop
-        </h1>
-        <p className="text-xs text-gray-400 light:text-slate-500 font-sans">
-          {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'} · 365-day money-back guarantee
-        </p>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-col gap-0.5 min-w-0">
+          <h1 className="text-[22px] font-black font-display tracking-tight text-white light:text-slate-900 leading-tight">
+            Pro shop
+          </h1>
+          <p className="text-xs text-gray-400 light:text-slate-500 font-sans">
+            {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'} · 365-day money-back guarantee
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onNavigateToCheckout && onNavigateToCheckout()}
+          aria-label={cartCount > 0 ? `View cart and checkout (${cartCount} ${cartCount === 1 ? 'item' : 'items'})` : 'View cart and checkout'}
+          className={`relative shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
+            cartCount > 0
+              ? 'bg-[#f61919] hover:bg-[#ff3b30] border-[#ff3b30]/50 text-white shadow-[0_4px_14px_rgba(246,25,25,0.35)]'
+              : 'bg-[#202736] light:bg-white hover:bg-[#273041] light:hover:bg-slate-50 border-white/10 light:border-slate-200 text-gray-300 light:text-slate-700'
+          }`}
+        >
+          <ShoppingCart className="w-4 h-4 shrink-0" />
+          <span>Checkout</span>
+          {cartCount > 0 && (
+            <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-white text-[#f61919] text-[10px] font-mono font-bold flex items-center justify-center tabular-nums">
+              {cartCount}
+            </span>
+          )}
+        </button>
       </div>
 
       {/* Search Bar */}

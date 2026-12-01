@@ -4,7 +4,7 @@ import TopHeader from './components/layout/TopHeader';
 import BottomNav from './components/layout/BottomNav';
 import PlayStudioView from './components/views/PlayStudioView';
 import TelemetryView from './components/views/TelemetryView';
-import ArenaView from './components/views/ArenaView';
+import RsgClubView from './components/views/RsgClubView';
 import ProShopView from './components/views/ProShopView';
 import CheckoutView from './components/views/CheckoutView';
 import AuthModal from './components/auth/AuthModal';
@@ -16,7 +16,7 @@ import { ThemeProvider, useTheme } from './context/ThemeContext';
 
 function AppContent() {
   const { theme, toggleTheme } = useTheme();
-  const [activeTab, setActiveTab] = useState('play'); // 'play' | 'telemetry' | 'arena' | 'shop' | 'checkout'
+  const [activeTab, setActiveTab] = useState('play'); // 'play' | 'telemetry' | 'rsg-club' | 'shop' | 'checkout'
   const [user, setUser] = useState(MOCK_USER);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -89,7 +89,7 @@ function AppContent() {
             {activeTab === 'play' && (
               <PlayStudioView 
                 onNavigateToTelemetry={() => setActiveTab('telemetry')}
-                onNavigateToArena={() => setActiveTab('arena')}
+                onNavigateToRsgClub={() => setActiveTab('rsg-club')}
               />
             )}
 
@@ -97,8 +97,12 @@ function AppContent() {
               <TelemetryView />
             )}
 
-            {activeTab === 'arena' && (
-              <ArenaView />
+            {activeTab === 'rsg-club' && (
+              <RsgClubView
+                cart={cart}
+                onAddToCart={handleAddToCart}
+                onNavigateToCheckout={() => setActiveTab('checkout')}
+              />
             )}
 
             {activeTab === 'shop' && (

@@ -16,10 +16,10 @@ export default function BottomNav({ activeTab, onSelectTab, cartCount = 1 }) {
       description: 'Ball Radar'
     },
     {
-      id: 'arena',
-      label: 'Arena',
+      id: 'rsg-club',
+      label: 'RSG Club',
       icon: Trophy,
-      description: 'Tournaments'
+      description: 'Courses & Club'
     },
     {
       id: 'shop',

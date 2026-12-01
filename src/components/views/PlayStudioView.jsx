@@ -28,7 +28,7 @@ import PhonePortal from '../shared/PhonePortal';
 import { COURSES_CATALOG, MOCK_USER } from '../../data/mockData';
 import { useRangeSession } from '../../context/RangeSessionContext';
 
-export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToArena }) {
+export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToRsgClub }) {
   // Global Range Session Context
   const {
     isSessionActive,
@@ -351,7 +351,7 @@ export default function PlayStudioView({ onNavigateToTelemetry, onNavigateToAren
 
           {/* Mode 3: Wager Matches & Online Skins */}
           <div 
-            onClick={onNavigateToArena}
+            onClick={onNavigateToRsgClub}
             className="p-3.5 rounded-xl bg-[#1f2634] hover:bg-[#252d3e] border border-white/8 flex items-center justify-between transition-all cursor-pointer group"
           >
             <div className="flex items-center gap-3">
