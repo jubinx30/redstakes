@@ -973,6 +973,28 @@ export const RSG_TOURNAMENTS = [
       { rank: 4, name: 'Jordan M.', avatar: 'JM', club: 'Chicago Club', hcp: '2.3', thru: 'F', gross: '-1 (11)', net: '-2 (10)', prize: '$100', stats: { fir: '—', gir: '75%', putts: '7', bestHole: 'Birdie #4' }, isUser: false },
       { rank: 5, name: 'Tyler H.', avatar: 'TH', club: 'London Studio', hcp: '+0.9', thru: 'F', gross: 'E (12)', net: 'E (12)', prize: '—', stats: { fir: '—', gir: '50%', putts: '7', bestHole: 'Par #2' }, isUser: false }
     ]
+  },
+  {
+    id: 'coastal-ctp',
+    title: 'Coastal Challenge CTP',
+    shortTitle: 'Coastal CTP',
+    course: 'Coastal Challenge',
+    format: 'Par 3 · 157 yds',
+    scoringType: 'ctp',
+    status: 'LIVE',
+    roundLabel: '3 Attempts Max',
+    timeRemaining: '1d 19h',
+    prizePool: '$1,000 + RSG Towel Pack',
+    entryLabel: 'Free Entry',
+    players: 219,
+    defaultEntered: false,
+    leaderboard: [
+      { rank: 1, name: 'Cameron D.', avatar: 'CD', club: 'Melbourne Club', hcp: '+1.2', thru: '3/3', gross: '2 ft 4 in', net: '2 ft 4 in', prize: '$500', stats: { fir: '100%', gir: '100%', putts: '—', bestHole: '157 yds · 8i' }, isUser: false },
+      { rank: 2, name: 'Elena R.', avatar: 'ER', club: 'Austin Metro', hcp: '1.6', thru: '3/3', gross: '2 ft 11 in', net: '2 ft 11 in', prize: '$275', stats: { fir: '100%', gir: '100%', putts: '—', bestHole: '157 yds · 7i' }, isUser: false },
+      { rank: 3, name: 'Dave K.', avatar: 'DK', club: 'Toronto Links', hcp: '+1.8', thru: '2/3', gross: '3 ft 8 in', net: '3 ft 8 in', prize: '$150', stats: { fir: '100%', gir: '100%', putts: '—', bestHole: '157 yds · 8i' }, isUser: false },
+      { rank: 4, name: 'Noah P.', avatar: 'NP', club: 'Seattle Studio', hcp: '1.1', thru: '3/3', gross: '4 ft 5 in', net: '4 ft 5 in', prize: '$75', stats: { fir: '100%', gir: '100%', putts: '—', bestHole: '157 yds · 8i' }, isUser: false },
+      { rank: 5, name: 'Priya S.', avatar: 'PS', club: 'Bay Area Club', hcp: '2.8', thru: '3/3', gross: '5 ft 2 in', net: '5 ft 2 in', prize: '—', stats: { fir: '100%', gir: '100%', putts: '—', bestHole: '157 yds · 7i' }, isUser: false }
+    ]
   }
 ];
 
