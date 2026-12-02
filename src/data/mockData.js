@@ -903,3 +903,315 @@ export const PRODUCTS = [
     inCart: false
   }
 ];
+
+export const RSG_TOURNAMENTS = [
+  {
+    id: 'rsg-stroke-play',
+    title: 'RSG Club Stroke Play',
+    shortTitle: 'Club Stroke Play',
+    course: "Palmer's Place",
+    format: '18 Holes · Stroke Play',
+    scoringType: 'stroke',
+    status: 'LIVE',
+    roundLabel: 'Round 2 of 2',
+    timeRemaining: '4d 06h',
+    prizePool: '$5,000 Club Credit + Trophy',
+    entryLabel: 'Included with Club',
+    players: 618,
+    defaultEntered: false,
+    leaderboard: [
+      { rank: 1, name: 'Marcus Vance', avatar: 'MV', club: 'Scottsdale Bay', hcp: '+2.1', thru: 'F', gross: '-6 (66)', net: '-4 (68)', prize: '$2,000', stats: { fir: '86%', gir: '83%', putts: '27', bestHole: 'Eagle #13' }, isUser: false },
+      { rank: 2, name: 'Dave K.', avatar: 'DK', club: 'Toronto Links', hcp: '+1.8', thru: '16', gross: '-5 (67)', net: '-4 (68)', prize: '$1,200', stats: { fir: '79%', gir: '78%', putts: '28', bestHole: 'Birdie #11' }, isUser: false },
+      { rank: 3, name: 'Tyler H.', avatar: 'TH', club: 'London Studio', hcp: '+0.9', thru: 'F', gross: '-4 (68)', net: '-3 (69)', prize: '$800', stats: { fir: '71%', gir: '72%', putts: '29', bestHole: 'Birdie #17' }, isUser: false },
+      { rank: 4, name: 'Cameron D.', avatar: 'CD', club: 'Melbourne Club', hcp: '+1.2', thru: '17', gross: '-3 (69)', net: '-2 (70)', prize: '$500', stats: { fir: '75%', gir: '72%', putts: '30', bestHole: 'Birdie #9' }, isUser: false },
+      { rank: 5, name: 'Soren K.', avatar: 'SK', club: 'Copenhagen Bay', hcp: '0.4', thru: 'F', gross: '-2 (70)', net: '-2 (70)', prize: '$300', stats: { fir: '68%', gir: '67%', putts: '29', bestHole: 'Birdie #4' }, isUser: false },
+      { rank: 6, name: 'Elena R.', avatar: 'ER', club: 'Austin Metro', hcp: '1.6', thru: '15', gross: '-1 (71)', net: '-3 (69)', prize: '$200', stats: { fir: '82%', gir: '67%', putts: '30', bestHole: 'Birdie #12' }, isUser: false },
+      { rank: 7, name: 'Jordan M.', avatar: 'JM', club: 'Chicago Club', hcp: '2.3', thru: 'F', gross: 'E (72)', net: '-2 (70)', prize: '—', stats: { fir: '64%', gir: '61%', putts: '31', bestHole: 'Birdie #6' }, isUser: false }
+    ]
+  },
+  {
+    id: 'ctp-hole-7',
+    title: 'Closest to the Pin — Hole 7',
+    shortTitle: 'Hole 7 CTP',
+    course: 'Oregon Dunes',
+    format: '1 Hole · 164 yds · Live Stakes',
+    scoringType: 'ctp',
+    status: 'LIVE',
+    roundLabel: '3 Attempts Max',
+    timeRemaining: '2d 14h',
+    prizePool: '$1,500 + RSG Pro Pack',
+    entryLabel: 'Free Entry',
+    players: 342,
+    defaultEntered: true,
+    leaderboard: [
+      { rank: 1, name: 'Liam O.', avatar: 'LO', club: 'Portland Bay', hcp: '+0.4', thru: '3/3', gross: '1 ft 7 in', net: '1 ft 7 in', prize: '$750', stats: { fir: '100%', gir: '100%', putts: '—', bestHole: '164 yds · 8i' }, isUser: false },
+      { rank: 2, name: 'Noah P.', avatar: 'NP', club: 'Seattle Studio', hcp: '1.1', thru: '3/3', gross: '2 ft 2 in', net: '2 ft 2 in', prize: '$400', stats: { fir: '100%', gir: '100%', putts: '—', bestHole: '164 yds · 7i' }, isUser: false },
+      { rank: 3, name: 'Alex Reed', avatar: 'AR', club: 'Detroit Metro', hcp: '+1.4', thru: '2/3', gross: '3 ft 4 in', net: '3 ft 4 in', prize: '$225', stats: { fir: '100%', gir: '100%', putts: '—', bestHole: '164 yds · 8i' }, isUser: true },
+      { rank: 4, name: 'Priya S.', avatar: 'PS', club: 'Bay Area Club', hcp: '2.8', thru: '3/3', gross: '4 ft 1 in', net: '4 ft 1 in', prize: '$125', stats: { fir: '100%', gir: '100%', putts: '—', bestHole: '164 yds · 7i' }, isUser: false },
+      { rank: 5, name: 'Marcus Vance', avatar: 'MV', club: 'Scottsdale Bay', hcp: '+2.1', thru: '1/3', gross: '5 ft 6 in', net: '5 ft 6 in', prize: '—', stats: { fir: '100%', gir: '100%', putts: '—', bestHole: '164 yds · 8i' }, isUser: false },
+      { rank: 6, name: 'Devon W.', avatar: 'DW', club: 'Denver Links', hcp: '3.5', thru: '3/3', gross: '6 ft 9 in', net: '6 ft 9 in', prize: '—', stats: { fir: '100%', gir: '100%', putts: '—', bestHole: '164 yds · 7i' }, isUser: false }
+    ]
+  },
+  {
+    id: 'oak-hill-par3',
+    title: 'Oak Hill Par 3 Tourney',
+    shortTitle: 'Oak Hill Par 3',
+    course: 'Oak Hill Par 3',
+    format: '4 Holes · Stroke Play',
+    scoringType: 'stroke',
+    status: 'OPEN',
+    roundLabel: 'Single Round',
+    timeRemaining: '3d 08h',
+    prizePool: '$1,200 Pro Shop Credit',
+    entryLabel: 'Included with Club',
+    players: 184,
+    defaultEntered: false,
+    leaderboard: [
+      { rank: 1, name: 'Soren K.', avatar: 'SK', club: 'Copenhagen Bay', hcp: '0.4', thru: 'F', gross: '-3 (9)', net: '-3 (9)', prize: '$600', stats: { fir: '—', gir: '100%', putts: '5', bestHole: 'Birdie #3' }, isUser: false },
+      { rank: 2, name: 'Elena R.', avatar: 'ER', club: 'Austin Metro', hcp: '1.6', thru: 'F', gross: '-2 (10)', net: '-3 (9)', prize: '$350', stats: { fir: '—', gir: '75%', putts: '6', bestHole: 'Birdie #2' }, isUser: false },
+      { rank: 3, name: 'Dave K.', avatar: 'DK', club: 'Toronto Links', hcp: '+1.8', thru: '3', gross: '-2 (7)', net: '-2 (7)', prize: '$150', stats: { fir: '—', gir: '100%', putts: '4', bestHole: 'Birdie #1' }, isUser: false },
+      { rank: 4, name: 'Jordan M.', avatar: 'JM', club: 'Chicago Club', hcp: '2.3', thru: 'F', gross: '-1 (11)', net: '-2 (10)', prize: '$100', stats: { fir: '—', gir: '75%', putts: '7', bestHole: 'Birdie #4' }, isUser: false },
+      { rank: 5, name: 'Tyler H.', avatar: 'TH', club: 'London Studio', hcp: '+0.9', thru: 'F', gross: 'E (12)', net: 'E (12)', prize: '—', stats: { fir: '—', gir: '50%', putts: '7', bestHole: 'Par #2' }, isUser: false }
+    ]
+  }
+];
+
+export const RSG_CLUB_TOURNAMENTS = [
+  {
+    id: "rsg-club-championship",
+    title: "RSG Club Championship",
+    course: "Palmer's Place",
+    format: "18 Holes · Stroke Play",
+    purse: "$5,000 Purse",
+    status: "LIVE",
+    roundLabel: "Round 2 in progress",
+    timeRemaining: "1d 18h",
+    playersCount: 618,
+    defaultEntered: true,
+    leaderboard: [
+      {
+        rank: 1,
+        name: "Marcus Vance",
+        avatar: "MV",
+        handicap: "+2.4",
+        thru: "F",
+        score: "-8",
+        netScore: "-6",
+        total: 64,
+        prize: "$2,000",
+        isUser: false,
+        stats: { front: 32, back: 32, gir: "83%", fw: "79%", avgDrive: "294 YD" }
+      },
+      {
+        rank: 2,
+        name: "Dave K.",
+        avatar: "DK",
+        handicap: "+0.9",
+        thru: "16",
+        score: "-7",
+        netScore: "-6",
+        total: 65,
+        prize: "$1,250",
+        isUser: false,
+        stats: { front: 33, back: 32, gir: "78%", fw: "71%", avgDrive: "286 YD" }
+      },
+      {
+        rank: 3,
+        name: "Alex Reed",
+        avatar: "AR",
+        handicap: "+1.4",
+        thru: "14",
+        score: "-5",
+        netScore: "-4",
+        total: 67,
+        prize: "$750",
+        isUser: true,
+        stats: { front: 33, back: 34, gir: "75%", fw: "78%", avgDrive: "289 YD" }
+      },
+      {
+        rank: 4,
+        name: "Tyler H.",
+        avatar: "TH",
+        handicap: "1.2",
+        thru: "F",
+        score: "-4",
+        netScore: "-5",
+        total: 68,
+        prize: "$500",
+        isUser: false,
+        stats: { front: 35, back: 33, gir: "72%", fw: "64%", avgDrive: "278 YD" }
+      },
+      {
+        rank: 5,
+        name: "Soren K.",
+        avatar: "SK",
+        handicap: "2.1",
+        thru: "F",
+        score: "-2",
+        netScore: "-4",
+        total: 70,
+        prize: "$300",
+        isUser: false,
+        stats: { front: 34, back: 36, gir: "67%", fw: "71%", avgDrive: "274 YD" }
+      },
+      {
+        rank: 6,
+        name: "Jordan Miller",
+        avatar: "JM",
+        handicap: "+0.8",
+        thru: "15",
+        score: "-1",
+        netScore: "E",
+        total: 71,
+        prize: "$200",
+        isUser: false,
+        stats: { front: 36, back: 35, gir: "61%", fw: "69%", avgDrive: "281 YD" }
+      }
+    ]
+  },
+  {
+    id: "oregon-dunes-major",
+    title: "Oregon Dunes Major",
+    course: "Oregon Dunes",
+    format: "18 Holes · Net + Gross",
+    purse: "$2,500 Purse",
+    status: "LIVE",
+    roundLabel: "Final round",
+    timeRemaining: "2d 14h",
+    playersCount: 412,
+    defaultEntered: false,
+    leaderboard: [
+      {
+        rank: 1,
+        name: "Elena Rostova",
+        avatar: "ER",
+        handicap: "0.4",
+        thru: "F",
+        score: "-6",
+        netScore: "-6",
+        total: 66,
+        prize: "$1,000",
+        isUser: false,
+        stats: { front: 32, back: 34, gir: "80%", fw: "86%", avgDrive: "268 YD" }
+      },
+      {
+        rank: 2,
+        name: "Marcus Vance",
+        avatar: "MV",
+        handicap: "+2.4",
+        thru: "F",
+        score: "-5",
+        netScore: "-3",
+        total: 67,
+        prize: "$650",
+        isUser: false,
+        stats: { front: 34, back: 33, gir: "78%", fw: "75%", avgDrive: "296 YD" }
+      },
+      {
+        rank: 3,
+        name: "Chris P.",
+        avatar: "CP",
+        handicap: "3.5",
+        thru: "17",
+        score: "-3",
+        netScore: "-6",
+        total: 69,
+        prize: "$450",
+        isUser: false,
+        stats: { front: 35, back: 34, gir: "72%", fw: "71%", avgDrive: "272 YD" }
+      },
+      {
+        rank: 4,
+        name: "Alex Reed",
+        avatar: "AR",
+        handicap: "+1.4",
+        thru: "12",
+        score: "-2",
+        netScore: "-1",
+        total: 70,
+        prize: "$250",
+        isUser: true,
+        stats: { front: 35, back: 35, gir: "70%", fw: "75%", avgDrive: "285 YD" }
+      },
+      {
+        rank: 5,
+        name: "Liam O'Connor",
+        avatar: "LO",
+        handicap: "1.8",
+        thru: "F",
+        score: "E",
+        netScore: "-2",
+        total: 72,
+        prize: "$150",
+        isUser: false,
+        stats: { front: 36, back: 36, gir: "61%", fw: "64%", avgDrive: "279 YD" }
+      }
+    ]
+  },
+  {
+    id: "oak-hill-par3-shootout",
+    title: "Oak Hill Par 3 Shootout",
+    course: "Oak Hill Par 3",
+    format: "9 Holes · Par 27",
+    purse: "$1,000 Purse",
+    status: "OPEN",
+    roundLabel: "Qualifying open",
+    timeRemaining: "3d 08h",
+    playersCount: 184,
+    defaultEntered: false,
+    leaderboard: [
+      {
+        rank: 1,
+        name: "Tyler H.",
+        avatar: "TH",
+        handicap: "1.2",
+        thru: "F",
+        score: "-4",
+        netScore: "-4",
+        total: 23,
+        prize: "$450",
+        isUser: false,
+        stats: { front: 23, back: "-", gir: "89%", fw: "100%", avgDrive: "162 YD" }
+      },
+      {
+        rank: 2,
+        name: "Dave K.",
+        avatar: "DK",
+        handicap: "+0.9",
+        thru: "F",
+        score: "-3",
+        netScore: "-3",
+        total: 24,
+        prize: "$300",
+        isUser: false,
+        stats: { front: 24, back: "-", gir: "78%", fw: "100%", avgDrive: "158 YD" }
+      },
+      {
+        rank: 3,
+        name: "Jordan Miller",
+        avatar: "JM",
+        handicap: "+0.8",
+        thru: "8",
+        score: "-2",
+        netScore: "-2",
+        total: 25,
+        prize: "$150",
+        isUser: false,
+        stats: { front: 25, back: "-", gir: "75%", fw: "100%", avgDrive: "160 YD" }
+      },
+      {
+        rank: 4,
+        name: "Soren K.",
+        avatar: "SK",
+        handicap: "2.1",
+        thru: "F",
+        score: "-1",
+        netScore: "-2",
+        total: 26,
+        prize: "$100",
+        isUser: false,
+        stats: { front: 26, back: "-", gir: "67%", fw: "100%", avgDrive: "155 YD" }
+      }
+    ]
+  }
+];
